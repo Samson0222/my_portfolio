@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
+/* next-themes sets class="dark" on <html> — tell Tailwind to honour it */
+@variant dark (&:where(.dark, .dark *));
+
+/* ─── Light Mode: "Fresh Summer Water & Citrus" ─────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background:       #EAF4F4;
+  --surface:          rgba(255, 255, 255, 0.4);
+  --surface-solid:    #FFFFFF;
+  --text-primary:     #293D36;
+  --text-secondary:   rgba(41, 61, 54, 0.6);
+  --accent-from:      #EFA269;
+  --accent-to:        #FEA84B;
+  --accent-secondary: #C9AA81;
+  --border:           rgba(41, 61, 54, 0.1);
+  --nav-bg:           rgba(255, 255, 255, 0.65);
+  --active-text:      #FFFFFF;
+  --spine-color:      rgba(100, 180, 200, 0.3);
 }
 
+/* ─── Dark Mode: "Midnight Ocean & Fireflies" ────────────────────────────── */
+.dark {
+  --background:       #081326;
+  --surface:          rgba(26, 43, 76, 0.5);
+  --surface-solid:    #1A2B4C;
+  --text-primary:     #E7F1FF;
+  --text-secondary:   rgba(231, 241, 255, 0.55);
+  --accent-from:      #FFC52D;
+  --accent-to:        #FFD66A;
+  --accent-secondary: #6C9EB3;
+  --border:           rgba(231, 241, 255, 0.08);
+  --nav-bg:           rgba(8, 19, 38, 0.65);
+  --active-text:      #081326;
+  --spine-color:      rgba(26, 43, 76, 0.6);
+}
+
+/* ─── Tailwind v4 theme mapping ──────────────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background:       var(--background);
+  --color-surface:          var(--surface);
+  --color-surface-solid:    var(--surface-solid);
+  --color-text-primary:     var(--text-primary);
+  --color-text-secondary:   var(--text-secondary);
+  --color-accent-from:      var(--accent-from);
+  --color-accent-to:        var(--accent-to);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-border:           var(--border);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Shared utilities ───────────────────────────────────────────────────── */
+.gradient-accent {
+  background: linear-gradient(to right, var(--accent-from), var(--accent-to));
+}
+
+.gradient-text {
+  background: linear-gradient(to right, var(--accent-from), var(--accent-to));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, sans-serif;
 }
+
+/* Hide scrollbar for the mobile capabilities carousel */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

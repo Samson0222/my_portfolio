@@ -10,6 +10,9 @@
 !.yarn/releases
 !.yarn/versions
 
+# wasted plans
+context/wasted
+
 # testing
 /coverage
 
