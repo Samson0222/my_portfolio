@@ -8,7 +8,7 @@ Phase 3.5 — Refinement & Corrections
 
 ## Current Goal
 
-Executing second-pass refinements from `02-refinement.md`. Sections 1–3 complete. Sections 4–5 pending.
+Executing second-pass refinements from `02-refinement.md`. Sections 1–4 complete. Section 5 pending.
 
 ## Completed
 
@@ -30,6 +30,16 @@ Executing second-pass refinements from `02-refinement.md`. Sections 1–3 comple
 - **Section 3 — Journey (2026-05-24 refinement pass):**
   - `NODES` reordered to reverse-chronological by end date: APU (Node 1), Hilti (Node 2), Foodport (Node 3).
   - APU date fixed from `[Insert Date]` to `Nov 2022 – Dec 2025`.
+- **Section 4 — Awards Flip Cards (2026-05-24 refinement pass):**
+  - Complete overhaul of `AwardsBento.tsx`. Static bento cards replaced with 3D Framer Motion flip cards.
+  - Desktop: `grid-cols-2` (2×2 grid), `min-h-[300px]` for height uniformity.
+  - Mobile: horizontal `snap-x snap-mandatory` carousel, `w-[85vw]` cards, `no-scrollbar`.
+  - 3D structure: perspective wrapper → `preserve-3d` motion.div → front/back faces with `backfaceVisibility: 'hidden'`. Back face initialized at `transform: rotateY(180deg)`.
+  - Flip triggered `onClick` only; transition `duration: 0.6` with premium cubic-bezier.
+  - `useReducedMotion` guard: falls back to opacity crossfade (no 3D transform).
+  - Front: category label + massive award title + `RotateCw` + "Click to flip" cue (`opacity-50 animate-pulse`).
+  - Back: `color-mix(in srgb, var(--accent-from) 10%, var(--surface))` tint; subtitle conditionally rendered (absent for Card 4).
+  - Content updated: Card 2 title changed from "Competitor" to "3rd Prize"; Card 1 subtitle updated to include "(Team VeraxAI)".
 
 ## In Progress
 
@@ -37,7 +47,6 @@ Executing second-pass refinements from `02-refinement.md`. Sections 1–3 comple
 
 ## Next Up
 
-- **Section 4 — Awards Flip Cards (`AwardsBento.tsx`):** 2×2 grid desktop / horizontal scroll-snap mobile, Framer Motion 3D flip (rotateY onClick), front/back faces with glassmorphism, `RotateCw` + "Click to flip" cue, `useReducedMotion` guard.
 - **Section 5 — Capabilities (`Capabilities.tsx`):** Expanded copy with `gradient-text` highlights, ref-based glare effect (no useState), Framer Motion `drag="x"` mobile carousel with `useTransform` scale/opacity interpolation.
 - Phase 4: WebGL Backgrounds & Complex Logic (React Three Fiber)
   - Dark mode: THREE.Points particle system + WebGL raycaster cursor.

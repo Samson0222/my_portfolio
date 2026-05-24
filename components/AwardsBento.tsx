@@ -1,24 +1,23 @@
 'use client'
 
+import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { useTheme } from 'next-themes'
+import { RotateCw } from 'lucide-react'
 
 const CARDS = [
   {
     label: 'Innovation & Enterprise',
     title: 'National Finalist',
-    subtitle: 'Hilti ITC 2024',
+    subtitle: 'Hilti ITC 2024 (Team VeraxAI)',
     description:
       'Developed an AI-powered HR system designed to strengthen enterprise talent acquisition capabilities.',
-    colSpan: 'md:col-span-2',
   },
   {
     label: 'Health & Technology',
-    title: 'Competitor',
+    title: '3rd Prize',
     subtitle: 'Medical Grand Challenge (Team CarciScan)',
     description:
       'Innovated at the intersection of healthcare and cutting-edge technology to tackle real-world medical challenges.',
-    colSpan: 'md:col-span-1',
   },
   {
     label: 'Academic Excellence',
@@ -26,7 +25,6 @@ const CARDS = [
     subtitle: 'BSc Artificial Intelligence',
     description:
       'Awarded Bachelor of Computer Science, graduating with highest distinction and a deep, formalized understanding of intelligent systems.',
-    colSpan: 'md:col-span-1',
   },
   {
     label: 'Security & Resilience',
@@ -34,58 +32,144 @@ const CARDS = [
     subtitle: undefined,
     description:
       "Completed the 'Attack, Protect and How to Hack' cybersecurity workshop, ensuring security is built into the foundation of my development.",
-    colSpan: 'md:col-span-2',
   },
 ]
 
-function BentoCard({ card }: { card: (typeof CARDS)[number] }) {
-  const { resolvedTheme } = useTheme()
+function FlipCard({ card }: { card: (typeof CARDS)[number] }) {
+  const [flipped, setFlipped] = useState(false)
   const prefersReduced = useReducedMotion()
 
-  const glowShadow =
-    resolvedTheme === 'dark'
-      ? '0 0 24px rgba(255, 197, 45, 0.4)'
-      : '0 0 24px rgba(239, 162, 105, 0.5)'
-
-  return (
-    <motion.div
-      className={`${card.colSpan} rounded-3xl p-6 flex flex-col gap-3`}
-      style={{
-        background: 'var(--surface)',
-        border: '1px solid var(--border)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-      }}
-      whileHover={prefersReduced ? undefined : { scale: 1.02, boxShadow: glowShadow }}
-      transition={prefersReduced ? undefined : { duration: 0.3, ease: [0.25, 1, 0.5, 1] }}
-    >
-      <span
-        className="text-xs font-semibold tracking-widest uppercase"
-        style={{ color: 'var(--accent-secondary)' }}
+  // ── Reduced-motion fallback: opacity crossfade ───────────────────────────
+  if (prefersReduced) {
+    return (
+      <div
+        className="relative min-h-[300px] rounded-3xl cursor-pointer overflow-hidden"
+        onClick={() => setFlipped(f => !f)}
       >
-        {card.label}
-      </span>
-      <h3
-        className="text-xl font-bold leading-tight"
-        style={{ color: 'var(--text-primary)' }}
-      >
-        {card.title}
-      </h3>
-      {card.subtitle && (
-        <span
-          className="text-sm"
-          style={{ color: 'var(--accent-secondary)' }}
+        {/* Front */}
+        <motion.div
+          className="absolute inset-0 rounded-3xl p-6 flex flex-col justify-between"
+          style={{
+            background: 'var(--surface)',
+            border: '1px solid var(--border)',
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
+          }}
+          animate={{ opacity: flipped ? 0 : 1 }}
+          transition={{ duration: 0.15 }}
         >
-          {card.subtitle}
-        </span>
-      )}
-      <p
-        className="text-sm leading-relaxed"
-        style={{ color: 'var(--text-secondary)' }}
+          <div className="flex flex-col gap-3">
+            <span
+              className="text-xs font-semibold tracking-widest uppercase"
+              style={{ color: 'var(--accent-secondary)' }}
+            >
+              {card.label}
+            </span>
+            <h3 className="text-3xl font-bold leading-tight" style={{ color: 'var(--text-primary)' }}>
+              {card.title}
+            </h3>
+          </div>
+          <div className="flex items-center justify-end gap-1.5 opacity-50">
+            <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>Click to flip</span>
+            <RotateCw size={13} style={{ color: 'var(--text-secondary)' }} />
+          </div>
+        </motion.div>
+        {/* Back */}
+        <motion.div
+          className="absolute inset-0 rounded-3xl p-6 flex flex-col gap-4"
+          style={{
+            background: 'color-mix(in srgb, var(--accent-from) 10%, var(--surface))',
+            border: '1px solid var(--border)',
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
+          }}
+          animate={{ opacity: flipped ? 1 : 0 }}
+          initial={{ opacity: 0 }}
+          transition={{ duration: 0.15 }}
+        >
+          {card.subtitle && (
+            <span className="text-sm font-semibold" style={{ color: 'var(--accent-secondary)' }}>
+              {card.subtitle}
+            </span>
+          )}
+          <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            {card.description}
+          </p>
+        </motion.div>
+      </div>
+    )
+  }
+
+  // ── Full 3D flip ─────────────────────────────────────────────────────────
+  return (
+    <div
+      className="relative min-h-[300px] cursor-pointer"
+      style={{ perspective: 1000 }}
+      onClick={() => setFlipped(f => !f)}
+    >
+      <motion.div
+        className="relative w-full min-h-[300px]"
+        style={{ transformStyle: 'preserve-3d' }}
+        animate={{ rotateY: flipped ? 180 : 0 }}
+        transition={{ duration: 0.6, ease: [0.25, 1, 0.5, 1] as const }}
       >
-        {card.description}
-      </p>
-    </motion.div>
+        {/* Front face */}
+        <div
+          className="absolute inset-0 rounded-3xl p-6 flex flex-col justify-between"
+          style={{
+            backfaceVisibility: 'hidden',
+            background: 'var(--surface)',
+            border: '1px solid var(--border)',
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
+          }}
+        >
+          <div className="flex flex-col gap-3">
+            <span
+              className="text-xs font-semibold tracking-widest uppercase"
+              style={{ color: 'var(--accent-secondary)' }}
+            >
+              {card.label}
+            </span>
+            <h3
+              className="text-3xl font-bold leading-tight"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              {card.title}
+            </h3>
+          </div>
+          <div className="flex items-center justify-end gap-1.5 opacity-50 animate-pulse">
+            <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>Click to flip</span>
+            <RotateCw size={13} style={{ color: 'var(--text-secondary)' }} />
+          </div>
+        </div>
+
+        {/* Back face — initialized at rotateY 180 so it starts hidden */}
+        <div
+          className="absolute inset-0 rounded-3xl p-6 flex flex-col gap-4"
+          style={{
+            backfaceVisibility: 'hidden',
+            transform: 'rotateY(180deg)',
+            background: 'color-mix(in srgb, var(--accent-from) 10%, var(--surface))',
+            border: '1px solid var(--border)',
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
+          }}
+        >
+          {card.subtitle && (
+            <span
+              className="text-sm font-semibold"
+              style={{ color: 'var(--accent-secondary)' }}
+            >
+              {card.subtitle}
+            </span>
+          )}
+          <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            {card.description}
+          </p>
+        </div>
+      </motion.div>
+    </div>
   )
 }
 
@@ -107,17 +191,19 @@ export function AwardsBento() {
           </p>
         </div>
 
-        {/* Mobile: vertical stack */}
-        <div className="flex flex-col gap-6 md:hidden">
+        {/* Mobile: horizontal scroll-snap carousel */}
+        <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4 scroll-pl-4 px-1 md:hidden">
           {CARDS.map((card, i) => (
-            <BentoCard key={i} card={card} />
+            <div key={i} className="w-[85vw] flex-shrink-0 snap-center">
+              <FlipCard card={card} />
+            </div>
           ))}
         </div>
 
-        {/* Desktop: 3-col CSS Grid */}
-        <div className="hidden md:grid md:grid-cols-3 gap-6">
+        {/* Desktop: 2×2 grid */}
+        <div className="hidden md:grid md:grid-cols-2 gap-6">
           {CARDS.map((card, i) => (
-            <BentoCard key={i} card={card} />
+            <FlipCard key={i} card={card} />
           ))}
         </div>
 
