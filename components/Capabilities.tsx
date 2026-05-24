@@ -1,57 +1,68 @@
 'use client'
 
-import { Brain, Code2, BarChart3, Layers, Globe, Cpu } from 'lucide-react'
+import { useState } from 'react'
 
-const SKILLS = [
+const BLOCKS = [
   {
-    icon: Brain,
-    title: 'AI & LLM Systems',
-    tags: ['RAG Pipelines', 'Fine-tuning', 'Prompt Engineering', 'Agent Workflows'],
+    title: 'Intelligent Orchestration',
     description:
-      'Designing and deploying production-grade LLM applications — from retrieval-augmented generation to autonomous multi-agent orchestration.',
+      'Designing deterministic, multi-agent workflows that automate complex tasks and decision-making without sacrificing reliability.',
+    highlight: 'multi-agent workflows',
+    tags: ['LangGraph', 'OpenRouter', 'Model Context Protocol (MCP)', 'LLM Integration'],
   },
   {
-    icon: Code2,
-    title: 'Full-Stack Development',
-    tags: ['Next.js', 'React', 'TypeScript', 'Node.js'],
+    title: 'Resilient Infrastructure',
     description:
-      'End-to-end web applications with a focus on performance, accessibility, and modern developer experience.',
+      'Engineering robust server-side architectures, seamless APIs, and data pipelines that keep systems running smoothly behind the scenes.',
+    highlight: 'server-side architectures',
+    tags: ['Backend Architecture', 'RESTful APIs', 'Database Management', 'System Reliability'],
   },
   {
-    icon: BarChart3,
-    title: 'AI Strategy',
-    tags: ['Roadmapping', 'Use-case Scoping', 'ROI Modelling', 'Stakeholder Alignment'],
+    title: 'Modern Engineering & Strategy',
     description:
-      'Helping organisations identify where AI creates real leverage — and building the plan to get there.',
-  },
-  {
-    icon: Layers,
-    title: 'Generative UI',
-    tags: ['WebGL', 'Three.js', 'Framer Motion', 'Shader Programming'],
-    description:
-      'Creating interactive 3D interfaces and data visualisations that bridge the gap between intelligence and delight.',
-  },
-  {
-    icon: Globe,
-    title: 'API & Integration',
-    tags: ['REST', 'GraphQL', 'Webhooks', 'Anthropic SDK'],
-    description:
-      'Wiring AI capabilities into existing products through clean, resilient API architecture and integration patterns.',
-  },
-  {
-    icon: Cpu,
-    title: 'MLOps & Deployment',
-    tags: ['Docker', 'Vercel', 'CI/CD', 'Observability'],
-    description:
-      'Shipping models and AI features with confidence — monitoring, versioning, and rollback strategies included.',
+      'Leveraging AI-augmented development environments for precision coding, rapid prototyping, and translating business requirements into technical execution.',
+    highlight: 'AI-augmented development environments',
+    tags: ['Cursor', 'Prompt Strategy', 'Workflow Automation', 'Technical Scoping'],
   },
 ]
 
-function SkillCard({ skill }: { skill: (typeof SKILLS)[number] }) {
-  const Icon = skill.icon
+function highlightText(text: string, highlight: string) {
+  const idx = text.toLowerCase().indexOf(highlight.toLowerCase())
+  if (idx === -1) return <>{text}</>
+  return (
+    <>
+      {text.slice(0, idx)}
+      <span style={{ color: 'var(--accent-from)' }}>{text.slice(idx, idx + highlight.length)}</span>
+      {text.slice(idx + highlight.length)}
+    </>
+  )
+}
+
+function Tag({ label }: { label: string }) {
+  const [hovered, setHovered] = useState(false)
+  return (
+    <span
+      className="px-2.5 py-1 rounded-full text-xs font-medium transition-colors duration-200 cursor-default"
+      style={{
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        background: 'color-mix(in srgb, var(--surface) 80%, transparent)',
+        border: `1px solid ${hovered ? 'var(--accent-from)' : 'var(--border)'}`,
+        color: hovered ? 'var(--accent-from)' : 'var(--text-secondary)',
+        transition: 'color 0.2s, border-color 0.2s',
+      }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      {label}
+    </span>
+  )
+}
+
+function BlockCard({ block }: { block: (typeof BLOCKS)[number] }) {
   return (
     <div
-      className="flex-shrink-0 w-[280px] md:w-auto snap-start rounded-3xl p-6 flex flex-col gap-4 h-full"
+      className="flex-shrink-0 w-[85vw] md:w-auto snap-center rounded-3xl p-6 flex flex-col gap-4 h-full"
       style={{
         background: 'var(--surface)',
         border: '1px solid var(--border)',
@@ -59,43 +70,21 @@ function SkillCard({ skill }: { skill: (typeof SKILLS)[number] }) {
         WebkitBackdropFilter: 'blur(16px)',
       }}
     >
-      <div
-        className="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0"
-        style={{
-          background: 'linear-gradient(135deg, var(--accent-from), var(--accent-to))',
-        }}
+      <h3
+        className="text-lg font-bold leading-snug"
+        style={{ color: 'var(--text-primary)' }}
       >
-        <Icon size={20} strokeWidth={2} color="#fff" />
-      </div>
-
-      <div className="flex flex-col gap-2 flex-1">
-        <h3
-          className="text-base font-bold leading-snug"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {skill.title}
-        </h3>
-        <p
-          className="text-sm leading-relaxed flex-1"
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          {skill.description}
-        </p>
-      </div>
-
+        {block.title}
+      </h3>
+      <p
+        className="text-sm leading-relaxed flex-1"
+        style={{ color: 'var(--text-secondary)' }}
+      >
+        {highlightText(block.description, block.highlight)}
+      </p>
       <div className="flex flex-wrap gap-1.5 mt-auto">
-        {skill.tags.map(tag => (
-          <span
-            key={tag}
-            className="px-2.5 py-1 rounded-full text-xs font-medium"
-            style={{
-              background: 'var(--background)',
-              color: 'var(--text-secondary)',
-              border: '1px solid var(--border)',
-            }}
-          >
-            {tag}
-          </span>
+        {block.tags.map(tag => (
+          <Tag key={tag} label={tag} />
         ))}
       </div>
     </div>
@@ -104,39 +93,35 @@ function SkillCard({ skill }: { skill: (typeof SKILLS)[number] }) {
 
 export function Capabilities() {
   return (
-    <section id="contact" className="py-24 px-4 md:px-8 lg:px-16">
+    <section className="py-24 px-4 md:px-8 lg:px-16">
       <div className="w-full max-w-6xl mx-auto">
 
         {/* Section header */}
         <div className="mb-12 text-center">
-          <span
-            className="text-xs font-semibold tracking-widest uppercase mb-3 block"
-            style={{ color: 'var(--accent-secondary)' }}
-          >
-            What I do
-          </span>
           <h2
-            className="text-3xl md:text-4xl font-bold"
+            className="text-3xl md:text-4xl font-bold mb-3"
             style={{ color: 'var(--text-primary)' }}
           >
-            Capabilities
+            Core <span className="gradient-text">Capabilities</span>.
           </h2>
+          <p className="text-sm md:text-base" style={{ color: 'var(--text-secondary)' }}>
+            The methodologies and instruments I use to turn strategic ideas into functional reality.
+          </p>
         </div>
 
         {/* Mobile: snap-x horizontal carousel */}
         <div
-          className="flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4 md:hidden"
-          style={{ scrollPaddingLeft: '1rem' }}
+          className="flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4 md:hidden scroll-pl-4"
         >
-          {SKILLS.map(skill => (
-            <SkillCard key={skill.title} skill={skill} />
+          {BLOCKS.map(block => (
+            <BlockCard key={block.title} block={block} />
           ))}
         </div>
 
-        {/* Desktop: 3-col grid */}
-        <div className="hidden md:grid md:grid-cols-3 gap-4">
-          {SKILLS.map(skill => (
-            <SkillCard key={skill.title} skill={skill} />
+        {/* Desktop: 3-col grid, single row */}
+        <div className="hidden md:grid md:grid-cols-3 gap-6 items-stretch">
+          {BLOCKS.map(block => (
+            <BlockCard key={block.title} block={block} />
           ))}
         </div>
 

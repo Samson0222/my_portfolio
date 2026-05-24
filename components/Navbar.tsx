@@ -2,21 +2,24 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { useTheme } from 'next-themes'
+import { usePathname } from 'next/navigation'
+import Link from 'next/link'
 import { Moon, Sun, Menu, X } from 'lucide-react'
 
 const NAV_LINKS = [
-  { label: 'About',      href: '#about' },
-  { label: 'Projects',   href: '#projects' },
-  { label: 'Playground', href: '#playground' },
-  { label: 'Contact',    href: '#contact' },
+  { label: 'Home',       href: '/' },
+  { label: 'About',      href: '/about' },
+  { label: 'Projects',   href: '/projects' },
+  { label: 'Playground', href: '/playground' },
+  { label: 'Contact',    href: '/contact' },
 ]
 
 export function Navbar() {
   const { resolvedTheme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [activeHref, setActiveHref] = useState('')
   const sheetRef = useRef<HTMLDivElement>(null)
+  const pathname = usePathname()
 
   useEffect(() => {
     setMounted(true)
@@ -47,33 +50,24 @@ export function Navbar() {
     return () => { document.body.style.overflow = '' }
   }, [mobileOpen])
 
-  // Track active section via IntersectionObserver
-  useEffect(() => {
-    const sectionIds = NAV_LINKS.map(l => l.href.slice(1))
-    const observers: IntersectionObserver[] = []
-
-    sectionIds.forEach(id => {
-      const el = document.getElementById(id)
-      if (!el) return
-      const obs = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActiveHref(`#${id}`) },
-        { threshold: 0.4 }
-      )
-      obs.observe(el)
-      observers.push(obs)
-    })
-
-    return () => observers.forEach(o => o.disconnect())
-  }, [])
-
   const toggleTheme = () => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
+
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href)
+
+  const separator = (
+    <div
+      className="h-5 w-px flex-shrink-0"
+      style={{ background: 'var(--border)' }}
+    />
+  )
 
   return (
     <>
       {/* ── Floating pill header ─────────────────────────────────────────── */}
       <header className="fixed top-4 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
         <nav
-          className="flex items-center gap-3 px-3 py-2 rounded-full pointer-events-auto"
+          className="flex items-center gap-4 px-4 py-2 rounded-full pointer-events-auto"
           style={{
             backdropFilter: 'blur(16px)',
             WebkitBackdropFilter: 'blur(16px)',
@@ -83,28 +77,27 @@ export function Navbar() {
           }}
           aria-label="Primary navigation"
         >
-          {/* Avatar / home link */}
-          <a
-            href="#"
-            aria-label="Home"
+          {/* Avatar — non-interactive */}
+          <div
             className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden"
             style={{ border: '1.5px solid var(--border)' }}
           >
             <div className="w-full h-full gradient-accent" />
-          </a>
+          </div>
+
+          {separator}
 
           {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-0.5">
+          <div className="hidden md:flex items-center gap-1">
             {NAV_LINKS.map(link => {
-              const isActive = activeHref === link.href
+              const active = isActive(link.href)
               return (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setActiveHref(link.href)}
                   className="px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200"
                   style={
-                    isActive
+                    active
                       ? {
                           background: `linear-gradient(to right, var(--accent-from), var(--accent-to))`,
                           color: 'var(--active-text)',
@@ -113,10 +106,12 @@ export function Navbar() {
                   }
                 >
                   {link.label}
-                </a>
+                </Link>
               )
             })}
           </div>
+
+          {separator}
 
           {/* Theme toggle */}
           <button
@@ -211,21 +206,21 @@ export function Navbar() {
         {/* Sheet links */}
         <nav className="flex flex-col gap-1 px-4">
           {NAV_LINKS.map(link => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
-              onClick={() => { setActiveHref(link.href); setMobileOpen(false) }}
+              onClick={() => setMobileOpen(false)}
               className="px-4 py-3 rounded-2xl text-base font-medium transition-colors"
               style={{ color: 'var(--text-primary)' }}
               onMouseEnter={e =>
-                (e.currentTarget.style.background = 'var(--surface)')
+                ((e.currentTarget as HTMLElement).style.background = 'var(--surface)')
               }
               onMouseLeave={e =>
-                (e.currentTarget.style.background = 'transparent')
+                ((e.currentTarget as HTMLElement).style.background = 'transparent')
               }
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
       </div>

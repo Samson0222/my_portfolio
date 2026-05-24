@@ -1,129 +1,98 @@
 'use client'
 
+import { motion, useReducedMotion } from 'framer-motion'
+
 const NODES = [
   {
-    year: '2022',
-    title: 'Started in Software Engineering',
-    org: 'University of Technology',
+    date: 'Aug 2024 – Nov 2024',
+    bigTitle: 'Business Analyst',
+    label: 'Strategic Execution',
+    org: 'Hilti',
     description:
-      'Began a Bachelor of Engineering (Software) — fell in love with systems thinking, distributed architecture, and the intersection of UX and code.',
-    side: 'left',
+      'Configured technical enterprise platforms and automated core business operations. Translated user feedback and business needs into actionable development workflows, bridging the gap between strategy and technical execution.',
+    highlights: ['automated core business operations'],
   },
   {
-    year: '2023',
-    title: 'First AI Research Role',
-    org: 'AI Lab Internship',
+    date: 'Dec 2023 – Jun 2024',
+    bigTitle: 'Backend Developer',
+    label: 'Core Engineering',
+    org: 'Foodport',
     description:
-      'Worked on NLP pipelines and fine-tuning LLMs for enterprise knowledge retrieval. Published first technical writeup on retrieval-augmented generation.',
-    side: 'right',
+      'Developed RESTful APIs to seamlessly connect user interfaces with backend infrastructure. Designed efficient data retrieval architectures to ensure system reliability and smooth client-server communication.',
+    highlights: ['RESTful APIs', 'efficient data retrieval'],
   },
   {
-    year: '2024 – Now',
-    title: 'AI Developer & Strategist',
-    org: 'Freelance & Open Source',
+    date: '[Insert Date]',
+    bigTitle: 'BSc (Hons) Artificial Intelligence',
+    label: 'Academic Foundation',
+    org: 'Asia Pacific University (APU)',
     description:
-      'Designing and shipping production AI systems — from generative UI prototypes to autonomous agent workflows — while advising startups on AI integration strategy.',
-    side: 'left',
+      'Graduated with First Class Honours. Built a strong foundation in complex problem-solving, specializing in artificial intelligence and backend orchestration.',
+    highlights: ['First Class Honours'],
   },
 ]
 
-function TimelineCard({
-  node,
-  index,
-}: {
-  node: (typeof NODES)[number]
-  index: number
-}) {
+function highlightText(text: string, highlights: string[]) {
+  if (!highlights.length) return <>{text}</>
+  const pattern = highlights.map(h => h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')
+  const regex = new RegExp(`(${pattern})`, 'gi')
+  const parts = text.split(regex)
   return (
-    /* Mobile: full-width left-spine. Desktop: alternating left/right */
-    <div
-      className={`relative flex flex-col md:flex-row items-start md:items-center gap-0 ${
-        node.side === 'right' ? 'md:flex-row-reverse' : ''
-      }`}
-    >
-      {/* Card */}
-      <div
-        className={`w-full md:w-[calc(50%-2rem)] rounded-3xl p-6 ${
-          node.side === 'right' ? 'md:ml-auto' : 'md:mr-auto'
-        }`}
-        style={{
-          background: 'var(--surface)',
-          border: '1px solid var(--border)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-        }}
-      >
-        <span
-          className="text-xs font-semibold tracking-widest uppercase mb-1 block"
-          style={{ color: 'var(--accent-from)' }}
-        >
-          {node.year}
-        </span>
-        <h3
-          className="text-lg font-bold mb-0.5 leading-snug"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {node.title}
-        </h3>
-        <span
-          className="text-xs font-medium mb-3 block"
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          {node.org}
-        </span>
-        <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          {node.description}
-        </p>
-      </div>
-
-      {/* Spine dot — desktop only centred, mobile left-rail */}
-      <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 z-10 flex-col items-center">
-        <div
-          className="w-4 h-4 rounded-full border-2"
-          style={{
-            background: 'linear-gradient(to bottom right, var(--accent-from), var(--accent-to))',
-            borderColor: 'var(--background)',
-          }}
-        />
-      </div>
-    </div>
+    <>
+      {parts.map((part, i) =>
+        highlights.some(h => h.toLowerCase() === part.toLowerCase()) ? (
+          <span key={i} style={{ color: 'var(--accent-secondary)' }}>
+            {part}
+          </span>
+        ) : (
+          part
+        )
+      )}
+    </>
   )
 }
 
 export function Journey() {
+  const prefersReduced = useReducedMotion()
+
   return (
-    <section id="projects" className="py-24 px-4 md:px-8 lg:px-16">
+    <section className="py-24 px-4 md:px-8 lg:px-16">
       <div className="w-full max-w-6xl mx-auto">
 
         {/* Section header */}
         <div className="mb-16 text-center">
-          <span
-            className="text-xs font-semibold tracking-widest uppercase mb-3 block"
-            style={{ color: 'var(--accent-secondary)' }}
-          >
-            My Journey
-          </span>
           <h2
-            className="text-3xl md:text-4xl font-bold"
+            className="text-3xl md:text-4xl font-bold mb-3"
             style={{ color: 'var(--text-primary)' }}
           >
-            How I got here
+            <span className="gradient-text">The Path</span> So Far.
           </h2>
+          <p className="text-sm md:text-base" style={{ color: 'var(--text-secondary)' }}>
+            A brief look at my professional and academic foundation.
+          </p>
         </div>
 
-        {/* Mobile layout: simple vertical stack with left border spine */}
+        {/* ── Mobile layout: left-rail spine ──────────────────────────────── */}
         <div className="flex flex-col gap-8 md:hidden relative">
           <div
             className="absolute left-0 top-0 bottom-0 w-px"
             style={{ background: 'var(--spine-color)' }}
           />
           {NODES.map((node, i) => (
-            <div key={i} className="pl-6 relative">
+            <motion.div
+              key={i}
+              className="pl-6 relative"
+              initial={prefersReduced ? undefined : { opacity: 0, y: 24 }}
+              whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+            >
               {/* Mobile dot */}
               <div
                 className="absolute left-0 -translate-x-1/2 top-6 w-3 h-3 rounded-full"
                 style={{
                   background: 'linear-gradient(to bottom right, var(--accent-from), var(--accent-to))',
+                  boxShadow: '0 0 10px var(--accent-from), 0 0 20px var(--accent-from)',
                 }}
               />
               <div
@@ -135,42 +104,131 @@ export function Journey() {
                   WebkitBackdropFilter: 'blur(16px)',
                 }}
               >
+                {/* Date inside card on mobile */}
                 <span
-                  className="text-xs font-semibold tracking-widest uppercase mb-1 block"
-                  style={{ color: 'var(--accent-from)' }}
-                >
-                  {node.year}
-                </span>
-                <h3
-                  className="text-lg font-bold mb-0.5 leading-snug"
-                  style={{ color: 'var(--text-primary)' }}
-                >
-                  {node.title}
-                </h3>
-                <span
-                  className="text-xs font-medium mb-3 block"
+                  className="text-xs mb-2 block"
                   style={{ color: 'var(--text-secondary)' }}
+                >
+                  {node.date}
+                </span>
+                {/* Title row with label pill */}
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <h3
+                    className="text-xl font-bold leading-snug"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    {node.bigTitle}
+                  </h3>
+                  <span
+                    className="rounded-full px-2.5 py-0.5 text-xs font-medium"
+                    style={{
+                      background: 'var(--surface)',
+                      border: '1px solid var(--border)',
+                      color: 'var(--text-secondary)',
+                    }}
+                  >
+                    {node.label}
+                  </span>
+                </div>
+                <span
+                  className="text-sm font-medium mb-3 block"
+                  style={{ color: 'var(--accent-secondary)' }}
                 >
                   {node.org}
                 </span>
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  {node.description}
+                  {highlightText(node.description, node.highlights)}
                 </p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
-        {/* Desktop layout: alternating cards with centre spine */}
-        <div className="hidden md:flex flex-col gap-12 relative">
-          {/* Centre spine line */}
+        {/* ── Desktop layout: asymmetric grid, spine at ~22% boundary ─────── */}
+        <div className="hidden md:block relative">
+          {/* Spine line at 22% */}
           <div
-            className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px"
-            style={{ background: 'var(--spine-color)' }}
+            className="absolute top-0 bottom-0 w-px"
+            style={{
+              left: '22%',
+              background: 'var(--spine-color)',
+            }}
           />
-          {NODES.map((node, i) => (
-            <TimelineCard key={i} node={node} index={i} />
-          ))}
+
+          <div className="flex flex-col gap-10">
+            {NODES.map((node, i) => (
+              <motion.div
+                key={i}
+                className="grid items-start"
+                style={{ gridTemplateColumns: '22% 78%' }}
+                initial={prefersReduced ? undefined : { opacity: 0, y: 24 }}
+                whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+              >
+                {/* Date column */}
+                <div className="text-right pr-6 pt-6">
+                  <span
+                    className="text-xs leading-relaxed"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    {node.date}
+                  </span>
+                </div>
+
+                {/* Card column with spine dot */}
+                <div className="pl-8 relative">
+                  {/* Spine dot */}
+                  <div
+                    className="absolute -left-2 top-6 w-4 h-4 rounded-full -translate-x-1/2"
+                    style={{
+                      background: 'linear-gradient(to bottom right, var(--accent-from), var(--accent-to))',
+                      boxShadow: '0 0 10px var(--accent-from), 0 0 20px var(--accent-from)',
+                      border: '2px solid var(--background)',
+                    }}
+                  />
+                  <div
+                    className="rounded-3xl p-6"
+                    style={{
+                      background: 'var(--surface)',
+                      border: '1px solid var(--border)',
+                      backdropFilter: 'blur(16px)',
+                      WebkitBackdropFilter: 'blur(16px)',
+                    }}
+                  >
+                    {/* Title row with label pill */}
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <h3
+                        className="text-xl font-bold leading-snug"
+                        style={{ color: 'var(--text-primary)' }}
+                      >
+                        {node.bigTitle}
+                      </h3>
+                      <span
+                        className="rounded-full px-2.5 py-0.5 text-xs font-medium"
+                        style={{
+                          background: 'var(--surface)',
+                          border: '1px solid var(--border)',
+                          color: 'var(--text-secondary)',
+                        }}
+                      >
+                        {node.label}
+                      </span>
+                    </div>
+                    <span
+                      className="text-sm font-medium mb-3 block"
+                      style={{ color: 'var(--accent-secondary)' }}
+                    >
+                      {node.org}
+                    </span>
+                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                      {highlightText(node.description, node.highlights)}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
 
       </div>
