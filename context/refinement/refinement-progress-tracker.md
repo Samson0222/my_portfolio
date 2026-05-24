@@ -30,16 +30,15 @@ Executing second-pass refinements from `02-refinement.md`. Sections 1–4 comple
 - **Section 3 — Journey (2026-05-24 refinement pass):**
   - `NODES` reordered to reverse-chronological by end date: APU (Node 1), Hilti (Node 2), Foodport (Node 3).
   - APU date fixed from `[Insert Date]` to `Nov 2022 – Dec 2025`.
-- **Section 4 — Awards Flip Cards (2026-05-24 refinement pass):**
-  - Complete overhaul of `AwardsBento.tsx`. Static bento cards replaced with 3D Framer Motion flip cards.
-  - Desktop: `grid-cols-2` (2×2 grid), `min-h-[300px]` for height uniformity.
-  - Mobile: horizontal `snap-x snap-mandatory` carousel, `w-[85vw]` cards, `no-scrollbar`.
-  - 3D structure: perspective wrapper → `preserve-3d` motion.div → front/back faces with `backfaceVisibility: 'hidden'`. Back face initialized at `transform: rotateY(180deg)`.
-  - Flip triggered `onClick` only; transition `duration: 0.6` with premium cubic-bezier.
-  - `useReducedMotion` guard: falls back to opacity crossfade (no 3D transform).
-  - Front: category label + massive award title + `RotateCw` + "Click to flip" cue (`opacity-50 animate-pulse`).
-  - Back: `color-mix(in srgb, var(--accent-from) 10%, var(--surface))` tint; subtitle conditionally rendered (absent for Card 4).
-  - Content updated: Card 2 title changed from "Competitor" to "3rd Prize"; Card 1 subtitle updated to include "(Team VeraxAI)".
+- **Section 4 — Awards Flip Cards (2026-05-24, v2 portrait redesign from current-issue.md):**
+  - Cards redesigned as strict portrait format: `w-[280px] h-[380px]`, `rounded-3xl`.
+  - Desktop layout changed from `grid-cols-2` to `flex flex-wrap justify-center gap-6 lg:gap-8` — cards never stretch horizontally.
+  - Mobile: horizontal `snap-x snap-mandatory` carousel maintained; cards use their own fixed `w-[280px]` width.
+  - Front face redesigned: centered `flex-col items-center justify-center` layout — large lucide icon (size 44) inside a glowing radial circle, category label below, "Click to flip" cue anchored `absolute bottom-4 right-4`.
+  - Back face hierarchy: Big Title (top) → Subtitle in `var(--accent-secondary)` (conditional) → Description pushed to bottom via `mt-auto`.
+  - Icons added per card: `Lightbulb`, `HeartPulse`, `GraduationCap`, `ShieldCheck` (from lucide-react).
+  - Icon glow: `color-mix(in srgb, var(--accent-from) 12%, transparent)` background + `box-shadow` with same mix at 20%.
+  - 3D flip mechanics, `useReducedMotion` opacity fallback, and glassmorphism unchanged.
 
 ## In Progress
 
