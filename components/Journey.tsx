@@ -4,6 +4,15 @@ import { motion, useReducedMotion } from 'framer-motion'
 
 const NODES = [
   {
+    date: 'Nov 2022 – Dec 2025',
+    bigTitle: 'BSc (Hons) Artificial Intelligence',
+    label: 'Academic Foundation',
+    org: 'Asia Pacific University (APU)',
+    description:
+      'Graduated with First Class Honours. Built a strong foundation in complex problem-solving, specializing in artificial intelligence and backend orchestration.',
+    highlights: ['First Class Honours'],
+  },
+  {
     date: 'Aug 2024 – Nov 2024',
     bigTitle: 'Business Analyst',
     label: 'Strategic Execution',
@@ -20,15 +29,6 @@ const NODES = [
     description:
       'Developed RESTful APIs to seamlessly connect user interfaces with backend infrastructure. Designed efficient data retrieval architectures to ensure system reliability and smooth client-server communication.',
     highlights: ['RESTful APIs', 'efficient data retrieval'],
-  },
-  {
-    date: '[Insert Date]',
-    bigTitle: 'BSc (Hons) Artificial Intelligence',
-    label: 'Academic Foundation',
-    org: 'Asia Pacific University (APU)',
-    description:
-      'Graduated with First Class Honours. Built a strong foundation in complex problem-solving, specializing in artificial intelligence and backend orchestration.',
-    highlights: ['First Class Honours'],
   },
 ]
 
