@@ -8,7 +8,7 @@ Phase 3.5 — Refinement & Corrections
 
 ## Current Goal
 
-Executing second-pass refinements from `02-refinement.md`. Sections 1–4 complete. Section 5 pending.
+Executing second-pass refinements from `02-refinement.md`. Sections 1–4 complete. **Section 5 next.**
 
 ## Completed
 
@@ -30,15 +30,16 @@ Executing second-pass refinements from `02-refinement.md`. Sections 1–4 comple
 - **Section 3 — Journey (2026-05-24 refinement pass):**
   - `NODES` reordered to reverse-chronological by end date: APU (Node 1), Hilti (Node 2), Foodport (Node 3).
   - APU date fixed from `[Insert Date]` to `Nov 2022 – Dec 2025`.
-- **Section 4 — Awards Flip Cards (2026-05-24, v2 portrait redesign from current-issue.md):**
-  - Cards redesigned as strict portrait format: `w-[280px] h-[380px]`, `rounded-3xl`.
-  - Desktop layout changed from `grid-cols-2` to `flex flex-wrap justify-center gap-6 lg:gap-8` — cards never stretch horizontally.
-  - Mobile: horizontal `snap-x snap-mandatory` carousel maintained; cards use their own fixed `w-[280px]` width.
-  - Front face redesigned: centered `flex-col items-center justify-center` layout — large lucide icon (size 44) inside a glowing radial circle, category label below, "Click to flip" cue anchored `absolute bottom-4 right-4`.
-  - Back face hierarchy: Big Title (top) → Subtitle in `var(--accent-secondary)` (conditional) → Description pushed to bottom via `mt-auto`.
-  - Icons added per card: `Lightbulb`, `HeartPulse`, `GraduationCap`, `ShieldCheck` (from lucide-react).
-  - Icon glow: `color-mix(in srgb, var(--accent-from) 12%, transparent)` background + `box-shadow` with same mix at 20%.
-  - 3D flip mechanics, `useReducedMotion` opacity fallback, and glassmorphism unchanged.
+- **Section 4 — Awards Carousel (2026-05-25, v3 final — theme-aligned infinite carousel):**
+  - **Full component rewrite** from portrait flip-card grid to infinite centered 3D carousel (`w-[320px] h-[480px]`, `rounded-3xl`).
+  - **Infinite carousel mechanics:** `getOffset(i, active)` with modulo normalization; active card `scale: 1 opacity: 1`, adjacent `scale: 0.85 opacity: 0.5`, beyond ±1 invisible.
+  - **Theme-aware glassmorphism:** Card faces use `var(--surface)` + `backdrop-filter: blur(16px)` — light mode `rgba(255,255,255,0.4)`, dark mode `rgba(26,43,76,0.5)`. Text uses `var(--text-primary)` and `var(--text-secondary)`.
+  - **Thematic glow:** Active card `box-shadow: 0 0 28px var(--card-active-glow)`. New CSS variable `--card-active-glow` added to `:root` (`rgba(239,162,105,0.4)`) and `.dark` (`rgba(255,197,45,0.4)`).
+  - **CSS mask-image gradient icons & ornaments:** Replaced raw lucide-react icon imports with SVG data URI strings (white strokes). `GradientMask` component applies `linear-gradient(--accent-from → --accent-to)` shaped by the mask — icons and corner ornaments dynamically inherit the theme gradient.
+  - **Glare sweep removed:** Deleted `@keyframes award-glare-sweep` and `.award-glare` class from `globals.css`.
+  - **Scrollbar fixed:** Carousel wrapper uses `className="relative w-full overflow-hidden"` — no horizontal scrollbar ever appears.
+  - **Desktop nav buttons:** Glassmorphism `hidden md:flex` absolute buttons at `left-6`/`right-6` with `var(--surface)` + `backdrop-filter: blur(12px)` + `var(--border)`.
+  - **Mobile swipe:** Framer Motion `drag="x"` on the card track with `dragElastic={0.2}`, `dragMomentum={false}`, `onDragEnd` velocity/offset threshold navigation. `isDraggingRef` prevents accidental flip on swipe end.
 
 ## In Progress
 

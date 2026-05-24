@@ -3,59 +3,119 @@ System & Layout Role: Act as an expert UI/UX developer and designer specialized 
 Global Theme & Interactive Backgrounds (Thematic Dual-Mode System):
 Implement a thematic light/dark switch that changes the entire mood of the site. Use a premium sans-serif typography system with generous whitespace, high contrast hierarchy, and sleek tracking. 
 * Desktop Interactive Background (three.js): Implement a lightweight canvas background. 
-    * ☀️ Light Mode ("Fresh Summer"): #EAF4F4 background. A gentle, undulating sine-wave plane mimicking a sunlit pool. The custom CSS cursor leaves a faint, quick-fading trail of tiny white "bubbles". Primary Text: #293D36. Accents: #EFA269 to #FEA84B gradient.
-    * 🌙 Dark Mode ("Midnight Ocean"): #081326 background. A particle system of slowly drifting, pulsing points colored in #E7F1FF and #FFC52D (fireflies). The cursor acts as a soft gold light that gently repels nearby particles. Primary Text: #E7F1FF. Accents: #FFC52D to #FFD66A gradient.
+    * ☀️ Light Mode ("Fresh Summer"): #EAF4F4 background. A gentle, undulating sine-wave plane mimicking a sunlit pool. The custom CSS cursor leaves a faint, quick-fading trail of tiny white "bubbles". Primary Text: #15332D. Accents: #E37A2C to #FEB45E gradient / Solid #C9AA81.
+    * 🌙 Dark Mode ("Midnight Ocean"): #081326 background. A particle system of slowly drifting, pulsing points colored in #E7F1FF and #E59400 (fireflies). The cursor acts as a soft gold light that gently repels nearby particles. Primary Text: #E7F1FF. Accents: #E59400 to #FFE270 gradient / Solid #6C9EB3.
 * Mobile Performance Fallback (<768px): Disable all cursor-tracking math. Light mode falls back to a slow CSS mesh gradient; Dark mode keeps simple floating CSS particles.
+* Global Contrast Rule: Any text-white element inside an active gradient element (gradient CTA buttons, active navbar pills) must have [text-shadow:0_2px_4px_rgba(0,0,0,0.6)] applied in both light and dark modes.
 
 Component 1: Floating Responsive Navigation Bar (Sticky Top)
+* Mounted in app/layout.tsx — persists across all pages without re-mounting on navigation.
 * Create a centered, floating pill-shaped header with a glassmorphism effect (backdrop-filter: blur(16px), subtle border).
-* Left: Circular avatar slot (acts as 'Home').
-* Center (Desktop Only): Text links: "About", "Projects", "Playground", "Contact". 
-* Active State: Highlighted with a pill-shaped background using the theme's Primary Accent gradient and contrasting text.
+* Left: Gradient avatar pill, non-clickable on desktop.
+* Center (Desktop Only, ≥768px): Text links: "Home", "About", "Projects", "Playground", "Contact". Active link determined by usePathname() from next/navigation.
+* Active State: Gradient pill background, text-white, [text-shadow:0_2px_4px_rgba(0,0,0,0.6)]. Active item remains at opacity-100 permanently.
+* Inactive State: opacity-60 by default. On hover: transition to opacity-100.
 * Right: Theme toggle switch (Moon/Sun icon).
-* Mobile Behavior (<768px): Hide center links. Display a hamburger menu triggering a sliding right-side sheet.
+* Mobile Layout (<768px): Hide center links. Mobile pill container: w-[90vw] or w-full max-w-md, justify-between. Avatar stays absolute left; Theme Toggle + Hamburger stay absolute right. Hamburger triggers a sliding right-side sheet with focus trap and close-on-click-outside.
 
 Component 2: Section 1 — The Hero Intro
-* Layout (Desktop): Full-height (vh-100), two-column asymmetrical layout. Left column holds a large circular avatar with a subtle, multi-layered glowing border. Right column vertically stacks content.
-* Layout (Mobile): Vertical stack. Center avatar at the top (scaled to 70%), followed by left-aligned text and stacked buttons.
-* Content: 
-    * Status Pill (Top): "AI Developer & Strategist" with a pulsing dot.
-    * Headline: "Hi, I'm Samson. Engineer by trade. Strategist by nature." Apply the primary gradient to "Engineer" and "Strategist". 
-    * Sub-headline: "I am a recent AI graduate who loves building beneath the surface. From engineering resilient backend architectures to orchestrating multi-agent workflows, I turn complex technical challenges into intelligent, real-world solutions." (Highlight "backend architectures" and "multi-agent workflows" in secondary accent color: Light #C9AA81 | Dark #6C9EB3).
+* Layout (Desktop): Full-height (min-h-screen). Outer flex-col wrapper: Status Pill centered at top, then a two-column asymmetric flex row (avatar left, content right).
+* Layout (Tablet, stacked): When too narrow for 2-column but wider than mobile, the inner row collapses to flex-col. All content centers via items-center and text-center. Button row uses justify-center.
+* Layout (Mobile): Same vertical stack with same centering rules.
+* Status Pill (Top Center):
+    * Positioned above the 2-column row, centered via mx-auto.
+    * Text: "Available for new opportunities" with the existing pulsing green indicator dot.
+* Avatar Container:
+    * Shape: rounded-3xl or rounded-[32px] (squircle). Aspect ratio 1:1 or 4:5.
+    * Content: Empty placeholder styled with subtle inner gradient + glassmorphism to look intentional (no placeholder text).
+    * 3D Tilt: Parent wrapper has style={{ perspective: 1000 }}. useMotionValue + useTransform + useSpring map mouse coordinates to rotateX/rotateY (±10° max). Resets to 0 on onMouseLeave. Disabled entirely if useReducedMotion returns true.
+* Headline:
+    * Size: text-5xl or text-6xl on desktop (refined down from previous 6xl/7xl).
+    * Forced two-line break via <span className="block">:
+        * Line 1: "Hi, I'm Samson."
+        * Line 2: "Engineer by trade. Strategist by nature." — gradient-text applied to "Engineer" and "Strategist" individually.
+* Description:
+    * Size: text-sm or text-base with leading-relaxed.
+    * Copy: "I am a recent AI graduate with First Class Honours who thrives on building complex systems beneath the surface. My focus lies in orchestrating intelligent multi-agent workflows and engineering highly resilient backend architectures. By blending advanced server-side automation with a sharp business analyst mindset, I translate ambitious strategic goals into secure, deterministic digital solutions."
+    * Highlighted phrases (apply both var(--accent-secondary) color AND font-medium):
+        * "First Class Honours"
+        * "intelligent multi-agent workflows"
+        * "resilient backend architectures"
+        * "secure, deterministic digital solutions"
 * CTAs (Button Hover Dynamics):
-    * Primary ("View My Work"): Gradient background. On hover: scale(1.02), intensify gradient brightness, expand drop shadow glow. Transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1).
+    * Layout: flex flex-row always (never stacks vertically). Gap: gap-6 or gap-8 on desktop. justify-center when stacked on tablet/mobile.
+    * Explicit responsive sizing: text-xs px-3 py-2 on mobile → sm:text-sm → md:text-base px-6 py-3 on desktop.
+    * Primary ("View My Work"): Gradient background, text-white with text-shadow. On hover: scale(1.02), intensify gradient brightness, expand drop shadow glow. Transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1).
     * Secondary ("Read My Story →"): Glassy outline. On hover: scale(1.02), background fills with a soft, low-opacity wash of the primary accent color, text/border shift to full accent color.
 
 Component 3: Section 2 — My Journey (Timeline)
-* Layout (Desktop): Vertical, staggered timeline. Central semi-transparent spine (Light: watery blue; Dark: muted navy). Glassmorphism cards alternate Left/Right.
-* Layout (Mobile): Shift spine to far-left edge. Stack all cards vertically on the right.
-* Nodes & Animation: Nodes use the primary accent color with a glowing drop-shadow. Add scroll-triggered fade-up animations.
-* Content: Headline "The Path So Far." (Gradient on "The Path"). Subtext: "A brief look at my professional and academic foundation."
-    * Node 1: "Strategic Execution" | "Business Analyst | Hilti • Aug 2024 – Nov 2024". (Highlight "automated core business operations").
-    * Node 2: "Core Engineering" | "Backend Developer | Foodport • Dec 2023 – Jun 2024". (Highlight "RESTful APIs" and "efficient data retrieval").
-    * Node 3: "Academic Foundation" | "BSc (Hons) Artificial Intelligence | Asia Pacific University (APU)". (Highlight "First Class Honours").
+* Layout (Desktop): Asymmetrical vertical timeline. The semi-transparent spine is positioned off-center to the left (~22% width mark). Dates sit on the left side of the spine, right-aligned towards the node. Glassmorphism content cards sit on the right side of the spine.
+* Layout (Mobile): Shift the spine to the far-left edge. Dates move inside the content card, stacking cleanly above the Big Title.
+* Nodes & Animation: Nodes use the primary accent color with a glowing drop-shadow. Scroll-triggered fade-up animations guarded with useReducedMotion.
+* Content & Typography Hierarchy: 
+    * Headline: "The Path So Far." (Gradient on "The Path"). Subtext: "A brief look at my professional and academic foundation."
+    * Big Title (Role/Degree): High-contrast, bold, text-xl.
+    * Node Label: A pill-shaped container (subtle border/background). Inline-right of Big Title on Desktop; wraps below on Mobile.
+    * Secondary Title (Organization): Colored using var(--accent-secondary).
+    * Description: text-sm, var(--text-secondary). Highlighted keywords in var(--accent-secondary).
+* Node 1 (Top — most recent end date):
+    * Date: "Nov 2022 – Dec 2025"
+    * Big Title: "BSc (Hons) Artificial Intelligence" | Label: "Academic Foundation"
+    * Secondary Title: "Asia Pacific University (APU)"
+    * Description: "Graduated with First Class Honours. Built a strong foundation in complex problem-solving, specializing in artificial intelligence and backend orchestration." (Highlight "First Class Honours").
+* Node 2 (Middle):
+    * Date: "Aug 2024 – Nov 2024"
+    * Big Title: "Business Analyst" | Label: "Strategic Execution"
+    * Secondary Title: "Hilti"
+    * Description: "Configured technical enterprise platforms and automated core business operations. Translated user feedback and business needs into actionable development workflows, bridging the gap between strategy and technical execution." (Highlight "automated core business operations").
+* Node 3 (Bottom):
+    * Date: "Dec 2023 – Jun 2024"
+    * Big Title: "Backend Developer" | Label: "Core Engineering"
+    * Secondary Title: "Foodport"
+    * Description: "Developed RESTful APIs to seamlessly connect user interfaces with backend infrastructure. Designed efficient data retrieval architectures to ensure system reliability and smooth client-server communication." (Highlight "RESTful APIs" and "efficient data retrieval").
 
-Component 4: Section 3 — My Awards (Bento Grid)
-* Layout (Desktop): CSS Grid Bento. Card 1 spans 2 columns wide. Cards 2, 3, 4 are mixed sizes fitting a cohesive rectangle. 24px squircle radiuses.
-* Layout (Mobile): Disable CSS Grid. Stack all cards into a single vertical column (flex-col).
-* Hover State: Glassmorphism base. On hover: smooth scale(1.02) and cast a soft thematic glow (Light: #EFA269 shadow; Dark: #FFC52D shadow).
-* Content: Headline "My Awards & Recognition." (Gradient on "Awards & Recognition"). Subtext: "Milestones in innovation, academic excellence, and competitive problem-solving."
-    * Card 1: "Finalist" | "Hilti ITC 2024 (Team VeraxAI)". (Highlight "AI-powered HR system").
-    * Card 2: "3rd Prize" | "Medical Grand Challenge (Team CarciScan)". (Highlight "intersection of healthcare").
-    * Card 3: "First Class Honours" | "BSc Artificial Intelligence". (Highlight "highest distinction").
-    * Card 4: "RCCE Workshop". (Highlight "built into the foundation").
+Component 4: Section 3 — My Awards (Infinite 3D Carousel)
+* Layout (All viewports): Infinite centered carousel. Active card: scale 1, opacity 1. Side cards (offset ±1): scale 0.85, opacity 0.5. Cards beyond offset ±1: opacity 0 (invisible). Card dimensions: w-[320px] h-[480px], rounded-3xl.
+* Navigation: Prev/Next circular glassmorphism buttons positioned at computed offsets from center. Dot indicator row below carousel. Clicking an inactive side card centers it (click-to-center). Navigating auto-unflips the active card.
+* Interaction: 3D flip (rotateY) triggered onClick on the active card only. useReducedMotion guard: duration: 0 for both carousel and flip transitions.
+* Premium Aesthetics (Certificate/Award Card style): Card background is fixed at #f2f8f8 (not theme-aware) for both front and back. Text hardcoded: title #15332D, description rgba(21,51,45,0.65), accent/ornaments #C9AA81.
+    * Watercolor blobs: two blur-3xl radial gradient divs at opposing corners (warm amber + cool teal).
+    * Inset border frame: 16px inset, 1px solid rgba(201,170,129,0.35), rounded-2xl, overflow-hidden.
+    * Glare sweep: .award-glare CSS animation — diagonal white gradient strip sweeping across the inset frame every 5s.
+    * Corner ornaments: SVG botanical line-art at top-left and bottom-right, color #C9AA81.
+* Front Face: Centered layout. lucide-react icon (strokeWidth 1.4, color #C9AA81) inside radial glow circle. Category label below (tracking-widest uppercase). "Click to read more" italic cue at absolute bottom — only visible on active card.
+* Back Face: Title → conditional Subtitle → decorative divider → Description. All vertically centered.
+* Section Header: "My Awards & Recognition." (gradient on "Awards & Recognition"). Subtext: "Milestones in innovation, academic excellence, and competitive problem-solving."
+* Card 1: Lightbulb | "Innovation & Enterprise" / "Finalist" | "Hilti ITC 2024"
+* Card 2: HeartPulse | "Health & Technology" / "3rd Prize" | "Medical Grand Challenge"
+* Card 3: GraduationCap | "Academic Excellence" / "First Class Honours" | "BSc Artificial Intelligence"
+* Card 4: ShieldCheck | "Security & Resilience" / "RCCE Workshop" | (No Subtitle)
 
 Component 5: Section 4 — Core Capabilities
-* Layout (Desktop): Clean 3-Column Feature Grid. Equal height cards, 24px radiuses.
-* Layout (Mobile): Horizontal swipeable carousel. Use flex-row, overflow-x-auto, scrollbar-width: none, and snap-x mandatory. Cards should be ~85vw wide and snap-center.
-* Tags: Frosted-glass pill buttons at the bottom. On hover, text/border subtly glows with the primary accent color.
-* Content: Headline "Core Capabilities." (Gradient on "Capabilities").
-    * Block 1 (Intelligent Orchestration): Highlight "multi-agent workflows". Tags: LangGraph • OpenRouter • Model Context Protocol (MCP) • LLM Integration.
-    * Block 2 (Resilient Infrastructure): Highlight "server-side architectures". Tags: Backend Architecture • RESTful APIs • Database Management • System Reliability.
-    * Block 3 (Modern Engineering & Strategy): Highlight "AI-augmented development environments". Tags: Claude Code • Cursor • Harness Engineering • Workflow Automation • Technical Scoping.
+* Layout (Desktop): Clean 3-column feature grid (grid-cols-3). Each card: flex flex-col justify-between h-full so toolkit tags are always flush at the bottom. Equal height via CSS Grid stretch.
+* Layout (Mobile): Framer Motion drag="x" carousel (replaces CSS scroll-snap). Cards: portrait-oriented, w-[75vw] min-h-[55vh]. dragConstraints computed dynamically on mount/resize. onDragEnd snaps to nearest card. Active card: scale 1, opacity 1. Adjacent peeking cards: scale 0.9, opacity 0.6 — interpolated continuously via useMotionValue + useTransform during drag.
+* Desktop Glare Effect: Each card wrapper listens to onMouseMove. An absolutely-positioned overlay div (pointer-events-none) has its background mutated directly via useRef (no setState — zero jank). The gradient is radial-gradient(circle at ${x}px ${y}px, <color>, transparent 60%). Resets on onMouseLeave. Theme colors read via useTheme() behind a mounted state guard. Light mode: rgba(239, 162, 105, 0.4). Dark mode: rgba(255, 197, 45, 0.4).
+* Card Aesthetics: Glassmorphism base (semi-transparent background, backdrop-filter: blur(16px), 1px border, border-radius: 24px). No icons.
+* Toolkit Tags: Frosted-glass pill buttons flush at the bottom (mt-auto). On hover: text and border transition to var(--accent-from).
+* Content & Typography:
+    * Headline: "Core Capabilities." (gradient on "Capabilities"). Subtext: "The methodologies and instruments I use to turn strategic ideas into functional reality."
+    * Highlighted phrases use the primary accent gradient (gradient-text class), not the secondary accent.
+* Block 1 — Intelligent Orchestration:
+    * Description: "Designing and deploying deterministic, multi-agent architectures that automate intricate workflows and decision-making processes. By shifting away from chaotic, unpredictable prompts and moving toward structured state machines, I build reliable server-side AI systems capable of executing complex, multi-step operations with strict operational guardrails and absolute consistency."
+    * Highlights: "multi-agent architectures", "structured state machines"
+    * Tags: LangGraph • OpenRouter • Model Context Protocol (MCP) • LLM Integration
+* Block 2 — Resilient Infrastructure:
+    * Description: "Engineering highly scalable server-side environments, high-precision retrieval pipelines, and optimized database queries that keep data moving flawlessly behind the scenes. I focus on system reliability, utilizing structural checkpointing and asynchronous testing to guarantee that client-server communication remains lightning-fast, secure, and entirely fault-tolerant under heavy production loads."
+    * Highlights: "highly scalable server-side environments", "entirely fault-tolerant"
+    * Tags: Backend Architecture • RESTful APIs • Database Management • System Reliability
+* Block 3 — Modern Engineering & Strategy:
+    * Description: "Leveraging cutting-edge, AI-integrated development workflows to rapidly prototype, write precision code, and deploy intelligent features at scale. I blend this technical agility with a rigorous business analyst background, translating user feedback, process maps, and high-level strategy into actionable backend implementations that solve real-world problems."
+    * Highlights: "AI-integrated development workflows", "rigorous business analyst background"
+    * Tags: Cursor • Prompt Strategy • Workflow Automation • Technical Scoping
 
 Component 6: Section 5 — The Footer (CTA)
-* Layout (Desktop): Minimalist full-width footer, faint 1px top border. Left-aligned copyright, Right-aligned nav links.
-* Layout (Mobile): Vertical stack. Center contact links in a row, copyright centered underneath.
-* Aesthetics: Solid, formal typography (14px). Hovering over links transitions text to the primary accent color.
-* Content: Left: "© 2026 Samson. Crafted with precision." | Right: "Email", "LinkedIn", "GitHub".
+* Layout (Desktop): Minimalist full-width footer, faint 1px top border. Brand section left, social icons center, copyright right.
+* Layout (Mobile): Vertical stack. Social links centered in a row, copyright centered underneath.
+* Aesthetics: Solid, formal typography (14px). Hovering over links transitions text to the primary accent color. Each icon has a tooltip on hover showing the link label.
+* Social Links: GitHub (https://github.com/Samson0222), LinkedIn (https://www.linkedin.com/in/samson-lai-942a3b259), Email (mailto via Gmail compose).
+* Copyright: "© 2026 Samson Lai. All rights reserved." (dynamic year via new Date().getFullYear()).

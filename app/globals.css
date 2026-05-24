@@ -17,6 +17,7 @@
   --nav-bg:           rgba(255, 255, 255, 0.65);
   --active-text:      #FFFFFF;
   --spine-color:      rgba(100, 180, 200, 0.3);
+  --card-active-glow: rgba(239, 162, 105, 0.4);
 }
 
 /* ─── Dark Mode: "Midnight Ocean & Fireflies" ────────────────────────────── */
@@ -33,6 +34,7 @@
   --nav-bg:           rgba(8, 19, 38, 0.65);
   --active-text:      #FFFFFF;
   --spine-color:      rgba(26, 43, 76, 0.6);
+  --card-active-glow: rgba(255, 197, 45, 0.4);
 }
 
 /* ─── Tailwind v4 theme mapping ──────────────────────────────────────────── */
@@ -70,3 +72,4 @@ body {
 /* Hide scrollbar for the mobile capabilities carousel */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
