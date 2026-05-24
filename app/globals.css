@@ -8,12 +8,12 @@
   --background:       #EAF4F4;
   --surface:          rgba(255, 255, 255, 0.4);
   --surface-solid:    #FFFFFF;
-  --text-primary:     #293D36;
-  --text-secondary:   rgba(41, 61, 54, 0.6);
-  --accent-from:      #EFA269;
-  --accent-to:        #FEA84B;
+  --text-primary:     #15332D;
+  --text-secondary:   rgba(21, 51, 45, 0.6);
+  --accent-from:      #FF9533;
+  --accent-to:        #FFCE54;
   --accent-secondary: #C9AA81;
-  --border:           rgba(41, 61, 54, 0.1);
+  --border:           rgba(21, 51, 45, 0.1);
   --nav-bg:           rgba(255, 255, 255, 0.65);
   --active-text:      #FFFFFF;
   --spine-color:      rgba(100, 180, 200, 0.3);
@@ -26,12 +26,12 @@
   --surface-solid:    #1A2B4C;
   --text-primary:     #E7F1FF;
   --text-secondary:   rgba(231, 241, 255, 0.55);
-  --accent-from:      #FFC52D;
-  --accent-to:        #FFD66A;
+  --accent-from:      #E59400;
+  --accent-to:        #FFE270;
   --accent-secondary: #6C9EB3;
   --border:           rgba(231, 241, 255, 0.08);
   --nav-bg:           rgba(8, 19, 38, 0.65);
-  --active-text:      #081326;
+  --active-text:      #FFFFFF;
   --spine-color:      rgba(26, 43, 76, 0.6);
 }
 

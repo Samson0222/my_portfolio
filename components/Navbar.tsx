@@ -21,11 +21,8 @@ export function Navbar() {
   const sheetRef = useRef<HTMLDivElement>(null)
   const pathname = usePathname()
 
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  useEffect(() => { setMounted(true) }, [])
 
-  // Close sheet on outside click or Escape
   useEffect(() => {
     if (!mobileOpen) return
     const onMouseDown = (e: MouseEvent) => {
@@ -44,7 +41,6 @@ export function Navbar() {
     }
   }, [mobileOpen])
 
-  // Lock body scroll while sheet is open
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
@@ -55,9 +51,10 @@ export function Navbar() {
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname.startsWith(href)
 
+  // Separator — hidden on mobile, visible on desktop
   const separator = (
     <div
-      className="h-5 w-px flex-shrink-0"
+      className="hidden md:block h-5 w-px flex-shrink-0"
       style={{ background: 'var(--border)' }}
     />
   )
@@ -67,7 +64,8 @@ export function Navbar() {
       {/* ── Floating pill header ─────────────────────────────────────────── */}
       <header className="fixed top-4 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
         <nav
-          className="flex items-center gap-4 px-4 py-2 rounded-full pointer-events-auto"
+          className="flex items-center gap-4 px-4 py-2 rounded-full pointer-events-auto
+                     w-[90vw] max-w-md md:w-auto md:max-w-none"
           style={{
             backdropFilter: 'blur(16px)',
             WebkitBackdropFilter: 'blur(16px)',
@@ -87,7 +85,7 @@ export function Navbar() {
 
           {separator}
 
-          {/* Desktop links */}
+          {/* Desktop links — hidden on mobile */}
           <div className="hidden md:flex items-center gap-1">
             {NAV_LINKS.map(link => {
               const active = isActive(link.href)
@@ -100,10 +98,21 @@ export function Navbar() {
                     active
                       ? {
                           background: `linear-gradient(to right, var(--accent-from), var(--accent-to))`,
-                          color: 'var(--active-text)',
+                          color: '#fff',
+                          textShadow: '0 2px 4px rgba(0,0,0,0.6)',
+                          opacity: 1,
                         }
-                      : { color: 'var(--text-primary)' }
+                      : {
+                          color: 'var(--text-primary)',
+                          opacity: 0.6,
+                        }
                   }
+                  onMouseEnter={e => {
+                    if (!active) (e.currentTarget as HTMLElement).style.opacity = '1'
+                  }}
+                  onMouseLeave={e => {
+                    if (!active) (e.currentTarget as HTMLElement).style.opacity = '0.6'
+                  }}
                 >
                   {link.label}
                 </Link>
@@ -113,46 +122,51 @@ export function Navbar() {
 
           {separator}
 
-          {/* Theme toggle */}
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className="w-8 h-8 flex items-center justify-center rounded-full transition-colors"
-            style={{ color: 'var(--text-primary)' }}
-            onMouseEnter={e =>
-              (e.currentTarget.style.background = 'var(--surface)')
-            }
-            onMouseLeave={e =>
-              (e.currentTarget.style.background = 'transparent')
-            }
-          >
-            {mounted ? (
-              resolvedTheme === 'dark' ? (
-                <Sun size={15} strokeWidth={2} />
-              ) : (
-                <Moon size={15} strokeWidth={2} />
-              )
-            ) : (
-              <span className="w-4 h-4" />
-            )}
-          </button>
+          {/* Mobile spacer — pushes right controls to the far right */}
+          <div className="flex-1 md:hidden" />
 
-          {/* Hamburger — mobile only */}
-          <button
-            className="md:hidden w-8 h-8 flex items-center justify-center rounded-full transition-colors"
-            style={{ color: 'var(--text-primary)' }}
-            onClick={() => setMobileOpen(true)}
-            aria-label="Open menu"
-            aria-expanded={mobileOpen}
-            onMouseEnter={e =>
-              (e.currentTarget.style.background = 'var(--surface)')
-            }
-            onMouseLeave={e =>
-              (e.currentTarget.style.background = 'transparent')
-            }
-          >
-            <Menu size={15} strokeWidth={2} />
-          </button>
+          {/* Right controls — theme toggle + hamburger */}
+          <div className="flex items-center gap-2">
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="w-8 h-8 flex items-center justify-center rounded-full transition-colors"
+              style={{ color: 'var(--text-primary)' }}
+              onMouseEnter={e =>
+                (e.currentTarget.style.background = 'var(--surface)')
+              }
+              onMouseLeave={e =>
+                (e.currentTarget.style.background = 'transparent')
+              }
+            >
+              {mounted ? (
+                resolvedTheme === 'dark' ? (
+                  <Sun size={15} strokeWidth={2} />
+                ) : (
+                  <Moon size={15} strokeWidth={2} />
+                )
+              ) : (
+                <span className="w-4 h-4" />
+              )}
+            </button>
+
+            {/* Hamburger — mobile only */}
+            <button
+              className="md:hidden w-8 h-8 flex items-center justify-center rounded-full transition-colors"
+              style={{ color: 'var(--text-primary)' }}
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={mobileOpen}
+              onMouseEnter={e =>
+                (e.currentTarget.style.background = 'var(--surface)')
+              }
+              onMouseLeave={e =>
+                (e.currentTarget.style.background = 'transparent')
+              }
+            >
+              <Menu size={15} strokeWidth={2} />
+            </button>
+          </div>
         </nav>
       </header>
 
@@ -205,23 +219,34 @@ export function Navbar() {
 
         {/* Sheet links */}
         <nav className="flex flex-col gap-1 px-4">
-          {NAV_LINKS.map(link => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="px-4 py-3 rounded-2xl text-base font-medium transition-colors"
-              style={{ color: 'var(--text-primary)' }}
-              onMouseEnter={e =>
-                ((e.currentTarget as HTMLElement).style.background = 'var(--surface)')
-              }
-              onMouseLeave={e =>
-                ((e.currentTarget as HTMLElement).style.background = 'transparent')
-              }
-            >
-              {link.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map(link => {
+            const active = isActive(link.href)
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="px-4 py-3 rounded-2xl text-base font-medium transition-all duration-200"
+                style={
+                  active
+                    ? {
+                        background: `linear-gradient(to right, var(--accent-from), var(--accent-to))`,
+                        color: '#fff',
+                        textShadow: '0 2px 4px rgba(0,0,0,0.6)',
+                      }
+                    : { color: 'var(--text-primary)' }
+                }
+                onMouseEnter={e => {
+                  if (!active) (e.currentTarget as HTMLElement).style.background = 'var(--surface)'
+                }}
+                onMouseLeave={e => {
+                  if (!active) (e.currentTarget as HTMLElement).style.background = 'transparent'
+                }}
+              >
+                {link.label}
+              </Link>
+            )
+          })}
         </nav>
       </div>
     </>
