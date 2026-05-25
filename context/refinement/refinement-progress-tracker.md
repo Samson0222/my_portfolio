@@ -8,7 +8,7 @@ Phase 3.5 — Refinement & Corrections
 
 ## Current Goal
 
-Executing second-pass refinements from `02-refinement.md`. Sections 1–4 complete. **Section 5 next.**
+Section 5 (Capabilities) v5 refinement implemented. Awaiting approval before commit.
 
 ## Completed
 
@@ -41,13 +41,36 @@ Executing second-pass refinements from `02-refinement.md`. Sections 1–4 comple
   - **Desktop nav buttons:** Glassmorphism `hidden md:flex` absolute buttons at `left-6`/`right-6` with `var(--surface)` + `backdrop-filter: blur(12px)` + `var(--border)`.
   - **Mobile swipe:** Framer Motion `drag="x"` on the card track with `dragElastic={0.2}`, `dragMomentum={false}`, `onDragEnd` velocity/offset threshold navigation. `isDraggingRef` prevents accidental flip on swipe end.
 
+- **Section 5 — Capabilities v2 (2026-05-25, refined pass #2 from `current-issue.md`):**
+  - **StarBorder wrapper:** New `components/StarBorder.tsx` (React Bits pattern). Desktop cards wrapped in `<StarBorder color="var(--accent-from)" speed="8s" className="rounded-3xl ...">`. CSS in `globals.css`: `.star-border-container` (1px padding, overflow:hidden), `.border-gradient-top/bottom` (radial gradient radials animated alternate).
+  - **Icons:** `lucide-react` icons inline with card titles — `<Network>` (Orchestration), `<Server>` (Infrastructure), `<Terminal>` (Strategy). `size={20} strokeWidth={1.5} color="var(--accent-from)"`. Shared `<CardContent />` component used in both desktop and mobile cards.
+  - **Separators:** Two `<Separator />` divs (`h-px`, `color-mix(in srgb, var(--accent-secondary) 20%, transparent)`) between Header→Body and Body→Footer sections. `my-6` spacing.
+  - **Highlight style changed:** `gradient-text` class removed from `renderDescription()`. Now uses `style={{ color: 'var(--accent-from)', fontWeight: 500 }}` — solid accent color is cleaner in long paragraphs.
+  - **No hover/glare effects:** StarBorder animation is always-on (no hover trigger) to prevent future WebGL cursor conflicts. No Framer Motion in this component.
+  - **Breakpoint raised to `lg:`:** Desktop flex row and mobile carousel split at 1024px.
+  - **Bottom padding:** Section wrapper uses `py-24 pb-40` — luxurious whitespace before the footer.
+
+- **Section 5 — Capabilities v5 (2026-05-25, conic sweep border + Section 4-style infinite carousel):**
+  - **StarBorder rewritten — conic gradient sweep:** Replaced radial blob animation (`.border-gradient-bottom/top`) with a single `.border-gradient-spin` div using `conic-gradient(from var(--star-border-angle) at 50% 50%, transparent 35%, var(--star-color) 50%, transparent 65%)`. `@property --star-border-angle { syntax: '<angle>' }` enables smooth interpolation. Sweeping spotlight effect is visibly more dramatic than the radial blob approach. Speed changed from `8s` to `4s`.
+  - **Gradient blobs added to cards:** Both desktop (StarBorder) and mobile cards now have two `blur-3xl` radial gradient blobs at opposing corners: top-right `var(--accent-from)` (20% opacity), bottom-left `var(--accent-to)` (15% opacity). Adds visible color depth without breaking the opaque surface or glassmorphism.
+  - **Mobile carousel converted to Section 4 pattern:** Replaced Framer Motion drag-track approach with `getOffset(i, active)` modulo-based infinite carousel. Cards are `position: absolute` centered with `x: offset * cardStep`. Active: `scale:1 opacity:1`, adjacent ±1: `scale:0.85 opacity:0.5`, beyond: `opacity:0`. Spring-less `animate()` with `ease: [0.25, 1, 0.5, 1]` transition.
+  - **Dot indicators added:** Same pill-style dots as Section 4 (`width: 20 active, 8 inactive`, gradient fill when active).
+  - **`cardHeight` state added:** `Math.min(Math.max(window.innerHeight * 0.7, 420), 520)` — responsive height that works landscape and portrait. `cardStep = cardWidth + 28`.
+  - **Swipe gesture:** Same Section 4 pattern — drag wrapper `position: absolute inset-0`, `dragConstraints: 0,0`, `onDragEnd` checks offset > 60px or velocity > 400px/s to navigate.
+
+- **Section 5 — Capabilities v4 (2026-05-25, final StarBorder fix + carousel restore):**
+  - **StarBorder bleed fully fixed:** `.inner-content` changed from `rgba(255,255,255,0.95)` to `var(--surface-solid)` (`#FFFFFF` light / `#1A2B4C` dark — fully opaque). Root cause: any semi-transparent background allows the animated gradient blobs (z-index: 0) to show through the card face. Only `var(--surface-solid)` guarantees the gradient is visible solely through the 1px `padding` gap on `.star-border-container`. Removed `backdrop-filter` (no effect on opaque backgrounds) and `.dark .inner-content` override rule.
+  - **Framer Motion drag carousel restored:** CSS `snap-x` approach (v3) dropped — it did not reproduce the Section 4 active/adjacent scale-opacity effect. Restored `useMotionValue`, `useTransform`, `useReducedMotion`, `animate`, `PanInfo`. `MobileCard` uses continuous `useTransform` interpolation: scale `[0.9, 1, 0.9]`, opacity `[0.6, 1, 0.6]`. `onDragEnd` snaps via velocity projection + spring animation.
+  - **Card sizing updated:** `cardWidth = Math.min(window.innerWidth * 0.85, 360)` (was `window.innerWidth * 0.75`). `CARD_GAP = 24` (gap-6, was 16). Matches CSS `w-[85vw] max-w-[360px] shrink-0`.
+  - **Desktop layout:** `lg:flex lg:flex-row lg:justify-center lg:gap-8 items-stretch` (flex row, not CSS grid).
+  - **Mobile cards retain glassmorphism:** `var(--surface)` + `backdrop-filter: blur(16px)` + `1px var(--border)` — genuine glassmorphism without StarBorder animation conflict.
+
 ## In Progress
 
 - None.
 
 ## Next Up
 
-- **Section 5 — Capabilities (`Capabilities.tsx`):** Expanded copy with `gradient-text` highlights, ref-based glare effect (no useState), Framer Motion `drag="x"` mobile carousel with `useTransform` scale/opacity interpolation.
 - Phase 4: WebGL Backgrounds & Complex Logic (React Three Fiber)
   - Dark mode: THREE.Points particle system + WebGL raycaster cursor.
   - Light mode: GLSL water plane shader + DOM ripple cursor (disabled on mobile).

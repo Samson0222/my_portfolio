@@ -92,23 +92,30 @@ Component 4: Section 3 — My Awards (Infinite 3D Carousel)
 * Card 4: ShieldCheck | "Security & Resilience" / "RCCE Workshop" | (No Subtitle)
 
 Component 5: Section 4 — Core Capabilities
-* Layout (Desktop): Clean 3-column feature grid (grid-cols-3). Each card: flex flex-col justify-between h-full so toolkit tags are always flush at the bottom. Equal height via CSS Grid stretch.
-* Layout (Mobile): Framer Motion drag="x" carousel (replaces CSS scroll-snap). Cards: portrait-oriented, w-[75vw] min-h-[55vh]. dragConstraints computed dynamically on mount/resize. onDragEnd snaps to nearest card. Active card: scale 1, opacity 1. Adjacent peeking cards: scale 0.9, opacity 0.6 — interpolated continuously via useMotionValue + useTransform during drag.
-* Desktop Glare Effect: Each card wrapper listens to onMouseMove. An absolutely-positioned overlay div (pointer-events-none) has its background mutated directly via useRef (no setState — zero jank). The gradient is radial-gradient(circle at ${x}px ${y}px, <color>, transparent 60%). Resets on onMouseLeave. Theme colors read via useTheme() behind a mounted state guard. Light mode: rgba(239, 162, 105, 0.4). Dark mode: rgba(255, 197, 45, 0.4).
-* Card Aesthetics: Glassmorphism base (semi-transparent background, backdrop-filter: blur(16px), 1px border, border-radius: 24px). No icons.
-* Toolkit Tags: Frosted-glass pill buttons flush at the bottom (mt-auto). On hover: text and border transition to var(--accent-from).
+* Layout (Desktop ≥ 1024px): Centered flex row (`lg:flex lg:flex-row lg:justify-center lg:gap-8 items-stretch`) at the lg: breakpoint. Each card: `w-[85vw] max-w-[360px] shrink-0` (no `h-full`) inside a StarBorder wrapper — `items-stretch` on the parent row equalises all card heights; `flex-1` on description pushes tags flush to the bottom. Decorative gradient blobs inside each card: top-right warm (`--accent-from` 20%) + bottom-left cool (`--accent-to` 15%), `blur-3xl`, absolutely positioned.
+* Layout (Mobile + Tablet < 1024px): Section 4-style infinite carousel. `getOffset(i, active)` modulo normalization. Cards are `position: absolute`, centered, animated via Framer Motion `animate={{ x: offset * cardStep, scale, opacity, zIndex }}`. Active: scale 1 opacity 1. Adjacent ±1: scale 0.85 opacity 0.5. Beyond: opacity 0. Drag wrapper captures swipe (offset > 60px or velocity > 400px/s → navigate). Dot indicators below. Cards use `var(--surface)` glassmorphism + same gradient blobs as desktop.
+* Card Wrapper (Desktop): `<StarBorder as="div" color="var(--accent-from)" speed="4s" className="rounded-3xl w-[85vw] max-w-[360px] shrink-0">`. StarBorder uses a conic-gradient sweep (not radial blobs): `@property --star-border-angle` with `@keyframes star-border-spin` rotates a `conic-gradient` spotlight around the card border every 4s. `.star-border-container` is `display: flex; flex-direction: column` for proper height propagation. `.inner-content` uses `flex: 1; min-height: 0; background: var(--surface-solid)` — fully opaque so the spinning gradient is only visible through the 1px padding gap. No hover effects — always-on to prevent future WebGL cursor conflicts.
+* Card Internal Layout (three sections):
+    * Header: flex flex-row items-center gap-3 — Icon (lucide-react, var(--accent-from)) + Title (text-lg font-bold, var(--text-primary)).
+    * Separator: h-px div, color-mix(in srgb, var(--accent-secondary) 20%, transparent), my-6.
+    * Body: Description text-sm leading-relaxed var(--text-secondary), flex-1.
+    * Separator: same.
+    * Footer: Toolkit Tags (flush at bottom).
+* Icons (inline with title): Block 1 → Network, Block 2 → Server, Block 3 → Terminal. All size={20} strokeWidth={1.5} color=var(--accent-from).
+* Toolkit Tags: Frosted-glass pill buttons. On hover: text and border transition to var(--accent-from).
+* Section Padding: py-24 pb-40 — luxurious whitespace before the footer.
 * Content & Typography:
     * Headline: "Core Capabilities." (gradient on "Capabilities"). Subtext: "The methodologies and instruments I use to turn strategic ideas into functional reality."
-    * Highlighted phrases use the primary accent gradient (gradient-text class), not the secondary accent.
-* Block 1 — Intelligent Orchestration:
+    * Highlighted phrases: solid color var(--accent-from) + font-weight 500 (NOT gradient-text — too noisy in long paragraphs).
+* Block 1 — Intelligent Orchestration (icon: Network):
     * Description: "Designing and deploying deterministic, multi-agent architectures that automate intricate workflows and decision-making processes. By shifting away from chaotic, unpredictable prompts and moving toward structured state machines, I build reliable server-side AI systems capable of executing complex, multi-step operations with strict operational guardrails and absolute consistency."
     * Highlights: "multi-agent architectures", "structured state machines"
     * Tags: LangGraph • OpenRouter • Model Context Protocol (MCP) • LLM Integration
-* Block 2 — Resilient Infrastructure:
+* Block 2 — Resilient Infrastructure (icon: Server):
     * Description: "Engineering highly scalable server-side environments, high-precision retrieval pipelines, and optimized database queries that keep data moving flawlessly behind the scenes. I focus on system reliability, utilizing structural checkpointing and asynchronous testing to guarantee that client-server communication remains lightning-fast, secure, and entirely fault-tolerant under heavy production loads."
     * Highlights: "highly scalable server-side environments", "entirely fault-tolerant"
     * Tags: Backend Architecture • RESTful APIs • Database Management • System Reliability
-* Block 3 — Modern Engineering & Strategy:
+* Block 3 — Modern Engineering & Strategy (icon: Terminal):
     * Description: "Leveraging cutting-edge, AI-integrated development workflows to rapidly prototype, write precision code, and deploy intelligent features at scale. I blend this technical agility with a rigorous business analyst background, translating user feedback, process maps, and high-level strategy into actionable backend implementations that solve real-world problems."
     * Highlights: "AI-integrated development workflows", "rigorous business analyst background"
     * Tags: Cursor • Prompt Strategy • Workflow Automation • Technical Scoping

@@ -238,34 +238,57 @@ const CARDS = [
 
 ## 8. Core Capabilities Section Spec
 
-### Layout (Desktop)
-- `grid grid-cols-3 gap-6` — exactly 3 cards in a single row. Equal height via `items-stretch`.
-- Each card: `flex flex-col justify-between h-full` — ensures toolkit tags are always flush at the bottom regardless of description length.
+### Layout (Desktop — ≥ 1024px)
+- `hidden lg:flex lg:flex-row lg:justify-center lg:gap-8 items-stretch` — centered flex row.
+- Each card: `<StarBorder ... className="rounded-3xl w-[85vw] max-w-[360px] shrink-0">` — **no `h-full`**. `items-stretch` on the parent row equalises all card heights. `flex-1` on the description paragraph pushes toolkit tags flush to the bottom.
+- Gradient blobs inside each desktop card: top-right warm blob (`color-mix(in srgb, var(--accent-from) 20%, transparent)`, `opacity-60`) and bottom-left cool blob (`color-mix(in srgb, var(--accent-to) 15%, transparent)`, `opacity-40`), both `w-48/w-40 h-48/h-40 rounded-full blur-3xl pointer-events-none` positioned absolute.
 
-### Layout (Mobile)
-- Framer Motion `drag="x"` carousel (replaces the previous CSS scroll-snap approach).
-- Each card: portrait-oriented, `w-[75vw] min-h-[55vh] flex-shrink-0`.
-- **Drag constraints:** Computed dynamically on mount and on window resize via `useEffect`. Left boundary = `-(numCards - 1) * cardWidth`.
-- **Snap on release:** `onDragEnd` calculates velocity and offset to determine the nearest card index, then animates to the snap position.
-- **Continuous interpolation (premium UX):** Use `useMotionValue` linked to the drag `x` position. Drive each card's `scale` (`0.9` → `1`) and `opacity` (`0.6` → `1`) via `useTransform` for live interpolation during the drag — do not wait for `onDragEnd` to update styles.
-- Active card: `scale: 1`, `opacity: 1`. Adjacent peeking cards: `scale: 0.9`, `opacity: 0.6`.
+### Card Wrapper — StarBorder CSS (Desktop only)
+- `<StarBorder as="div" color="var(--accent-from)" speed="4s" className="rounded-3xl w-[85vw] max-w-[360px] shrink-0">`.
+- **`.star-border-container` CSS:** `display: flex; flex-direction: column; padding: 1px; overflow: hidden` — flex column so `.inner-content` can use `flex: 1` for height propagation.
+- **`.border-gradient-spin` CSS:** `position: absolute; inset: 0; z-index: 0` — spinning `conic-gradient(from var(--star-border-angle) at 50% 50%, transparent 35%, var(--star-color) 50%, transparent 65%)`. Animates via `@property --star-border-angle { syntax: '<angle>' }` + `@keyframes star-border-spin { to { --star-border-angle: 360deg } }`. Only the 1px padding gap is visible; `.inner-content` covers everything else.
+- **`.inner-content` CSS:** `background: var(--surface-solid)` (fully opaque: `#FFFFFF` / `#1A2B4C`), `border-radius: 20px`, `z-index: 10`, `flex: 1`, `min-height: 0`. Must be opaque — any transparency lets the conic gradient bleed through the card face.
+- `--star-color` and `--animation-speed` set as inline CSS variables on the `.star-border-container` element (not the gradient divs); inherited by children.
+- **No hover effects:** StarBorder animation is always-on to avoid future conflicts with the WebGL cursor.
 
-### Desktop Glare / Border Glow Effect
-- **Performance mandate:** Never use `useState` for mouse coordinates. Use `useRef` to reference the glow overlay `div` and mutate `element.style.background` directly inside the `onMouseMove` handler (bypasses React reconciler, stays at 60fps).
-- **Theme hydration:** Add a `mounted` state check. Only read `useTheme()` and render the glow overlay after mount, to prevent SSR/hydration mismatch.
-- **Implementation:** An absolutely-positioned overlay `div` (`pointer-events-none`, `rounded-3xl`) inside each card wrapper. Its `background` is a `radial-gradient(circle at ${x}px ${y}px, <color>, transparent 60%)`. Reset to `transparent` on `onMouseLeave`.
-- **Glow colors:**
-  * Light mode: `rgba(239, 162, 105, 0.4)`
-  * Dark mode: `rgba(255, 197, 45, 0.4)`
+### Layout (Mobile + Tablet — < 1024px) — Section 4-style infinite carousel
+- Mirrors `AwardsBento` pattern exactly: `getOffset(i, active)` modulo normalization, all cards `position: absolute` centered, animated with Framer Motion `animate={{ x, scale, opacity, zIndex }}`.
+- `getOffset(i, active)`: `(i - active + N) % N`, then if `> Math.floor(N/2)` subtract N → range `[-(N/2), +(N/2)]`.
+- Active card: `scale: 1, opacity: 1, zIndex: 10`. Adjacent (|offset| = 1): `scale: 0.85, opacity: 0.5, zIndex: 5`. Beyond: `opacity: 0`.
+- `cardWidth = Math.min(window.innerWidth * 0.82, 340)`. `cardHeight = Math.min(Math.max(window.innerHeight * 0.7, 420), 520)`. Both computed in `useEffect` with resize listener.
+- `CARD_GAP = 28`. `cardStep = cardWidth + CARD_GAP`.
+- **Drag wrapper:** `<motion.div className="absolute inset-0" drag="x" dragConstraints={{ left:0, right:0 }} dragElastic={0.2} dragMomentum={false}>`. `onDragEnd`: if `|offset.x| > 60` or `|velocity.x| > 400`, navigate ±1. `isDraggingRef` prevents accidental clicks on swipe end.
+- **Loop:** `setActiveIndex(prev => ((prev + dir) % N + N) % N)`.
+- **Dot indicators:** Same pill-style as Section 4 — width 20 (active) / 8 (inactive), `linear-gradient(to right, var(--accent-from), var(--accent-to))` when active, `var(--border)` otherwise.
+- Mobile cards use `var(--surface)` glassmorphism + `border: 1px solid var(--border)` + active `box-shadow: 0 0 28px var(--card-active-glow)`.
+- Gradient blobs on mobile cards: same warm/cool corner blobs as desktop, inside `overflow-hidden` card div.
 
-### Card Aesthetics
-- Glassmorphism base: `var(--surface)`, `backdrop-filter: blur(16px)`, `1px solid var(--border)`, `border-radius: 24px`.
-- No icons.
+### Card Internal Layout (three sections + two separators)
+```
+[Header: Icon + Title]
+[Separator — color-mix(var(--accent-secondary) 20%, transparent)]
+[Body: Description — flex-1]
+[Separator]
+[Footer: Toolkit Tags]
+```
+- `gap-6` between sections via `my-6` on separators.
+- Tags are pushed to the bottom by `flex-1` on the description paragraph.
 
-### Card Typography Hierarchy (top to bottom)
-1. **Title** — `text-lg`, `font-bold`, `var(--text-primary)`.
-2. **Description** — `text-sm`, `leading-relaxed`, `var(--text-secondary)`. Highlighted phrases use the **primary accent gradient** (`gradient-text` class), not the secondary accent.
-3. **Tags** — frosted-glass pill buttons at bottom (`mt-auto`). Style: `backdropFilter: blur(12px)`, low-opacity surface fill, `1px solid var(--border)`. On hover: `color` and `borderColor` transition to `var(--accent-from)`.
+### Icons (lucide-react, inline with title)
+- Block 1 (Orchestration): `<Network size={20} strokeWidth={1.5} />`
+- Block 2 (Infrastructure): `<Server size={20} strokeWidth={1.5} />`
+- Block 3 (Strategy): `<Terminal size={20} strokeWidth={1.5} />`
+- Icon color: `var(--accent-from)`.
+
+### Card Typography Hierarchy
+1. **Header row** — `flex flex-row items-center gap-3`: Icon (`var(--accent-from)`) + Title (`text-lg font-bold`, `var(--text-primary)`).
+2. **Separator** — `h-px`, `color-mix(in srgb, var(--accent-secondary) 20%, transparent)`.
+3. **Description** — `text-sm`, `leading-relaxed`, `var(--text-secondary)`, `flex-1`. Highlighted phrases: solid `color: var(--accent-from)` + `font-weight: 500` (no `gradient-text` — too visually noisy in long paragraphs).
+4. **Separator** — same as above.
+5. **Tags** — frosted-glass pill buttons. Style: `backdropFilter: blur(12px)`, `color-mix(var(--surface) 80%, transparent)` fill, `1px solid var(--border)`. On hover: `color` and `borderColor` transition to `var(--accent-from)`.
+
+### Section Padding
+- `py-24 pb-40` on the section wrapper — luxurious whitespace before the footer.
 
 ### Section Header
 - Headline: `"Core Capabilities."` — gradient applied to `"Capabilities"` only.
@@ -275,18 +298,21 @@ const CARDS = [
 ```ts
 const BLOCKS = [
   {
+    icon: Network,
     title: 'Intelligent Orchestration',
     description: 'Designing and deploying deterministic, multi-agent architectures that automate intricate workflows and decision-making processes. By shifting away from chaotic, unpredictable prompts and moving toward structured state machines, I build reliable server-side AI systems capable of executing complex, multi-step operations with strict operational guardrails and absolute consistency.',
     highlights: ['multi-agent architectures', 'structured state machines'],
     tags: ['LangGraph', 'OpenRouter', 'Model Context Protocol (MCP)', 'LLM Integration'],
   },
   {
+    icon: Server,
     title: 'Resilient Infrastructure',
     description: 'Engineering highly scalable server-side environments, high-precision retrieval pipelines, and optimized database queries that keep data moving flawlessly behind the scenes. I focus on system reliability, utilizing structural checkpointing and asynchronous testing to guarantee that client-server communication remains lightning-fast, secure, and entirely fault-tolerant under heavy production loads.',
     highlights: ['highly scalable server-side environments', 'entirely fault-tolerant'],
     tags: ['Backend Architecture', 'RESTful APIs', 'Database Management', 'System Reliability'],
   },
   {
+    icon: Terminal,
     title: 'Modern Engineering & Strategy',
     description: 'Leveraging cutting-edge, AI-integrated development workflows to rapidly prototype, write precision code, and deploy intelligent features at scale. I blend this technical agility with a rigorous business analyst background, translating user feedback, process maps, and high-level strategy into actionable backend implementations that solve real-world problems.',
     highlights: ['AI-integrated development workflows', 'rigorous business analyst background'],

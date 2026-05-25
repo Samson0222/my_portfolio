@@ -8,7 +8,7 @@
   --background:       #EAF4F4;
   --surface:          rgba(255, 255, 255, 0.4);
   --surface-solid:    #FFFFFF;
-  --text-primary:     #15332D;
+  --text-primary:     #1C453C;
   --text-secondary:   rgba(21, 51, 45, 0.6);
   --accent-from:      #FF9533;
   --accent-to:        #FFCE54;
@@ -72,4 +72,50 @@ body {
 /* Hide scrollbar for the mobile capabilities carousel */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── StarBorder (conic gradient sweep — visible only through 1px border gap) ─ */
+@property --star-border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.star-border-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1px;
+  overflow: hidden;
+}
+
+.border-gradient-spin {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: conic-gradient(
+    from var(--star-border-angle) at 50% 50%,
+    transparent 0%,
+    transparent 35%,
+    var(--star-color, white) 50%,
+    transparent 65%,
+    transparent 100%
+  );
+  animation: star-border-spin var(--animation-speed, 6s) linear infinite;
+}
+
+/* StarBorder: fully opaque surface — animated gradient only shows through the 1px border gap */
+.inner-content {
+  position: relative;
+  background: var(--surface-solid);
+  border-radius: 20px;
+  z-index: 10;
+  flex: 1;
+  min-height: 0;
+}
+
+@keyframes star-border-spin {
+  from { --star-border-angle: 0deg; }
+  to   { --star-border-angle: 360deg; }
+}
 
