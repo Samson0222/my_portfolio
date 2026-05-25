@@ -19,16 +19,20 @@ Component 1: Floating Responsive Navigation Bar (Sticky Top)
 * Mobile Layout (<768px): Hide center links. Mobile pill container: w-[90vw] or w-full max-w-md, justify-between. Avatar stays absolute left; Theme Toggle + Hamburger stay absolute right. Hamburger triggers a sliding right-side sheet with focus trap and close-on-click-outside.
 
 Component 2: Section 1 — The Hero Intro
-* Layout (Desktop): Full-height (min-h-screen). Outer flex-col wrapper: Status Pill centered at top, then a two-column asymmetric flex row (avatar left, content right).
-* Layout (Tablet, stacked): When too narrow for 2-column but wider than mobile, the inner row collapses to flex-col. All content centers via items-center and text-center. Button row uses justify-center.
-* Layout (Mobile): Same vertical stack with same centering rules.
+* Layout (Desktop): Full-height (min-h-screen). Outer flex-col wrapper (max-w-6xl mx-auto): Status Pill centered at top (mb-12), then a two-column grid (grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-stretch) below. items-stretch keeps avatar card and text column the same height. Text column uses h-full flex flex-col justify-center.
+* Layout (Tablet, stacked): Grid collapses to single column. Content centers via items-center text-center. At md: switches to items-start text-left.
+* Layout (Mobile): Same single-column centered stack.
 * Status Pill (Top Center):
-    * Positioned above the 2-column row, centered via mx-auto.
-    * Text: "Available for new opportunities" with the existing pulsing green indicator dot.
-* Avatar Container:
-    * Shape: rounded-3xl or rounded-[32px] (squircle). Aspect ratio 1:1 or 4:5.
-    * Content: Empty placeholder styled with subtle inner gradient + glassmorphism to look intentional (no placeholder text).
-    * 3D Tilt: Parent wrapper has style={{ perspective: 1000 }}. useMotionValue + useTransform + useSpring map mouse coordinates to rotateX/rotateY (±10° max). Resets to 0 on onMouseLeave. Disabled entirely if useReducedMotion returns true.
+    * Centered above the two-column grid via flex justify-center mb-12.
+    * Text: "Available for new opportunities" with a pulsing green (#4ADE80) indicator dot.
+    * Style: bg-[var(--surface)] backdrop-blur-[16px] border border-[var(--border)] rounded-full text-xs text-[var(--text-secondary)].
+* Avatar Container — Developer ID Badge:
+    * 3D Tilt: Parent wrapper style={{ perspective: 1200 }}. useMotionValue + useTransform + useSpring map mouse coords to rotateX (±4°) and rotateY (±10°). Resets to 0 on onMouseLeave. Disabled entirely if useReducedMotion returns true.
+    * Card: motion.div, rounded-[2.5rem] p-6 max-w-[340px], bg-[var(--surface)] backdrop-blur-[20px] border border-[var(--border)] with inset white highlight shadow. Dark mode adds a radial amber glow (rgba(255,197,45,0.12)) at top-left corner via an absolutely positioned overlay div.
+    * Top Bar: Lock icon + "Secure Access" text in a rounded-full pill (bg-[var(--nav-bg)] backdrop-blur border inset-shadow) on the left. Activity icon in a matching pill on the right.
+    * Portrait Area: Full-width aspect-square rounded-[2rem] box. bg-[rgba(255,255,255,0.2)] backdrop-blur border, with a white-to-transparent overlay for depth. User silhouette icon (lucide-react User, size 64, color var(--text-secondary)) centered; scales up 110% on hover.
+    * Identity: Name "Samson Lai" (text-[1.6rem] font-extrabold tracking-[0.15em] uppercase, var(--text-primary)). Title "AI Developer & Strategist" (text-[0.7rem] tracking-[0.2em] uppercase, var(--accent-secondary)). A 2px gradient divider (accent-from → accent-to, fading at edges) sits below the title.
+    * Social Icons: Three w-12 h-12 rounded-full glassmorphic buttons (bg-[var(--nav-bg)] backdrop-blur border inset-shadow). Links: GitHub, LinkedIn, Email. On hover: background fills to var(--surface-solid), lifts translateY(-4px), glows via var(--card-active-glow), icon color shifts to var(--accent-from). GitHub and LinkedIn use inline SVG (not lucide-react — those icons don't exist in v1.x). Mail uses lucide-react Mail.
 * Headline:
     * Size: text-5xl or text-6xl on desktop (refined down from previous 6xl/7xl).
     * Forced two-line break via <span className="block">:

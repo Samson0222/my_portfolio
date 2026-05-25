@@ -8,7 +8,7 @@ Phase 3.5 — Refinement & Corrections
 
 ## Current Goal
 
-Section 5 (Capabilities) v5 refinement implemented. Awaiting approval before commit.
+Section 2 (Hero) ID Badge redesign implemented. Awaiting approval before commit.
 
 ## Completed
 
@@ -27,6 +27,16 @@ Section 5 (Capabilities) v5 refinement implemented. Awaiting approval before com
   - Description updated to new copy; four phrases highlighted with `var(--accent-secondary)` + `fontWeight: 500`.
   - CTAs always `flex-row`; explicit responsive sizing `text-xs px-3 py-2` → `md:text-base md:px-6 md:py-3`; `gap-4 md:gap-8`.
   - Content column uses `items-center text-center md:items-start md:text-left` for tablet/mobile centering.
+- **Section 2 — Hero (2026-05-25 ID Badge redesign):**
+  - **Status bar spacing:** Added `mb-12` to status pill wrapper for breathing room above two-column row.
+  - **Layout centering fixed:** Two-column row converted from `flex-row` to `grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12` with `mx-auto w-full` — content perfectly centered.
+  - **Height sync:** Parent grid uses `items-stretch`; right text column uses `h-full flex flex-col justify-center` so headline/description/CTAs are vertically centered against the tall ID card.
+  - **Developer ID Badge:** Replaced empty gradient box with full premium profile card. Card uses 2px border wrapper + theme-aware inner face (`backdrop-blur-20px`). Light mode: `rgba(242,248,248,0.6)` frosted glass, `border-black/8`. Dark mode: `rgba(26,43,76,0.45)` glass + `radial-gradient` ambient glow at 30%/30% in gold (`rgba(255,197,45,0.15)`).
+  - **Top bar:** Lock icon + "SECURE ACCESS" pill badge (left) + Activity pulse icon (right), `font-mono tracking-widest opacity-70`.
+  - **Portrait:** `aspect-square` recessed container with inset shadow; `<User size={64} opacity-20>` silhouette centered.
+  - **Identity:** "SAMSON LAI" (`text-2xl tracking-[0.2em]`) + "AI DEVELOPER & STRATEGIST" (`text-[0.6rem] tracking-[0.2em]`) in `var(--accent-secondary)`.
+  - **Gradient divider** (`linear-gradient` fading at edges) separates identity from socials.
+  - **Social icons:** GitHub, LinkedIn, Mail as hollow `rounded-full p-3 border` buttons, `opacity-50` → `opacity-100` on hover.
 - **Section 3 — Journey (2026-05-24 refinement pass):**
   - `NODES` reordered to reverse-chronological by end date: APU (Node 1), Hilti (Node 2), Foodport (Node 3).
   - APU date fixed from `[Insert Date]` to `Nov 2022 – Dec 2025`.

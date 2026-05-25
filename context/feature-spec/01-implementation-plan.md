@@ -59,24 +59,28 @@ components/
 ## 5. Hero Section Spec
 
 ### Layout
-* **Desktop:** Full-height (`min-h-screen`). A `flex-col` outer wrapper with the Status Pill centered at the top, then a two-column asymmetric flex row below (avatar left, content right).
-* **Tablet (stacked):** When too narrow for the 2-column layout but wider than `768px`, the inner row collapses to `flex-col`. All content below the avatar (Status Pill is already above) centers via `items-center` and `text-center`. The button row uses `justify-center`.
-* **Mobile:** Same vertical stack as tablet with the same centering rules.
+* **Desktop:** Full-height (`min-h-screen`). A `flex-col` outer wrapper (`max-w-6xl mx-auto`) with the Status Pill centered at the top (`mb-12`), then a two-column grid below (`grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-stretch mx-auto w-full`).
+* **Tablet / Mobile:** Grid collapses to single column. All content centers via `items-center text-center`. Text column switches to `md:items-start md:text-left` at ≥768px.
+* **Height sync:** `items-stretch` on the grid row + `h-full flex flex-col justify-center` on the text column keeps both columns the same height.
 
 ### Status Pill
-* Positioned at the **absolute top center** of the Hero container, above the 2-column row.
-* Text: `"Available for new opportunities"` with the existing pulsing green indicator dot.
-* Centers automatically in all viewport sizes via `mx-auto` / `text-center`.
+* Centered above the two-column grid via `flex justify-center mb-12`.
+* Text: `"Available for new opportunities"` with a pulsing green (`#4ADE80`) indicator dot.
+* Style: `bg-[var(--surface)] border border-[var(--border)] backdrop-blur-[16px] rounded-full text-xs font-medium text-[var(--text-secondary)]`.
 
-### Avatar Container
-* **Shape:** `rounded-3xl` or `rounded-[32px]` (squircle). Aspect ratio 1:1 or 4:5.
-* **Content:** Empty placeholder for now. Style with a subtle inner gradient and glassmorphism effect to look intentional.
-* **3D Tilt Interaction:**
-  * Parent wrapper: `style={{ perspective: 1000 }}`.
-  * Track `onMouseMove` coordinates relative to the container via `getBoundingClientRect()`.
-  * Use `useMotionValue`, `useTransform`, and `useSpring` to map x/y to `rotateX`/`rotateY` (capped at ±10°).
-  * Reset smoothly to 0 on `onMouseLeave`.
-  * Wrap entirely in a `useReducedMotion` check — if true, disable the tilt.
+### Avatar Container — Developer ID Badge
+* **3D Tilt:** Parent wrapper `style={{ perspective: 1200 }}`. `useMotionValue` + `useTransform` + `useSpring` map mouse coords to `rotateX` (±4°) and `rotateY` (±10°). Resets to 0 on `onMouseLeave`. Fully disabled when `useReducedMotion` returns true.
+* **Card base:** `motion.div` with `rounded-[2.5rem] p-6 flex flex-col items-center max-w-[340px]`. Style: `bg-[var(--surface)] backdrop-blur-[20px] border border-[var(--border)] box-shadow: 0 8px 32px 0 rgba(28,69,60,0.08), inset 0 1px 1px rgba(255,255,255,0.8)`.
+* **Dark mode ambient glow:** Absolutely positioned `div` (`hidden dark:block pointer-events-none`) with `radial-gradient(circle at 30% 30%, rgba(255,197,45,0.12), transparent 65%)`.
+* **Top Bar:** `flex justify-between items-center mb-6`.
+  * Left: pill (`rounded-full bg-[var(--nav-bg)] backdrop-blur-md border border-[var(--border)] inset-shadow`) containing `<Lock size={12} />` + `"Secure Access"` (`text-[10px] font-bold tracking-widest uppercase`).
+  * Right: `<Activity size={16} />` in a matching rounded-full pill.
+* **Portrait:** `w-full aspect-square rounded-[2rem] mb-8`. Style: `bg-[rgba(255,255,255,0.2)] backdrop-blur-[12px] border border-[var(--border)] inset shadow`. Contains a `bg-gradient-to-br from-white/40 to-transparent mix-blend-overlay` overlay + `<User size={64} strokeWidth={1.5} color="var(--text-secondary)">` centered. User icon scales to 110% on hover (`group-hover:scale-110`).
+* **Identity block:** `text-center mb-8`.
+  * Name: `text-[1.6rem] font-extrabold tracking-[0.15em] uppercase` in `var(--text-primary)`.
+  * Title: `text-[0.7rem] font-bold tracking-[0.2em] uppercase` in `var(--accent-secondary)`.
+  * Gradient divider: `w-3/4 h-[2px] rounded-full mx-auto mt-6 opacity-60` with `linear-gradient(90deg, transparent, var(--accent-from), var(--accent-to), transparent)`.
+* **Social Icons:** Three `w-12 h-12 rounded-full` buttons in `flex justify-center gap-4`. Style: `bg-[var(--nav-bg)] backdrop-blur-lg border border-[var(--border)] inset-shadow`. On hover: `background → var(--surface-solid)`, `translateY(-4px)`, `box-shadow: 0 8px 16px var(--card-active-glow)`, `color → var(--accent-from)`. Icons: GitHub SVG inline, LinkedIn SVG inline, `<Mail size={20} strokeWidth={1.5} />` (lucide-react). Note: `Github` and `Linkedin` do not exist in lucide-react v1.x — use inline SVG paths.
 
 ### Headline
 * Font size: `text-5xl` or `text-6xl` on desktop (stepped down from previous 6xl/7xl).

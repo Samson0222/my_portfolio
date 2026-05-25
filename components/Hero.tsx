@@ -1,15 +1,15 @@
 'use client'
 
 import { motion, useReducedMotion, useMotionValue, useTransform, useSpring } from 'framer-motion'
+import { Lock, Activity, User, Mail } from 'lucide-react'
 
 export function Hero() {
   const prefersReduced = useReducedMotion()
 
-  // 3D tilt — normalized mouse position (-0.5 to 0.5) within avatar bounds
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
   const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), { stiffness: 300, damping: 30 })
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]), { stiffness: 300, damping: 30 })
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [4, -4]), { stiffness: 300, damping: 30 })
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (prefersReduced) return
@@ -29,10 +29,10 @@ export function Hero() {
 
   return (
     <section className="min-h-screen flex items-center pt-24 pb-16 px-4 md:px-8 lg:px-16">
-      <div className="w-full max-w-6xl mx-auto flex flex-col gap-10">
+      <div className="w-full max-w-6xl mx-auto flex flex-col gap-4">
 
         {/* ── Status pill — top center ─────────────────────────────────────── */}
-        <div className="flex justify-center">
+        <div className="flex justify-center mb-12">
           <span
             className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium"
             style={{
@@ -52,44 +52,165 @@ export function Hero() {
         </div>
 
         {/* ── Two-column row ───────────────────────────────────────────────── */}
-        <div className="flex flex-col md:flex-row gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-stretch mx-auto w-full">
 
-          {/* Avatar column */}
+          {/* ── Avatar column: Developer ID Badge ───────────────────────────── */}
           <div
-            className="flex-shrink-0 flex justify-center md:justify-start"
-            style={{ perspective: 1000 }}
+            className="flex justify-center md:justify-start"
+            style={{ perspective: 1200 }}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
           >
             <motion.div
+              className="relative w-full max-w-[340px] rounded-[2.5rem] p-6 flex flex-col items-center"
               style={{
                 rotateX: prefersReduced ? 0 : rotateX,
                 rotateY: prefersReduced ? 0 : rotateY,
+                transformStyle: 'preserve-3d',
+                background: 'var(--surface)',
+                backdropFilter: 'blur(20px)',
+                WebkitBackdropFilter: 'blur(20px)',
+                border: '1px solid var(--border)',
+                boxShadow: '0 8px 32px 0 rgba(28,69,60,0.08), inset 0 1px 1px rgba(255,255,255,0.8)',
               }}
             >
+              {/* Dark mode: internal ambient glow */}
               <div
-                className="relative w-64 h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-3xl overflow-hidden"
+                className="absolute inset-0 hidden dark:block pointer-events-none rounded-[2.5rem]"
+                style={{ background: 'radial-gradient(circle at 30% 30%, rgba(255,197,45,0.12), transparent 65%)' }}
+              />
+
+              {/* ── Top Bar ───────────────────────────────────────────── */}
+              <div className="relative z-10 w-full flex justify-between items-center mb-6">
+                <div
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-md"
+                  style={{
+                    background: 'var(--nav-bg)',
+                    border: '1px solid var(--border)',
+                    boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.9)',
+                    color: 'var(--text-primary)',
+                  }}
+                >
+                  <Lock size={12} />
+                  <span className="text-[10px] font-bold tracking-widest uppercase">Secure Access</span>
+                </div>
+                <div
+                  className="p-1.5 rounded-full backdrop-blur-md transition-colors duration-300"
+                  style={{
+                    background: 'var(--nav-bg)',
+                    border: '1px solid var(--border)',
+                    boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.9)',
+                    color: 'var(--text-primary)',
+                  }}
+                >
+                  <Activity size={16} />
+                </div>
+              </div>
+
+              {/* ── Portrait ──────────────────────────────────────────── */}
+              <div
+                className="group relative z-10 w-full aspect-square rounded-[2rem] mb-8 flex items-center justify-center overflow-hidden transition-all duration-300"
                 style={{
-                  background: 'linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--accent-from) 20%, var(--surface)))',
+                  background: 'rgba(255,255,255,0.2)',
+                  backdropFilter: 'blur(12px)',
+                  WebkitBackdropFilter: 'blur(12px)',
                   border: '1px solid var(--border)',
-                  backdropFilter: 'blur(16px)',
-                  WebkitBackdropFilter: 'blur(16px)',
-                  boxShadow: '0 8px 32px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.1)',
+                  boxShadow: 'inset 0 4px 20px rgba(28,69,60,0.05), 0 1px 1px rgba(255,255,255,0.5)',
                 }}
               >
-                {/* Subtle inner radial glow */}
-                <div
-                  className="absolute inset-0 opacity-40"
-                  style={{
-                    background: 'radial-gradient(circle at 35% 35%, var(--accent-from), transparent 60%)',
-                  }}
+                <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent mix-blend-overlay" />
+                <User
+                  size={64}
+                  strokeWidth={1.5}
+                  className="relative z-10 transition-all duration-500 group-hover:scale-110"
+                  style={{ color: 'var(--text-secondary)' }}
                 />
               </div>
+
+              {/* ── Identity ──────────────────────────────────────────── */}
+              <div className="relative z-10 text-center mb-8 w-full">
+                <h2
+                  className="text-[1.6rem] font-extrabold tracking-[0.15em] uppercase mb-2 drop-shadow-sm"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  Samson Lai
+                </h2>
+                <p
+                  className="text-[0.7rem] font-bold tracking-[0.2em] uppercase"
+                  style={{ color: 'var(--accent-secondary)' }}
+                >
+                  AI Developer &amp; Strategist
+                </p>
+                {/* Gradient accent divider */}
+                <div
+                  className="w-3/4 h-[2px] rounded-full mx-auto mt-6 opacity-60"
+                  style={{ background: 'linear-gradient(90deg, transparent, var(--accent-from), var(--accent-to), transparent)' }}
+                />
+              </div>
+
+              {/* ── Social Icons ──────────────────────────────────────── */}
+              <div className="relative z-10 flex justify-center gap-4 w-full">
+                {[
+                  {
+                    href: 'https://github.com/Samson0222',
+                    icon: (
+                      <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    href: 'https://linkedin.com/in/samsonlai0222',
+                    icon: (
+                      <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                        <rect x="2" y="9" width="4" height="12" />
+                        <circle cx="4" cy="4" r="2" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    href: 'mailto:samsonlai020222@gmail.com',
+                    icon: <Mail size={20} strokeWidth={1.5} />,
+                  },
+                ].map(({ href, icon }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    target={href.startsWith('http') ? '_blank' : undefined}
+                    rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 backdrop-blur-lg"
+                    style={{
+                      background: 'var(--nav-bg)',
+                      border: '1px solid var(--border)',
+                      boxShadow: '0 4px 12px rgba(28,69,60,0.05), inset 0 1px 1px rgba(255,255,255,0.9)',
+                      color: 'var(--text-primary)',
+                    }}
+                    onMouseEnter={e => {
+                      const el = e.currentTarget as HTMLElement
+                      el.style.background = 'var(--surface-solid)'
+                      el.style.transform = 'translateY(-4px)'
+                      el.style.boxShadow = '0 8px 16px var(--card-active-glow)'
+                      el.style.color = 'var(--accent-from)'
+                    }}
+                    onMouseLeave={e => {
+                      const el = e.currentTarget as HTMLElement
+                      el.style.background = 'var(--nav-bg)'
+                      el.style.transform = 'translateY(0)'
+                      el.style.boxShadow = '0 4px 12px rgba(28,69,60,0.05), inset 0 1px 1px rgba(255,255,255,0.9)'
+                      el.style.color = 'var(--text-primary)'
+                    }}
+                  >
+                    {icon}
+                  </a>
+                ))}
+              </div>
+
             </motion.div>
           </div>
 
-          {/* Content column — centered on mobile/tablet, left-aligned on desktop */}
-          <div className="flex flex-col gap-6 items-center text-center md:items-start md:text-left">
+          {/* ── Content column ──────────────────────────────────────────────── */}
+          <div className="h-full flex flex-col justify-center gap-6 items-center text-center md:items-start md:text-left">
 
             {/* Headline */}
             <h1
@@ -129,7 +250,7 @@ export function Hero() {
               .
             </p>
 
-            {/* CTAs — always flex-row, never stack */}
+            {/* CTAs */}
             <div className="flex flex-row gap-4 md:gap-8 justify-center md:justify-start">
               <motion.a
                 href="/projects"

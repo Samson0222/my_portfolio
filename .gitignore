@@ -12,6 +12,7 @@
 
 # wasted plans
 context/wasted
+context/screenshots
 
 # testing
 /coverage

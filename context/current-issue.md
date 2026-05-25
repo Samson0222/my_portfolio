@@ -1,25 +1,26 @@
-# Awards Section: Carousel Fixes & Theme Alignment
+# Hero Section: Responsive Scaling & Button Fix
 
-Please implement the following strict fixes to the Awards Carousel (`Component 4`) to align it with our established global theme and resolve responsive layout bugs.
+Please execute the following structural fixes on the Hero Section (`Component 2`) to ensure it degrades gracefully on intermediate (half-screen/tablet) viewports.
 
-## 1. Card Backgrounds & Text Colors (Strict Theme Enforcement)
-The cards are currently ignoring the Dark Mode theme variables. 
-* **Light Mode:** Card background should be `#FFFFFF` at `40%` opacity (or `#F2F8F8` with high transparency) and `backdrop-filter: blur(16px)`. Primary text MUST be `#15332D`.
-* **Dark Mode:** Card background MUST be our deep navy surface color `#1A2B4C` at `40%` opacity with `backdrop-filter: blur(16px)`. Do not use white cards in dark mode. Primary text MUST be `#E7F1FF`.
+## 1. Fix Button Vertical Distortion
+The CTA buttons are currently stretching vertically because they are inside a container trying to fill the `h-full` height of the adjacent ID Badge.
+* **Action:** Ensure the buttons maintain their exact shape regardless of the parent column's height.
+* **Implementation:** * Wrap the two CTA buttons in a container `div`.
+    * Apply `mt-auto` to this container to push it to the bottom of the column without stretching the buttons themselves.
+    * Ensure the buttons themselves do NOT have `h-full` or `flex-1` applied vertically. They should dictate their own height using standard vertical padding (e.g., `py-3` or `py-4`).
 
-## 2. Remove Animated Glare & Update Glow Effects
-* **Action:** Completely remove the animated 1px CSS glare border. It conflicts with the background WebGL effects.
-* **Glow instead of Shadow:** Remove standard black `shadow-lg` or `box-shadow` classes from the active center card. Replace them with a thematic outer glow:
-    * *Light Mode:* `drop-shadow-[0_0_20px_rgba(239,162,105,0.4)]`
-    * *Dark Mode:* `drop-shadow-[0_0_20px_rgba(255,197,45,0.4)]`
+## 2. Proportional Scaling (Intermediate Screens)
+To make the half-screen view more comfortable, we need to scale down both the ID Badge and the Typography proportionally before the layout collapses into a vertical stack.
+* **ID Badge Scaling (`lg:` to `xl:` breakpoints):**
+    * Reduce the max-width of the ID Badge slightly on medium/large screens so it doesn't dominate the layout. 
+    * Reduce its internal padding from `p-6` to `p-4` or `p-5` on smaller screens.
+    * Slightly reduce the size of the inner portrait square (e.g., adjust the aspect ratio container or icon size).
+* **Typography Scaling:**
+    * Scale down the `h1` headline dynamically using Tailwind's fluid responsive classes. For example, `text-4xl lg:text-5xl xl:text-6xl` to ensure the text shrinks proportionally alongside the card.
+    * Reduce the horizontal gap between the ID Badge and the Text column from `gap-12` to `gap-8` on intermediate screens.
 
-## 3. Corner Accents & Icon Gradients (CSS Masking)
-Do not use raw SVG strokes for the corner ornaments and center icons, as they are hard to tint with our theme gradients.
-* **Action:** Implement CSS `mask-image`. Render a `div` that uses the primary theme gradient (`bg-gradient-to-br from-[var(--accent-from)] to-[var(--accent-to)]`), and use the SVG shape as the `mask-image` (`WebkitMaskImage`). This ensures the ornaments and icons dynamically inherit the vibrant Light (Orange) and Dark (Yellow) gradients perfectly.
-
-## 4. Carousel Scrollbar & Floating Navigation Fixes
-* **Kill the Scrollbar:** Wrap the entire carousel sliding track in a parent container with `w-full overflow-hidden`. The browser's horizontal scrollbar must NEVER appear.
-* **Floating Desktop Buttons:** * The left/right navigation buttons must be absolutely positioned (`absolute z-20`) floating over the left and right edges of the carousel container. 
-    * Style them with a glassmorphism circular background (`backdrop-blur-md bg-white/10` in dark mode, `bg-black/5` in light mode) so they don't block the cards behind them.
-* **Mobile Behavior:** * Hide the navigation buttons completely on screens `<768px` (e.g., use `hidden md:flex`).
-    * Ensure Framer Motion's `drag="x"` and `dragElastic` are properly configured so mobile users can easily swipe left and right to navigate the loop.
+## 3. Graceful Vertical Stacking (`md` breakpoint)
+If the screen width drops below the point where a 2-column layout looks premium (typically `< 1024px` or `< 768px` depending on container width):
+* Force the layout to stack vertically (`flex-col`).
+* When stacked, ensure the ID Badge automatically centers itself (`mx-auto` and a constrained `max-w-sm`) rather than stretching to the full width of the screen.
+* Ensure the text column also completely centers its content (`text-center`, `items-center`) when stacked.
