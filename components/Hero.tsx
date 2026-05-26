@@ -52,17 +52,17 @@ export function Hero() {
         </div>
 
         {/* ── Two-column row ───────────────────────────────────────────────── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-stretch mx-auto w-full">
+        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-8 lg:gap-10 items-stretch mx-auto w-full">
 
           {/* ── Avatar column: Developer ID Badge ───────────────────────────── */}
           <div
-            className="flex justify-center md:justify-start"
+            className="flex justify-center"
             style={{ perspective: 1200 }}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
           >
             <motion.div
-              className="relative w-full max-w-[340px] rounded-[2.5rem] p-6 flex flex-col items-center"
+              className="relative w-full max-w-sm lg:max-w-[300px] xl:max-w-[340px] rounded-[2.5rem] p-4 lg:p-5 xl:p-6 flex flex-col items-center"
               style={{
                 rotateX: prefersReduced ? 0 : rotateX,
                 rotateY: prefersReduced ? 0 : rotateY,
@@ -71,7 +71,7 @@ export function Hero() {
                 backdropFilter: 'blur(20px)',
                 WebkitBackdropFilter: 'blur(20px)',
                 border: '1px solid var(--border)',
-                boxShadow: '0 8px 32px 0 rgba(28,69,60,0.08), inset 0 1px 1px rgba(255,255,255,0.8)',
+                boxShadow: '0 0 28px var(--card-active-glow), 0 4px 32px rgba(0,0,0,0.06), inset 0 1px 1px rgba(255,255,255,0.8)',
               }}
             >
               {/* Dark mode: internal ambient glow */}
@@ -120,9 +120,9 @@ export function Hero() {
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent mix-blend-overlay" />
                 <User
-                  size={64}
+                  size={48}
                   strokeWidth={1.5}
-                  className="relative z-10 transition-all duration-500 group-hover:scale-110"
+                  className="relative z-10 transition-all duration-500 group-hover:scale-110 xl:w-16 xl:h-16"
                   style={{ color: 'var(--text-secondary)' }}
                 />
               </div>
@@ -210,11 +210,11 @@ export function Hero() {
           </div>
 
           {/* ── Content column ──────────────────────────────────────────────── */}
-          <div className="h-full flex flex-col justify-center gap-6 items-center text-center md:items-start md:text-left">
+          <div className="h-full flex flex-col justify-center gap-6 items-center text-center lg:items-start lg:text-left">
 
             {/* Headline */}
             <h1
-              className="text-5xl lg:text-6xl font-bold leading-tight tracking-tight"
+              className="text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight tracking-tight"
               style={{ color: 'var(--text-primary)' }}
             >
               <span className="block">Hi, I&apos;m Samson.</span>
@@ -250,8 +250,8 @@ export function Hero() {
               .
             </p>
 
-            {/* CTAs */}
-            <div className="flex flex-row gap-4 md:gap-8 justify-center md:justify-start">
+            {/* CTAs — mt-auto pushes to bottom without stretching the buttons */}
+            <div className="mt-auto flex flex-row gap-4 md:gap-6 justify-center lg:justify-start">
               <motion.a
                 href="/projects"
                 whileHover={prefersReduced ? undefined : { scale: 1.02 }}

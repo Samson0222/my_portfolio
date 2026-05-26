@@ -73,7 +73,7 @@ body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* ─── StarBorder (conic gradient sweep — visible only through 1px border gap) ─ */
+/* ─── StarBorder (conic gradient sweep — masked to 1px border ring only) ─── */
 @property --star-border-angle {
   syntax: '<angle>';
   initial-value: 0deg;
@@ -84,15 +84,18 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 1px;
-  overflow: hidden;
+  /* No padding — border effect handled by masked overlay above the glass face */
+  box-shadow: 0 0 28px var(--card-active-glow), 0 4px 32px rgba(0,0,0,0.06);
 }
 
+/* Gradient ring sits ABOVE the glass card, masked to the 1px outer ring only */
 .border-gradient-spin {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: 20;
+  padding: 1px;
+  border-radius: inherit;
   background: conic-gradient(
     from var(--star-border-angle) at 50% 50%,
     transparent 0%,
@@ -101,17 +104,29 @@ body {
     transparent 65%,
     transparent 100%
   );
+  /* Clip gradient to only the 1px padding ring — hides it over the card face */
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
   animation: star-border-spin var(--animation-speed, 6s) linear infinite;
 }
 
-/* StarBorder: fully opaque surface — animated gradient only shows through the 1px border gap */
+/* Glass card face — semi-transparent so backdrop-filter shows the page tint */
 .inner-content {
   position: relative;
-  background: var(--surface-solid);
-  border-radius: 20px;
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: inherit;
   z-index: 10;
   flex: 1;
   min-height: 0;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.8);
 }
 
 @keyframes star-border-spin {

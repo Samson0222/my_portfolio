@@ -8,7 +8,7 @@ Phase 3.5 — Refinement & Corrections
 
 ## Current Goal
 
-Section 2 (Hero) ID Badge redesign implemented. Awaiting approval before commit.
+Section 2 (Hero) responsive scaling & button fix implemented. Awaiting approval before commit.
 
 ## Completed
 
@@ -27,6 +27,10 @@ Section 2 (Hero) ID Badge redesign implemented. Awaiting approval before commit.
   - Description updated to new copy; four phrases highlighted with `var(--accent-secondary)` + `fontWeight: 500`.
   - CTAs always `flex-row`; explicit responsive sizing `text-xs px-3 py-2` → `md:text-base md:px-6 md:py-3`; `gap-4 md:gap-8`.
   - Content column uses `items-center text-center md:items-start md:text-left` for tablet/mobile centering.
+- **Section 2 — Hero (2026-05-25 responsive scaling & button fix):**
+  - **Button vertical distortion fixed:** CTA wrapper uses `mt-auto` to push buttons to the bottom of the flex column without stretching them. Buttons dictate their own height via padding only.
+  - **Proportional scaling:** ID Badge `max-w-sm lg:max-w-[300px] xl:max-w-[340px]`; padding `p-4 lg:p-5 xl:p-6`; User icon reduced to `size={48}` (was 64) at default, `xl:w-16 xl:h-16` on wide screens. Headline uses `text-4xl lg:text-5xl xl:text-6xl` fluid steps.
+  - **Graceful stacking:** Layout changed to `flex-col lg:grid lg:grid-cols-2` — stacks vertically below `lg:` (1024px). Badge centers via `flex justify-center max-w-sm`. Text column centers with `items-center text-center lg:items-start lg:text-left`. Gap reduced to `gap-10` on desktop.
 - **Section 2 — Hero (2026-05-25 ID Badge redesign):**
   - **Status bar spacing:** Added `mb-12` to status pill wrapper for breathing room above two-column row.
   - **Layout centering fixed:** Two-column row converted from `flex-row` to `grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12` with `mx-auto w-full` — content perfectly centered.

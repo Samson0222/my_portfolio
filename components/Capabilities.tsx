@@ -71,11 +71,22 @@ function renderDescription(text: string, highlights: string[]): React.ReactNode 
 }
 
 // ── Separator ─────────────────────────────────────────────────────────────
-function Separator() {
+function Separator({ gradient = false }: { gradient?: boolean }) {
   return (
     <div
-      className="w-full h-px my-6"
-      style={{ background: 'color-mix(in srgb, var(--accent-secondary) 20%, transparent)' }}
+      className="w-full rounded-full my-6"
+      style={
+        gradient
+          ? {
+              height: '2px',
+              background: 'linear-gradient(90deg, transparent, var(--accent-from), var(--accent-to), transparent)',
+              opacity: 0.5,
+            }
+          : {
+              height: '1px',
+              background: 'color-mix(in srgb, var(--accent-secondary) 20%, transparent)',
+            }
+      }
     />
   )
 }
@@ -114,7 +125,7 @@ function CardContent({ block }: { block: (typeof BLOCKS)[number] }) {
         </h3>
       </div>
 
-      <Separator />
+      <Separator gradient />
 
       <p className="flex-1 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
         {renderDescription(block.description, block.highlights)}
@@ -141,20 +152,10 @@ function DesktopBlockCard({ block }: { block: (typeof BLOCKS)[number] }) {
       className="rounded-3xl w-[85vw] max-w-[360px] shrink-0"
     >
       <div className="relative flex flex-col h-full p-6 overflow-hidden">
-        {/* Decorative gradient blobs */}
+        {/* Dark mode: ambient radial glow (same pattern as ID Badge) */}
         <div
-          className="absolute top-0 right-0 w-48 h-48 rounded-full blur-3xl opacity-60 pointer-events-none"
-          style={{
-            background: 'color-mix(in srgb, var(--accent-from) 20%, transparent)',
-            transform: 'translate(30%, -30%)',
-          }}
-        />
-        <div
-          className="absolute bottom-0 left-0 w-40 h-40 rounded-full blur-3xl opacity-40 pointer-events-none"
-          style={{
-            background: 'color-mix(in srgb, var(--accent-to) 15%, transparent)',
-            transform: 'translate(-25%, 25%)',
-          }}
+          className="absolute inset-0 hidden dark:block pointer-events-none rounded-[20px]"
+          style={{ background: 'radial-gradient(circle at 30% 30%, rgba(255,197,45,0.12), transparent 65%)' }}
         />
         <CardContent block={block} />
       </div>
@@ -216,24 +217,14 @@ function MobileCapabilityCard({
           WebkitBackdropFilter: 'blur(16px)',
           border: '1px solid var(--border)',
           boxShadow: isActive
-            ? '0 0 28px var(--card-active-glow), 0 4px 32px rgba(0,0,0,0.06)'
-            : 'none',
+            ? '0 0 28px var(--card-active-glow), 0 4px 32px rgba(0,0,0,0.06), inset 0 1px 1px rgba(255,255,255,0.8)'
+            : 'inset 0 1px 1px rgba(255,255,255,0.8)',
         }}
       >
-        {/* Decorative gradient blobs */}
+        {/* Dark mode: ambient radial glow (same pattern as ID Badge) */}
         <div
-          className="absolute top-0 right-0 w-44 h-44 rounded-full blur-3xl opacity-50 pointer-events-none"
-          style={{
-            background: 'color-mix(in srgb, var(--accent-from) 25%, transparent)',
-            transform: 'translate(25%, -25%)',
-          }}
-        />
-        <div
-          className="absolute bottom-0 left-0 w-36 h-36 rounded-full blur-3xl opacity-40 pointer-events-none"
-          style={{
-            background: 'color-mix(in srgb, var(--accent-to) 20%, transparent)',
-            transform: 'translate(-25%, 25%)',
-          }}
+          className="absolute inset-0 hidden dark:block pointer-events-none rounded-3xl"
+          style={{ background: 'radial-gradient(circle at 30% 30%, rgba(255,197,45,0.12), transparent 65%)' }}
         />
         <CardContent block={block} />
       </div>

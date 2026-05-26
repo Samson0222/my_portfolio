@@ -70,7 +70,7 @@ components/
 
 ### Avatar Container — Developer ID Badge
 * **3D Tilt:** Parent wrapper `style={{ perspective: 1200 }}`. `useMotionValue` + `useTransform` + `useSpring` map mouse coords to `rotateX` (±4°) and `rotateY` (±10°). Resets to 0 on `onMouseLeave`. Fully disabled when `useReducedMotion` returns true.
-* **Card base:** `motion.div` with `rounded-[2.5rem] p-6 flex flex-col items-center max-w-[340px]`. Style: `bg-[var(--surface)] backdrop-blur-[20px] border border-[var(--border)] box-shadow: 0 8px 32px 0 rgba(28,69,60,0.08), inset 0 1px 1px rgba(255,255,255,0.8)`.
+* **Card base:** `motion.div` with `rounded-[2.5rem] p-6 flex flex-col items-center max-w-[340px]`. Style: `bg-[var(--surface)] backdrop-blur-[20px] border border-[var(--border)] box-shadow: 0 0 28px var(--card-active-glow), 0 4px 32px rgba(0,0,0,0.06), inset 0 1px 1px rgba(255,255,255,0.8)`.
 * **Dark mode ambient glow:** Absolutely positioned `div` (`hidden dark:block pointer-events-none`) with `radial-gradient(circle at 30% 30%, rgba(255,197,45,0.12), transparent 65%)`.
 * **Top Bar:** `flex justify-between items-center mb-6`.
   * Left: pill (`rounded-full bg-[var(--nav-bg)] backdrop-blur-md border border-[var(--border)] inset-shadow`) containing `<Lock size={12} />` + `"Secure Access"` (`text-[10px] font-bold tracking-widest uppercase`).
@@ -245,14 +245,14 @@ const CARDS = [
 ### Layout (Desktop — ≥ 1024px)
 - `hidden lg:flex lg:flex-row lg:justify-center lg:gap-8 items-stretch` — centered flex row.
 - Each card: `<StarBorder ... className="rounded-3xl w-[85vw] max-w-[360px] shrink-0">` — **no `h-full`**. `items-stretch` on the parent row equalises all card heights. `flex-1` on the description paragraph pushes toolkit tags flush to the bottom.
-- Gradient blobs inside each desktop card: top-right warm blob (`color-mix(in srgb, var(--accent-from) 20%, transparent)`, `opacity-60`) and bottom-left cool blob (`color-mix(in srgb, var(--accent-to) 15%, transparent)`, `opacity-40`), both `w-48/w-40 h-48/h-40 rounded-full blur-3xl pointer-events-none` positioned absolute.
+- **Dark mode ambient glow:** `hidden dark:block absolute inset-0 pointer-events-none rounded-[20px]` overlay with `radial-gradient(circle at 30% 30%, rgba(255,197,45,0.12), transparent 65%)` — same pattern as the Hero ID Badge. No corner gradient blobs.
 
 ### Card Wrapper — StarBorder CSS (Desktop only)
 - `<StarBorder as="div" color="var(--accent-from)" speed="4s" className="rounded-3xl w-[85vw] max-w-[360px] shrink-0">`.
-- **`.star-border-container` CSS:** `display: flex; flex-direction: column; padding: 1px; overflow: hidden` — flex column so `.inner-content` can use `flex: 1` for height propagation.
-- **`.border-gradient-spin` CSS:** `position: absolute; inset: 0; z-index: 0` — spinning `conic-gradient(from var(--star-border-angle) at 50% 50%, transparent 35%, var(--star-color) 50%, transparent 65%)`. Animates via `@property --star-border-angle { syntax: '<angle>' }` + `@keyframes star-border-spin { to { --star-border-angle: 360deg } }`. Only the 1px padding gap is visible; `.inner-content` covers everything else.
-- **`.inner-content` CSS:** `background: var(--surface-solid)` (fully opaque: `#FFFFFF` / `#1A2B4C`), `border-radius: 20px`, `z-index: 10`, `flex: 1`, `min-height: 0`. Must be opaque — any transparency lets the conic gradient bleed through the card face.
-- `--star-color` and `--animation-speed` set as inline CSS variables on the `.star-border-container` element (not the gradient divs); inherited by children.
+- **`.star-border-container` CSS:** `display: flex; flex-direction: column` (no padding). Box-shadow: `0 0 28px var(--card-active-glow), 0 4px 32px rgba(0,0,0,0.06)` — same glow pattern as Awards active card. `.dark` variant inherits naturally via `--card-active-glow` CSS variable.
+- **`.border-gradient-spin` CSS:** `position: absolute; inset: 0; z-index: 20; padding: 1px; border-radius: inherit`. Spinning `conic-gradient`. Uses `mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude` — clips the gradient to only the 1px padding ring, hiding it over the card face. This allows `.inner-content` to be semi-transparent glass without the gradient bleeding through.
+- **`.inner-content` CSS:** `background: var(--surface)` (semi-transparent glassmorphism), `backdrop-filter: blur(16px)`, `border-radius: inherit`, `z-index: 10`, `flex: 1`, `min-height: 0`, `box-shadow: inset 0 1px 1px rgba(255,255,255,0.8)`.
+- `--star-color` and `--animation-speed` set as inline CSS variables on the `.star-border-container` element; inherited by children.
 - **No hover effects:** StarBorder animation is always-on to avoid future conflicts with the WebGL cursor.
 
 ### Layout (Mobile + Tablet — < 1024px) — Section 4-style infinite carousel
@@ -264,19 +264,20 @@ const CARDS = [
 - **Drag wrapper:** `<motion.div className="absolute inset-0" drag="x" dragConstraints={{ left:0, right:0 }} dragElastic={0.2} dragMomentum={false}>`. `onDragEnd`: if `|offset.x| > 60` or `|velocity.x| > 400`, navigate ±1. `isDraggingRef` prevents accidental clicks on swipe end.
 - **Loop:** `setActiveIndex(prev => ((prev + dir) % N + N) % N)`.
 - **Dot indicators:** Same pill-style as Section 4 — width 20 (active) / 8 (inactive), `linear-gradient(to right, var(--accent-from), var(--accent-to))` when active, `var(--border)` otherwise.
-- Mobile cards use `var(--surface)` glassmorphism + `border: 1px solid var(--border)` + active `box-shadow: 0 0 28px var(--card-active-glow)`.
-- Gradient blobs on mobile cards: same warm/cool corner blobs as desktop, inside `overflow-hidden` card div.
+- Mobile cards use `var(--surface)` glassmorphism + `border: 1px solid var(--border)` + `box-shadow: inset 0 1px 1px rgba(255,255,255,0.8)` always; active state adds `0 0 28px var(--card-active-glow), 0 4px 32px rgba(0,0,0,0.06)`.
+- **Dark mode ambient glow:** Same `hidden dark:block` radial overlay as desktop cards. No corner gradient blobs.
 
 ### Card Internal Layout (three sections + two separators)
 ```
 [Header: Icon + Title]
-[Separator — color-mix(var(--accent-secondary) 20%, transparent)]
+[Gradient Separator — linear-gradient(transparent → accent-from → accent-to → transparent, opacity 0.5)]
 [Body: Description — flex-1]
-[Separator]
+[Flat Separator — color-mix(var(--accent-secondary) 20%, transparent)]
 [Footer: Toolkit Tags]
 ```
-- `gap-6` between sections via `my-6` on separators.
-- Tags are pushed to the bottom by `flex-1` on the description paragraph.
+- First separator (header → body): gradient fade matching the Hero ID Badge divider style. `h-[2px] rounded-full`.
+- Second separator (body → tags): subtle flat `h-px` line.
+- `my-6` on both separators. Tags pushed to the bottom by `flex-1` on the description paragraph.
 
 ### Icons (lucide-react, inline with title)
 - Block 1 (Orchestration): `<Network size={20} strokeWidth={1.5} />`
@@ -286,9 +287,9 @@ const CARDS = [
 
 ### Card Typography Hierarchy
 1. **Header row** — `flex flex-row items-center gap-3`: Icon (`var(--accent-from)`) + Title (`text-lg font-bold`, `var(--text-primary)`).
-2. **Separator** — `h-px`, `color-mix(in srgb, var(--accent-secondary) 20%, transparent)`.
+2. **Gradient Separator** — `h-[2px] rounded-full`, `linear-gradient(90deg, transparent, var(--accent-from), var(--accent-to), transparent)`, `opacity: 0.5`. Matches Hero ID Badge divider style.
 3. **Description** — `text-sm`, `leading-relaxed`, `var(--text-secondary)`, `flex-1`. Highlighted phrases: solid `color: var(--accent-from)` + `font-weight: 500` (no `gradient-text` — too visually noisy in long paragraphs).
-4. **Separator** — same as above.
+4. **Flat Separator** — `h-px`, `color-mix(in srgb, var(--accent-secondary) 20%, transparent)`.
 5. **Tags** — frosted-glass pill buttons. Style: `backdropFilter: blur(12px)`, `color-mix(var(--surface) 80%, transparent)` fill, `1px solid var(--border)`. On hover: `color` and `borderColor` transition to `var(--accent-from)`.
 
 ### Section Padding
