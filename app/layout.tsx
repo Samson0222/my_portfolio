@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import { Providers } from '@/components/providers'
-import { Navbar } from '@/components/Navbar'
+import { Background } from '@/components/backgrounds/Background'
 
 const inter = Inter({
   variable: '--font-inter',
@@ -25,8 +25,13 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className={inter.variable}>
       <body className="min-h-screen antialiased">
         <Providers>
-          <Navbar />
-          {children}
+          {/* Fixed full-screen background — z-0, behind all content */}
+          <Background />
+
+          {/* Page content — z-[1] ensures it renders above the background */}
+          <div className="relative z-[1]">
+            {children}
+          </div>
         </Providers>
       </body>
     </html>

@@ -1,6 +1,7 @@
 'use client'
 
 import { ThemeProvider } from 'next-themes'
+import { BackgroundProvider } from '@/components/backgrounds/BackgroundContext'
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -9,7 +10,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
       defaultTheme="system"
       disableTransitionOnChange
     >
-      {children}
+      <BackgroundProvider>
+        {children}
+      </BackgroundProvider>
     </ThemeProvider>
   )
 }

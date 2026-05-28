@@ -28,7 +28,7 @@ const SOCIAL = [
   },
 ]
 
-export function Footer() {
+export function Footer({ onOpenPanel }: { onOpenPanel: () => void }) {
   return (
     <footer
       className="py-12 px-4 md:px-8 lg:px-16"
@@ -84,6 +84,29 @@ export function Footer() {
             </div>
           ))}
         </div>
+
+        {/* Configure Canopy */}
+        <button
+          onClick={onOpenPanel}
+          className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all hover:scale-105 active:scale-95 select-none"
+          style={{
+            background: 'var(--surface)',
+            border: '1px solid var(--border)',
+            color: 'var(--text-secondary)',
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
+          }}
+          onMouseEnter={e => {
+            ;(e.currentTarget as HTMLElement).style.color = 'var(--accent-from)'
+            ;(e.currentTarget as HTMLElement).style.borderColor = 'var(--accent-from)'
+          }}
+          onMouseLeave={e => {
+            ;(e.currentTarget as HTMLElement).style.color = 'var(--text-secondary)'
+            ;(e.currentTarget as HTMLElement).style.borderColor = 'var(--border)'
+          }}
+        >
+          ⚙ Configure Canopy
+        </button>
 
         {/* Copyright */}
         <span

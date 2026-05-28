@@ -1,17 +1,16 @@
 System & Layout Role: Act as an expert UI/UX developer and designer specialized in the modern Apple aesthetic. Generate a premium, highly polished personal portfolio landing page with full responsiveness and a highly customized "Thematic" light/dark mode system. 
 
 Global Theme & Interactive Backgrounds (Thematic Dual-Mode System):
-Implement a thematic light/dark switch that changes the entire mood of the site. Use a premium sans-serif typography system with generous whitespace, high contrast hierarchy, and sleek tracking. 
-* Desktop Interactive Background (three.js): Implement a lightweight canvas background. 
-    * ☀️ Light Mode ("Fresh Summer"): #EAF4F4 background. A gentle, undulating sine-wave plane mimicking a sunlit pool. The custom CSS cursor leaves a faint, quick-fading trail of tiny white "bubbles". Primary Text: #15332D. Accents: #E37A2C to #FEB45E gradient / Solid #C9AA81.
-    * 🌙 Dark Mode ("Midnight Ocean"): #081326 background. A particle system of slowly drifting, pulsing points colored in #E7F1FF and #E59400 (fireflies). The cursor acts as a soft gold light that gently repels nearby particles. Primary Text: #E7F1FF. Accents: #E59400 to #FFE270 gradient / Solid #6C9EB3.
-* Mobile Performance Fallback (<768px): Disable all cursor-tracking math. Light mode falls back to a slow CSS mesh gradient; Dark mode keeps simple floating CSS particles.
+Implement a thematic light/dark switch that changes the entire mood of the site. Use a premium sans-serif typography system with generous whitespace, high contrast hierarchy, and sleek tracking.
+* ☀️ Light Mode ("Fresh Summer Water"): #EAF4F4 solid background. A `jquery.ripples` WebGL water simulation layer is mounted over it. Gradient texture generated programmatically in Canvas 2D: icy blue #d1ecee (top-left) → bright white #f4fcfc (center) → warm peach #fbd9b9 (bottom-right). An automated Bezier-path ambient animation continuously drops ripples (every 30ms, pausing 1–3s between paths) — runs on all viewports. Real mouse hover/click interaction is layered on top on desktop only. Primary Text: #15332D. Accents: #E37A2C to #FEB45E gradient / Solid #C9AA81.
+* 🌙 Dark Mode ("Midnight Ocean & Fireflies"): #081326 background. A native Canvas 2D particle engine with three rendering layers: (1) shimming static starfield (1 star per 12000px²), (2) drifting firefly particles with organic flight physics and multi-stop radial gradient bloom (#E59400 / #FFE270 / #E7F1FF), (3) shooting stars with gradient tail fade. A soft gold radial aura follows the cursor on desktop, gently repelling nearby particles via cubic-curve force falloff. Primary Text: #E7F1FF. Accents: #E59400 to #FFE270 gradient / Solid #6C9EB3.
+* Mobile Handling: Both background engines run on all viewport sizes. On mobile/touch: cursor interaction is disabled (dark mode never activates repulsion; light mode sets `interactive: false`). Ambient animations continue on all viewports.
 * Global Contrast Rule: Any text-white element inside an active gradient element (gradient CTA buttons, active navbar pills) must have [text-shadow:0_2px_4px_rgba(0,0,0,0.6)] applied in both light and dark modes.
 
 Component 1: Floating Responsive Navigation Bar (Sticky Top)
 * Mounted in app/layout.tsx — persists across all pages without re-mounting on navigation.
 * Create a centered, floating pill-shaped header with a glassmorphism effect (backdrop-filter: blur(16px), subtle border).
-* Left: Gradient avatar pill, non-clickable on desktop.
+* Left: Gradient avatar pill, **clickable** — opens the Atmosphere Control Panel (`onOpenPanel()`). Links to `/` on mobile sheet.
 * Center (Desktop Only, ≥768px): Text links: "Home", "About", "Projects", "Playground", "Contact". Active link determined by usePathname() from next/navigation.
 * Active State: Gradient pill background, text-white, [text-shadow:0_2px_4px_rgba(0,0,0,0.6)]. Active item remains at opacity-100 permanently.
 * Inactive State: opacity-60 by default. On hover: transition to opacity-100.
@@ -30,7 +29,7 @@ Component 2: Section 1 — The Hero Intro
     * 3D Tilt: Parent wrapper style={{ perspective: 1200 }}. useMotionValue + useTransform + useSpring map mouse coords to rotateX (±4°) and rotateY (±10°). Resets to 0 on onMouseLeave. Disabled entirely if useReducedMotion returns true.
     * Card: motion.div, rounded-[2.5rem] p-6 max-w-[340px], bg-[var(--surface)] backdrop-blur-[20px] border border-[var(--border)]. box-shadow: `0 0 28px var(--card-active-glow), 0 4px 32px rgba(0,0,0,0.06), inset 0 1px 1px rgba(255,255,255,0.8)`. Dark mode adds a radial amber glow (rgba(255,197,45,0.12)) at top-left corner via an absolutely positioned overlay div.
     * Top Bar: Lock icon + "Secure Access" text in a rounded-full pill (bg-[var(--nav-bg)] backdrop-blur border inset-shadow) on the left. Activity icon in a matching pill on the right.
-    * Portrait Area: Full-width aspect-square rounded-[2rem] box. bg-[rgba(255,255,255,0.2)] backdrop-blur border, with a white-to-transparent overlay for depth. User silhouette icon (lucide-react User, size 64, color var(--text-secondary)) centered; scales up 110% on hover.
+    * Portrait Area: Full-width aspect-square rounded-[2rem] box. bg-[rgba(255,255,255,0.2)] backdrop-blur border, with a white-to-transparent overlay for depth. User silhouette icon (lucide-react User, size 64, color var(--text-secondary)) centered; scales up 110% on hover. **Purely visual — no click interaction.** The Atmosphere Control Panel is opened via the Navbar avatar.
     * Identity: Name "Samson Lai" (text-[1.6rem] font-extrabold tracking-[0.15em] uppercase, var(--text-primary)). Title "AI Developer & Strategist" (text-[0.7rem] tracking-[0.2em] uppercase, var(--accent-secondary)). A 2px gradient divider (accent-from → accent-to, fading at edges) sits below the title.
     * Social Icons: Three w-12 h-12 rounded-full glassmorphic buttons (bg-[var(--nav-bg)] backdrop-blur border inset-shadow). Links: GitHub, LinkedIn, Email. On hover: background fills to var(--surface-solid), lifts translateY(-4px), glows via var(--card-active-glow), icon color shifts to var(--accent-from). GitHub and LinkedIn use inline SVG (not lucide-react — those icons don't exist in v1.x). Mail uses lucide-react Mail.
 * Headline:
@@ -130,3 +129,18 @@ Component 6: Section 5 — The Footer (CTA)
 * Aesthetics: Solid, formal typography (14px). Hovering over links transitions text to the primary accent color. Each icon has a tooltip on hover showing the link label.
 * Social Links: GitHub (https://github.com/Samson0222), LinkedIn (https://www.linkedin.com/in/samson-lai-942a3b259), Email (mailto via Gmail compose).
 * Copyright: "© 2026 Samson Lai. All rights reserved." (dynamic year via new Date().getFullYear()).
+
+Component 7: Atmosphere Control Panel
+* Trigger: **Primary** — clicking the Navbar avatar (gradient pill, always visible). **Secondary** — "⚙ Configure Canopy" button in the Footer. Hero portrait is purely visual with no click handler. `panelOpen` state lives in `app/page.tsx`; single panel instance mounted there.
+* Position & Animation: Fixed, centered viewport, z-50. Framer Motion AnimatePresence — entry `opacity: 0 → 1, scale: 0.96 → 1, y: 8 → 0` over 0.2s. Exit: reverse.
+* Aesthetics: Glassmorphic panel (`background: var(--surface)`, `backdrop-filter: blur(24px)`, `border: 1px solid var(--border)`). No backdrop overlay — background effect remains visible through the glass. Box-shadow: dark mode `0 30px 60px rgba(0,0,0,0.6), 0 0 50px rgba(229,148,0,0.12)`; light mode `0 30px 60px rgba(0,0,0,0.12), 0 0 50px rgba(201,170,129,0.12)`.
+* Header: Left — pulsing accent dot + mode badge label (`"Midnight Ocean"` / `"Fresh Summer"`) + title `"Configure Canopy"` (font-black). Right — close button (×, glassmorphic pill).
+* Dark Mode Controls (firefly particle params):
+    * Sliders: Firefly Density (1/10x steps), Repulsion Radius (px), Flight Velocity (4-step label), Firefly Body Size (4-step label), Glow Bloom Scale (1/10x steps), Flight Chaos / Wander (4-step label), Pulse Speed (1/10x steps), Background Stars Scale (1/10x steps).
+    * Action Buttons: "Launch Shooting Star" (secondary glass), "Shockwave" (primary gradient) — triggers radial particle burst.
+* Light Mode Controls (water ripple params):
+    * Sliders: Drop Radius (px, default 15), Water Sensitivity / perturbance (1/100 steps, default 0.04), Chromatic Aberration (1/100 steps, default 0.03), Hollow Ring (%, default 0%), Valley Shadow (%, default 2%).
+    * Colour Picker: Highlight Tint (hex, default #ffffff).
+    * Action Button: "Splash!" — drops a large ripple at center.
+* Slider Style: 4px track, custom thumb (14px circle, white, glow shadow, scale-125 on hover). Value displayed as accent-colored badge (text-[10px] font-bold). Scrollable slider list with custom thin scrollbar.
+* Close: Outside click (fixed backdrop onPointerDown) or Escape key.

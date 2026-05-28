@@ -4,14 +4,42 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
-- Phase 3: Framer Motion & Micro-Interactions
+- Phase 5: Performance & Mobile Handling
 
 ## Current Goal
 
-- Wrap UI elements in `motion.div`, add `scale(1.02)` hover states, implement scroll-triggered fade-ups, and gate all animations behind a `useReducedMotion` check.
+- Confirm mobile cursor disable is working correctly (dark mode: `mouse.active` never true on touch; light mode: `interactive: false` via pointer:coarse check).
+- Verify particle density cap (max 400) and canvas DPR scaling on high-density displays.
+- Optional tuning: `resolution: 256` for LightBackground on mid-range mobile if GPU pressure detected.
 
 ## Completed
 
+- **AtmospherePanel — trigger & slider expansion**
+  - Trigger relocated: Navbar avatar (primary, always-visible) + Footer "⚙ Configure Canopy" button (secondary). Hero portrait is now purely visual — no interactive attributes.
+  - `panelOpen` state lifted from `Hero.tsx` to `app/page.tsx`. `<Navbar>` and `<AtmospherePanel>` both mounted in `page.tsx`. `app/layout.tsx` no longer imports Navbar.
+  - Light mode panel expanded from 2 sliders to 5 sliders + colour picker: Drop Radius, Water Sensitivity, Chromatic Aberration, Hollow Ring, Valley Shadow, Highlight Tint.
+  - `changeLight` handler updated to switch-case across all 5 fields; `changeColor` handler added for hex picker.
+  - `ColorRow` sub-component added (`<input type="color">`).
+  - Default values updated: `dropRadius: 15`, `perturbance: 0.04`, `shadowIntensity: 0.02` (in both `LIGHT_INIT` and `DEFAULT_LIGHT_CONFIG`).
+- **Light mode background — OGL custom WebGL water ripple**
+  - Replaced `jquery.ripples` with a fully custom OGL-based ping-pong FBO water simulation in `components/backgrounds/WaterRipples.tsx`.
+  - Ping-pong FBO at 512×512. UPDATE shader: wave equation propagation + damping + 8-drop injection per frame. DISPLAY shader: chromatic aberration, half-Lambert shading, specular highlight, ring/solid bump blend.
+  - Gradient texture computed via `hexToRgb`: warm peach (`#FFC08A`) top-left, icy blue (`#A5E1E6`) bottom-right.
+  - Fixed OGL `uDrops` uniform supply: key must be base name `'uDrops'`, value must be plain `Array` (not `Float32Array`) — OGL's `Program.use()` uses `Array.isArray()` as the upload guard.
+  - All 13 parameters (damping, glossiness, perturbance, chromaticAberration, ringFactor, shadowIntensity, highlightColor, etc.) wired to `lightConfig` ref — live-updated by AtmospherePanel sliders each frame via `syncUniforms()`.
+  - Ambient Bezier-path trail runs on all viewports. Desktop: mouse move + click add drops. Touch: mouse handlers excluded.
+- **Phase 4 background visibility fix**
+  - Root cause: `app/page.tsx` painted an opaque full-page `var(--background)` layer above the fixed `<Background />` canvas.
+  - Fix: Removed the inline page background from the home root.
+- **Phase 4: Interactive Backgrounds & Control Panel**
+  - `components/backgrounds/BackgroundContext.tsx` — shared `DarkConfig`/`LightConfig` refs + `DarkEngineAPI`/`LightEngineAPI` refs + `BackgroundProvider` + `useBackground()` hook.
+  - `components/backgrounds/DarkBackground.tsx` — Canvas 2D three-layer engine: shimming starfield (1/12000px²), organic firefly particles with cubic-curve cursor repulsion (desktop only, `mouse.active` gate), shooting stars.
+  - `components/backgrounds/WaterRipples.tsx` — OGL WebGL custom ping-pong FBO water simulation (see above).
+  - `components/backgrounds/Background.tsx` — Theme-aware switcher, mounted in `layout.tsx` as `fixed inset-0 z-0`.
+  - `components/AtmospherePanel.tsx` — Glassmorphic `AnimatePresence` panel. Dark mode: 8 sliders + Launch Star + Shockwave. Light mode: 5 sliders + colour picker + Splash button.
+  - `app/globals.css` — `.atmosphere-slider` + `.atmosphere-scroll` custom CSS classes.
+  - `components/providers.tsx` — Wrapped with `BackgroundProvider`.
+  - Production build: clean (0 errors, 0 warnings).
 - Plan audit & gap analysis between UI/UX plan and implementation plan.
 - Patched `01-updated-implementation-plan.md` with: Inter typography, continuous CSS ripple cursor (replacing bubbles), explicit mobile cursor disable, Bento grid blueprint, next-themes default.
 - **Phase 2: Static Layout Construction (Mobile-First)**
@@ -31,13 +59,12 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## In Progress
 
-- Phase 3: Framer Motion animations — scroll-triggered fade-ups, hover scale states, `useReducedMotion` gating.
+- Phase 5: Performance & mobile handling (verify cursor disable on touch, density caps, DPR scaling).
 
 ## Next Up
 
-- Phase 3: Framer Motion & Micro-Interactions (all components).
-- Phase 4: WebGL Backgrounds (R3F particle system dark mode, water shader light mode, DOM ripple cursor).
-- Phase 5: Performance optimisation & mobile Canvas kill-switch.
+- Avatar image asset (currently using User icon placeholder).
+- Remaining Phase 3.5 item: ref-based mouse-tracking glare on Capabilities cards.
 
 ## Open Questions
 
@@ -48,9 +75,12 @@ Update this file whenever the current phase, active feature, or implementation s
 
 - **Tailwind v4** with `@variant dark` (class strategy) — no `tailwind.config.js` needed.
 - **next-themes** sets `class="dark"` on `<html>`; Tailwind v4 dark variant is wired to pick this up.
-- **R3F Canvas** must be `next/dynamic` with `ssr: false` — to be enforced when WebGL phase begins.
+- **No Three.js / R3F** — backgrounds use native Canvas 2D (dark mode) and jquery.ripples (light mode). No `next/dynamic` with `ssr: false` required for backgrounds.
 - **Squircles** → standard `border-radius: 24px` (`rounded-3xl`) for structural stability over `clip-path`.
-- **Cursor** → Light mode: continuous DOM-based CSS ripple (stateless, disabled on `pointer: coarse`). Dark mode: WebGL raycaster on R3F particle system.
+- **Background mounting** → `Background.tsx` is a `fixed inset-0 z-0` wrapper in `layout.tsx`, reads `resolvedTheme` from next-themes, renders the correct engine.
+- **Cursor interaction** → Dark mode: `mouse.active` gate; never set true on touch events. Light mode: `interactive: true/false` prop to jquery.ripples. Both ambient animations run on all viewports.
+- **Control Panel** → `panelOpen` state lives in `app/page.tsx`. Two triggers: Navbar avatar (always visible) + Footer "Configure Canopy" button. Hero portrait is purely visual. Panel mounted once in `page.tsx`; Navbar also moved to `page.tsx` to share the state.
+- **Light mode background** → OGL custom WebGL ping-pong FBO simulation in `WaterRipples.tsx` (not jquery.ripples). All parameters live-mutable via `lightConfig` ref without React re-renders.
 
 ## Session Notes
 

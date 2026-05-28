@@ -9,16 +9,16 @@ The portfolio is a **multi-page website** with 5 pages: Home, About, Projects, P
 
 ```
 app/
-  layout.tsx              ← Global layout: Navbar, ThemeProvider, fonts
-  page.tsx                ← Home page (all homepage sections)
+  layout.tsx              ← Global layout: ThemeProvider, fonts, Background
+  page.tsx                ← Home page ('use client' — owns panelOpen state, mounts Navbar + AtmospherePanel)
   about/page.tsx          ← "About Page Coming Soon" placeholder
   projects/page.tsx       ← "Projects Page Coming Soon" placeholder
   playground/page.tsx     ← "Playground Page Coming Soon" placeholder
   contact/page.tsx        ← "Contact Page Coming Soon" placeholder
 
 components/
-  Navbar.tsx              ← Global navigation bar (mounted in layout.tsx)
-  Hero.tsx                ← Home: hero section
+  Navbar.tsx              ← Navigation bar (mounted in page.tsx, receives onOpenPanel prop)
+  Hero.tsx                ← Home: hero section (portrait is purely visual — no panel trigger)
   Journey.tsx             ← Home: timeline/journey section
   AwardsBento.tsx         ← Home: awards flip cards (renamed from bento grid)
   Capabilities.tsx        ← Home: capabilities carousel
@@ -30,7 +30,8 @@ components/
 * **Framework:** Next.js (App Router, React)
 * **Styling:** Tailwind CSS (Note: Stick to standard `border-radius: 24px` for structural stability over complex clip-path squircles).
 * **Animations:** Framer Motion (Must respect `prefers-reduced-motion` for accessibility).
-* **3D / WebGL:** Three.js + React Three Fiber. **CRITICAL:** All components containing R3F `<Canvas>` must be imported using `next/dynamic` with `ssr: false` to prevent hydration errors and optimize initial bundle size.
+* **Canvas 2D (Dark Mode Background):** Native browser Canvas 2D API — no Three.js or R3F. A full particle engine (fireflies, background starfield, shooting stars) with soft cursor repulsion physics. Implemented in a `'use client'` component with a `<canvas>` element initialized in `useEffect`.
+* **WebGL Water (Light Mode Background):** `jquery.ripples` library (loaded via dynamic script injection on the client). Applied to a `<div>` with a programmatically generated gradient texture (`#d1ecee` → `#f4fcfc` → `#fbd9b9`) as its `backgroundImage`. No Three.js or R3F required. Clean teardown in `useEffect` return.
 * **Theme Management:** `next-themes` (Default to `system`, enable `disableTransitionOnChange` to prevent load flashing).
 * **Typography:** Use `next/font/google` configuring **Inter** as the primary global sans-serif font for maximum legibility and the premium Apple aesthetic.
 * **Icons:** `lucide-react`
@@ -38,16 +39,17 @@ components/
 ## 4. Thematic Design System
 
 ### ☀️ Light Mode: "Fresh Summer Water & Citrus"
-* **Background:** `#EAF4F4`.
-* **3D Canvas:** Custom GLSL ShaderMaterial on a plane geometry to simulate undulating water (requires vertex displacement).
-* **Cursor:** DOM-based overlay. A continuous, subtle, low-opacity CSS ripple that trails the cursor, reinforcing the water metaphor. CRITICAL: Must be explicitly disabled on mobile/touch devices (e.g., using `@media (pointer: coarse)` or screen size `<768px`).
+* **Background:** `#EAF4F4` (solid CSS fallback). The jquery.ripples layer renders over it.
+* **Background Engine:** `jquery.ripples` WebGL water simulation. Background texture generated programmatically: icy blue `#d1ecee` (top-left) → bright white `#f4fcfc` (center) → warm peach `#fbd9b9` (bottom-right) via Canvas 2D, exported as a data URL and set as `backgroundImage`. Config: `resolution: 512`, `dropRadius: 25`, `perturbance: 0.03`, `interactive: true`.
+* **Cursor (Desktop):** Mouse movement/clicks interact directly with the `jquery.ripples` simulation — no separate DOM overlay needed. On mobile: `interactive: false` passed to ripples; cursor interaction disabled.
+* **Ambient Animation:** A Bezier-curve path animation runs on all viewports — drops ripples every 30ms along a random quadratic arc, pausing 1–3s between paths. Keeps the water alive without user input.
 * **Surface/Cards:** `#FFFFFF` (40% opacity, glassmorphism blur).
 * **Primary Text:** `#15332D`. Accents: Gradient `#E37A2C` to `#FEB45E` / Solid `#C9AA81`.
 
 ### 🌙 Dark Mode: "Midnight Ocean & Fireflies"
 * **Background:** `#081326`.
-* **3D Canvas:** Particle system (`THREE.Points`).
-* **Cursor:** WebGL-integrated. Acts as a light source/raycaster that gently repels nearby particles.
+* **Background Engine:** Native Canvas 2D particle system. Three rendering layers in draw order: (1) shimming background starfield — static points, density 1/12000px², `starsScale: 1.5`; (2) drifting firefly particles — organic flight physics with Bezier velocity modulation, multi-stop radial gradient bloom; color palette `#E59400` (55%), `#FFE270` (33%), `#E7F1FF` (12%); (3) shooting stars — 2 concurrent, randomized diagonal trajectory with gradient tail fade. Default config: `densityRatio: 1.0`, `repulsionRadius: 220`, `glowFactor: 3.8`, `wanderChaos: 0.35`.
+* **Cursor (Desktop):** A soft gold radial aura (`rgba(229,148,0,0.06)`) tracks the cursor. Particles within `repulsionRadius` are gently repelled via cubic-curve force falloff (`Math.pow(normalizedDist, 2.5) * 1.1`). `mouse.active` is never set `true` on touch events — disabling repulsion on mobile while keeping ambient animation running.
 * **Surface/Cards:** `#1A2B4C` (glassmorphism blur).
 * **Primary Text:** `#E7F1FF`. Accents: Gradient `#E59400` to `#FFE270` / Solid `#6C9EB3`.
 
@@ -75,7 +77,7 @@ components/
 * **Top Bar:** `flex justify-between items-center mb-6`.
   * Left: pill (`rounded-full bg-[var(--nav-bg)] backdrop-blur-md border border-[var(--border)] inset-shadow`) containing `<Lock size={12} />` + `"Secure Access"` (`text-[10px] font-bold tracking-widest uppercase`).
   * Right: `<Activity size={16} />` in a matching rounded-full pill.
-* **Portrait:** `w-full aspect-square rounded-[2rem] mb-8`. Style: `bg-[rgba(255,255,255,0.2)] backdrop-blur-[12px] border border-[var(--border)] inset shadow`. Contains a `bg-gradient-to-br from-white/40 to-transparent mix-blend-overlay` overlay + `<User size={64} strokeWidth={1.5} color="var(--text-secondary)">` centered. User icon scales to 110% on hover (`group-hover:scale-110`).
+* **Portrait:** `w-full aspect-square rounded-[2rem] mb-8`. Style: `bg-[rgba(255,255,255,0.2)] backdrop-blur-[12px] border border-[var(--border)] inset shadow`. Contains a `bg-gradient-to-br from-white/40 to-transparent mix-blend-overlay` overlay + `<User size={64} strokeWidth={1.5} color="var(--text-secondary)">` centered. User icon scales to 110% on hover (`group-hover:scale-110`). **Interaction:** Clicking the portrait fires `setPanelOpen(true)` to open the Atmosphere Control Panel (see Section 13). The portrait carries `cursor-pointer` to hint at interactivity.
 * **Identity block:** `text-center mb-8`.
   * Name: `text-[1.6rem] font-extrabold tracking-[0.15em] uppercase` in `var(--text-primary)`.
   * Title: `text-[0.7rem] font-bold tracking-[0.2em] uppercase` in `var(--accent-secondary)`.
@@ -365,12 +367,12 @@ const SOCIAL = [
 ## 10. Navigation Bar Spec
 
 ### Placement
-- Mounted in `app/layout.tsx` so it persists across all pages (Home, About, Projects, Playground, Contact) without re-mounting on navigation.
+- Mounted in `app/page.tsx` alongside the `AtmospherePanel`, sharing the single `panelOpen` state. Receives `onOpenPanel` prop.
 
 ### Desktop Layout (left → right)
 `Avatar | separator | Home About Projects Playground Contact | separator | Mode Toggle`
 
-* **Avatar:** Gradient pill, non-clickable on desktop. Links to `/` on mobile sheet.
+* **Avatar:** Gradient pill, clickable — fires `onOpenPanel()` to open the Atmosphere Control Panel. Links to `/` on mobile sheet.
 * **Nav links:** Use Next.js `<Link href="/">` etc. for full page navigation (not anchor scrolling).
 * **Active state:** Determined by `usePathname()` from `next/navigation`. Active link gets gradient pill background, `text-white`, and `[text-shadow:0_2px_4px_rgba(0,0,0,0.6)]`. Active item stays at `opacity-100` permanently.
 * **Inactive state:** `opacity-60` by default. On hover: transition to `opacity-100`.
@@ -428,11 +430,87 @@ Executing the full refinement pass defined in `context/refinement/02-refinement.
 * **Awards:** Full rebuild — infinite 3D carousel with theme-aware glassmorphism, CSS mask-image gradient icons/ornaments, thematic glow via `--card-active-glow`, mobile swipe via `drag="x"`, overflow-hidden wrapper, desktop glassmorphism nav buttons. ✅
 * **Capabilities:** Update all block copy. Replace CSS carousel with Framer Motion drag carousel. Add ref-based mouse-tracking glare effect.
 
-### Phase 4: WebGL Backgrounds & Complex Logic (React Three Fiber)
-* Set up dynamic imports for the 3D Canvas.
-* **Task A (Dark Mode):** Build the `THREE.Points` particle system and bind the WebGL raycaster cursor logic for particle repulsion.
-* **Task B (Light Mode):** Write the GLSL vertex/fragment shaders for the water plane. Implement the separate DOM-based continuous ripple cursor logic, ensuring it is unmounted/hidden on mobile devices.
+### Phase 4: Interactive Backgrounds & Control Panel (Current)
+* **Task A (Dark Mode — Canvas 2D):** Build `components/backgrounds/DarkBackground.tsx` — a full-screen `<canvas>` element with the three-layer particle engine (starfield, fireflies, shooting stars). Config object stored in a `useRef` so the Control Panel can mutate it live without triggering re-renders.
+* **Task B (Light Mode — jquery.ripples):** Build `components/backgrounds/LightBackground.tsx` — dynamically inject jQuery and jquery.ripples via script injection, generate the gradient texture programmatically, initialize ripples (`resolution: 512`, `dropRadius: 25`, `perturbance: 0.03`), and run the Bezier-path ambient animation loop always. Real mouse events bound on desktop only.
+* **Task C (Control Panel):** Build `components/AtmospherePanel.tsx` — glassmorphic slide-in panel triggered by clicking the Hero ID Badge portrait. Theme-aware: shows firefly sliders in dark mode, water sliders in light mode. Uses Framer Motion `AnimatePresence` for mount/unmount. Closes on outside click or Escape key.
+* **Task D (Background Switcher):** Build `components/backgrounds/Background.tsx` — wrapper that reads `resolvedTheme` from `next-themes` and renders `DarkBackground` or `LightBackground`. Mounted in `app/layout.tsx` as `fixed inset-0 z-0` behind all page content.
 
-### Phase 5: Performance Optimization & Mobile Fallbacks
-* Implement a `useMediaQuery` hook.
-* **Mobile Fallback:** Unmount the heavy R3F `<Canvas>` entirely on screens `<768px`. Replace with lightweight CSS mesh gradients and static particles.
+### Phase 5: Performance & Mobile Handling
+* **Mobile cursor disable:** Both background engines run on all viewport sizes. On mobile/touch: dark mode never sets `mouse.active = true` (no touch listener bindings for repulsion); light mode passes `interactive: false` to jquery.ripples on init. Ambient Bezier animation in light mode continues running on all viewports.
+* **Performance caps:** Dark mode particle count is area-scaled (1 per 9000px²) with a hard cap of 400. `requestAnimationFrame` naturally throttles to display refresh rate on low-power devices. Light mode: `resolution: 512` may be tuned to `256` if profiling shows GPU pressure on mid-range mobile.
+* **Control Panel state:** Slider values stored in React state in `Hero.tsx` and passed as props/callbacks to `AtmospherePanel` and the background engine refs. Resets on page refresh — no localStorage needed.
+
+---
+
+## 13. Atmosphere Control Panel Spec
+
+### Trigger
+- **Primary:** Clicking the Navbar avatar (always-visible gradient pill) fires `onOpenPanel()`.
+- **Secondary:** "⚙ Configure Canopy" button in the Footer fires the same callback.
+- Hero portrait is purely visual — no interactive attributes.
+- `panelOpen` state lives in `app/page.tsx`; a single `<AtmospherePanel>` instance is mounted there.
+
+### Panel Layout
+- **Position:** Fixed center of viewport, `z-index: 50`, `pointer-events: auto`.
+- **Size:** `w-full max-w-md`, `rounded-3xl`, `p-6 sm:p-8`.
+- **Style:** `background: var(--surface)`, `backdrop-filter: blur(24px)`, `border: 1px solid var(--border)`. Box-shadow: dark mode `0 30px 60px rgba(0,0,0,0.6), 0 0 50px rgba(229,148,0,0.12)`; light mode `0 30px 60px rgba(0,0,0,0.12), 0 0 50px rgba(201,170,129,0.12)`.
+- **Animation:** Framer Motion `AnimatePresence`. Entry: `initial={{ opacity: 0, scale: 0.96, y: 8 }}` → `animate={{ opacity: 1, scale: 1, y: 0 }}`. Exit: reverse. Duration `0.2s ease-out`.
+- **No backdrop overlay:** Background effect remains visible through the glassmorphism.
+
+### Panel Header
+- Left column: Theme badge (pulsing accent dot + mode label: `"Midnight Ocean"` / `"Fresh Summer"`). Below: title `"Configure Canopy"` (`text-xl font-black`, `var(--text-primary)`).
+- Right: Close button — `×` icon, `rounded-xl`, glassmorphic `bg-white/5 hover:bg-white/10`, `border border-[var(--border)]`.
+- Separator below header: `h-px` in `var(--border)`.
+
+### Slider Style (Shared)
+- Track: `height: 4px`, `border-radius: 99px`, `background: var(--border)`. Full-width.
+- Thumb: `14px × 14px` circle, white fill, `box-shadow: 0 0 10px rgba(255,255,255,0.5)`. Hover: `scale(1.25)`.
+- Value badge: `color: var(--accent-from)`, `background: rgba(accent-from, 0.1)`, `text-[10px] font-bold`, `px-2 py-0.5 rounded`.
+- Slider list container: custom scrollbar — `5px` wide thumb, `var(--border)` color, hover `var(--accent-from) 40%`.
+
+### Sliders — Dark Mode (Firefly Params)
+```ts
+[
+  { id: 'density',  label: 'Firefly Density',       min: 2,  max: 30,  default: 10,  display: v => (v/10).toFixed(1)+'x' },
+  { id: 'radius',   label: 'Repulsion Radius',      min: 50, max: 380, default: 220, display: v => v+'px' },
+  { id: 'speed',    label: 'Flight Velocity',       min: 1,  max: 4,   default: 2,   display: v => ['Slow & Calm','Normal','High Velocity','Cosmic Storm'][v-1] },
+  { id: 'size',     label: 'Firefly Body Size',     min: 5,  max: 25,  default: 10,  display: v => v<7?'Microscopic':v<12?'Medium':v<18?'Large Embers':'Volumetric Spores' },
+  { id: 'bloom',    label: 'Glow Bloom Scale',      min: 15, max: 70,  default: 38,  display: v => (v/10).toFixed(1)+'x' },
+  { id: 'chaos',    label: 'Flight Chaos (Wander)', min: 2,  max: 45,  default: 35,  display: v => v<5?'Linear Streams':v<16?'Organic':v<30?'Erratic Hover':'Swarmer Chaos' },
+  { id: 'pulse',    label: 'Pulse Speed',           min: 2,  max: 30,  default: 10,  display: v => (v/10).toFixed(1)+'x' },
+  { id: 'stars',    label: 'Background Stars',      min: 5,  max: 30,  default: 15,  display: v => (v/10).toFixed(1)+'x' },
+]
+```
+
+### Action Buttons — Dark Mode
+- **Launch Shooting Star:** Secondary glassmorphic button. Calls the dark mode engine's `triggerShootingStar()`.
+- **Shockwave:** Primary gradient button (`var(--accent-from)` → `var(--accent-to)`, dark text). Calls `triggerShockwave()` — radial particle burst centered at cursor or viewport center.
+
+### Sliders — Light Mode (Water Params)
+```ts
+[
+  { id: 'dropRadius',  label: 'Drop Radius',          min: 5,   max: 50,  default: 15, display: v => v+'px' },
+  { id: 'perturbance', label: 'Water Sensitivity',    min: 1,   max: 10,  default: 4,  display: v => (v/100).toFixed(2) },
+  { id: 'chromatic',   label: 'Chromatic Aberration', min: 0,   max: 10,  default: 3,  display: v => (v/100).toFixed(2) },
+  { id: 'ring',        label: 'Hollow Ring',          min: 0,   max: 100, default: 0,  display: v => v+'%' },
+  { id: 'shadow',      label: 'Valley Shadow',        min: 0,   max: 60,  default: 2,  display: v => v+'%' },
+]
+// + ColorRow: Highlight Tint (hex color picker), default: '#ffffff'
+```
+
+Default values (raw → float):
+- `dropRadius: 15` (direct px)
+- `perturbance: 4` → `0.04`
+- `chromaticAberration: 3` → `0.03`
+- `ringFactor: 0` → `0.0`
+- `shadowIntensity: 2` → `0.02`
+- `highlightColor: '#ffffff'`
+
+### Action Button — Light Mode
+- **Splash!:** Primary gradient button. Drops a single large ripple at the center of the water surface.
+
+### Close Behavior
+- Clicking outside the panel closes it (fixed backdrop `div` with `onPointerDown` calls `setPanelOpen(false)`).
+- Escape key closes it (`useEffect` keydown listener).
+- State persists while panel is open; resets to defaults on page reload.

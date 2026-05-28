@@ -14,7 +14,7 @@ const NAV_LINKS = [
   { label: 'Contact',    href: '/contact' },
 ]
 
-export function Navbar() {
+export function Navbar({ onOpenPanel }: { onOpenPanel: () => void }) {
   const { resolvedTheme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -75,13 +75,15 @@ export function Navbar() {
           }}
           aria-label="Primary navigation"
         >
-          {/* Avatar — non-interactive */}
-          <div
-            className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden"
+          {/* Avatar — opens atmosphere panel */}
+          <button
+            onClick={onOpenPanel}
+            aria-label="Open Atmosphere Control Panel"
+            className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden transition-all hover:scale-110 active:scale-95 cursor-pointer"
             style={{ border: '1.5px solid var(--border)' }}
           >
             <div className="w-full h-full gradient-accent" />
-          </div>
+          </button>
 
           {separator}
 
