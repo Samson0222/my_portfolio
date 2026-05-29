@@ -60,7 +60,7 @@ function renderDescription(text: string, highlights: string[]): React.ReactNode 
     if (m.start < cursor) continue
     if (m.start > cursor) nodes.push(text.slice(cursor, m.start))
     nodes.push(
-      <span key={m.start} style={{ color: 'var(--accent-from)', fontWeight: 500 }}>
+      <span key={m.start} className="text-glow" style={{ color: 'var(--accent-from)', fontWeight: 500 }}>
         {text.slice(m.start, m.end)}
       </span>
     )
@@ -265,10 +265,10 @@ export function Capabilities() {
         {/* Section header */}
         <div className="mb-12 text-center">
           <h2
-            className="text-3xl md:text-4xl font-bold mb-3"
+            className="text-3xl md:text-4xl font-bold mb-3 text-glow"
             style={{ color: 'var(--text-primary)' }}
           >
-            Core <span className="gradient-text">Capabilities</span>.
+            Core <span className="gradient-text text-glow">Capabilities</span>.
           </h2>
           <p className="text-sm md:text-base" style={{ color: 'var(--text-secondary)' }}>
             The methodologies and instruments I use to turn strategic ideas into functional reality.

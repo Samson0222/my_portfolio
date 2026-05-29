@@ -208,13 +208,13 @@ export function Hero() {
 
               {/* Headline */}
               <h1
-                className="text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight tracking-tight"
+                className="text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight tracking-tight text-glow"
                 style={{ color: 'var(--text-primary)' }}
               >
                 <span className="block">Hi, I&apos;m Samson.</span>
                 <span className="block">
-                  <span className="gradient-text">Engineer</span> by trade.{' '}
-                  <span className="gradient-text">Strategist</span> by nature.
+                  <span className="gradient-text text-glow">Engineer</span> by trade.{' '}
+                  <span className="gradient-text text-glow">Strategist</span> by nature.
                 </span>
               </h1>
 

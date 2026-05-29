@@ -18,6 +18,8 @@
   --active-text:      #FFFFFF;
   --spine-color:      rgba(100, 180, 200, 0.3);
   --card-active-glow: rgba(239, 162, 105, 0.4);
+  --text-glow-blur:   15px;
+  --text-glow-opacity: 0.9;
 }
 
 /* ─── Dark Mode: "Midnight Ocean & Fireflies" ────────────────────────────── */
@@ -35,6 +37,8 @@
   --active-text:      #FFFFFF;
   --spine-color:      rgba(26, 43, 76, 0.6);
   --card-active-glow: rgba(255, 197, 45, 0.4);
+  --text-glow-blur:   15px;
+  --text-glow-opacity: 0.8;
 }
 
 /* ─── Tailwind v4 theme mapping ──────────────────────────────────────────── */
@@ -61,6 +65,13 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+.text-glow {
+  filter: drop-shadow(0 0 var(--text-glow-blur) rgba(255, 255, 255, var(--text-glow-opacity)));
+}
+.dark .text-glow {
+  filter: drop-shadow(0 0 var(--text-glow-blur) rgba(0, 0, 0, var(--text-glow-opacity)));
 }
 
 body {

@@ -79,15 +79,24 @@ Section 2 (Hero) responsive scaling & button fix implemented. Awaiting approval 
   - **Desktop layout:** `lg:flex lg:flex-row lg:justify-center lg:gap-8 items-stretch` (flex row, not CSS grid).
   - **Mobile cards retain glassmorphism:** `var(--surface)` + `backdrop-filter: blur(16px)` + `1px var(--border)` — genuine glassmorphism without StarBorder animation conflict.
 
+- **Phase 4: WebGL Backgrounds (2026-05-28 — OGL implementation):**
+  - **`ogl` installed** (`npm install ogl`) — minimal, high-performance WebGL library with built-in TypeScript types. No Three.js/R3F used for backgrounds (Canvas 2D for dark mode, OGL WebGL for light mode).
+  - **`components/backgrounds/WaterRipples.tsx`** — OGL ping-pong double-buffered 2D wave simulation (512×512 FBO). GLSL update shader: Elias wave propagation + per-frame drop injection (max 8 drops). GLSL display shader: refraction displacement + diagonal gradient (`#d1ecee → #f4fcfc → #fbd9b9`) + specular sheen. Automated Bezier-path ambient trail (30 ms drop interval, 5% burst chance, 1–3 s pause between arcs). Window-level mouse/touch forwarding (canvas `pointer-events: none` — page content retains all interactions). Integrates with `BackgroundContext`: reads `lightConfig.current.perturbance` live each frame; registers `lightAPI.current.{ splash, updatePerturbance }` for AtmospherePanel.
+  - **`components/backgrounds/LightRays.tsx`** — OGL procedural light rays shader overlay (`alpha: true` canvas). GLSL: dual `rayStrength()` functions with spread, falloff, pulsation, distortion, refraction, and saturation controls. Portfolio defaults: `raysOrigin='top-left'`, `raysColor='#FF9533'` (matches `--accent-from`), `raysSpeed=1.3`, `lightSpread=1.7`, `rayLength=1.0`. IntersectionObserver pauses WebGL when off-screen. Standalone (no BackgroundContext coupling).
+  - **`components/backgrounds/LightBackground.tsx`** — Thin composition layer: `WaterRipples` (z-0) + `LightRays` wrapper (z-1, `opacity: 0.45`, `pointer-events: none`). Exactly mirrors the design guide's three-layer layout pattern.
+  - **Background.tsx vs BackgroundContext.tsx — no duplication:** confirmed distinct roles. `Background.tsx` is the rendering switcher (DarkBackground vs LightBackground by theme). `BackgroundContext.tsx` is shared state (config refs + imperative API refs bridging engines ↔ AtmospherePanel). Both are necessary.
+  - **Dark mode background unchanged:** `DarkBackground.tsx` (Canvas 2D three-layer engine) remains as implemented in Phase 4.
+  - Production build: clean (0 errors, 0 warnings).
+
 ## In Progress
 
 - None.
 
 ## Next Up
 
-- Phase 4: WebGL Backgrounds & Complex Logic (React Three Fiber)
-  - Dark mode: THREE.Points particle system + WebGL raycaster cursor.
-  - Light mode: GLSL water plane shader + DOM ripple cursor (disabled on mobile).
+- Phase 5: Performance & mobile verification.
+  - Confirm touch devices: `pointer: coarse` → water interaction fires via touch events; light rays `pointer-events: none`.
+  - Verify DPR scaling on high-density displays for both Canvas 2D (dark) and OGL (light).
 
 ## Open Questions
 
@@ -98,8 +107,11 @@ Section 2 (Hero) responsive scaling & button fix implemented. Awaiting approval 
 - Multi-page routing (not SPA) confirmed: each page is a separate Next.js route under `app/`.
 - Active nav state uses `usePathname()`, not `IntersectionObserver`.
 - Journey desktop layout uses inline `gridTemplateColumns` style (not Tailwind arbitrary values) to achieve the 22/78 split cleanly.
+- **Light mode background stack:** OGL-based (no CDN deps, no jQuery). WaterRipples owns the gradient + refraction physics; LightRays overlays warm procedural rays at 45% opacity.
+- **No next/dynamic needed for OGL:** all WebGL code lives inside `useEffect` (client-only). OGL appends its canvas imperatively — no JSX `<Canvas>` tag that would require `ssr: false`.
 
 ## Session Notes
 
 - All refinement.md sections 0–6 implemented in one session (2026-05-23).
 - `color-mix()` used for secondary button hover background fill — supported in all modern browsers; no polyfill needed.
+- OGL chosen over jquery.ripples (CDN) for reliability and npm bundle compatibility (2026-05-28).

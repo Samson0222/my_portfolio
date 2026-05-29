@@ -12,7 +12,6 @@ interface Props {
   onClose: () => void
 }
 
-// Raw slider integer values (what <input range> stores)
 interface DarkSliders {
   density: number   // 2–30  → densityRatio = v/10
   radius: number    // 50–380 → repulsionRadius = v
@@ -32,7 +31,7 @@ interface LightSliders {
   shadow: number        // 0–60  → shadowIntensity = v/100
 }
 
-const DARK_INIT: DarkSliders  = { density: 10, radius: 220, speed: 2, size: 10, bloom: 38, chaos: 35, pulse: 10, stars: 15 }
+const DARK_INIT: DarkSliders   = { density: 10, radius: 220, speed: 2, size: 10, bloom: 38, chaos: 35, pulse: 10, stars: 15 }
 const LIGHT_INIT: LightSliders = { dropRadius: 15, perturbance: 4, chromatic: 3, ring: 0, shadow: 2 }
 
 // ─── Label helpers ────────────────────────────────────────────────────────────
@@ -43,7 +42,7 @@ const SPEED_MULTS  = [0, 0.45, 1.0, 1.8, 2.8]
 function sizeLabel(v: number)  { return v < 7 ? 'Microscopic' : v < 12 ? 'Medium' : v < 18 ? 'Large Embers' : 'Volumetric Spores' }
 function chaosLabel(v: number) { return v < 5 ? 'Linear Streams' : v < 16 ? 'Organic' : v < 30 ? 'Erratic Hover' : 'Swarmer Chaos' }
 
-// ─── Sub-component: a single labelled slider row ──────────────────────────────
+// ─── SliderRow ────────────────────────────────────────────────────────────────
 
 function SliderRow({
   label, displayValue, min, max, value, onChange,
@@ -75,7 +74,7 @@ function SliderRow({
   )
 }
 
-// ─── Sub-component: colour picker row ────────────────────────────────────────
+// ─── ColorRow ─────────────────────────────────────────────────────────────────
 
 function ColorRow({ label, value, onChange }: { label: string; value: string; onChange: (hex: string) => void }) {
   return (
@@ -92,20 +91,50 @@ function ColorRow({ label, value, onChange }: { label: string; value: string; on
   )
 }
 
-// ─── Main panel component ─────────────────────────────────────────────────────
+// ─── ControlGroup — labelled separator between sections ──────────────────────
+
+function ControlGroup({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <span
+          className="text-[10px] font-bold tracking-widest uppercase shrink-0"
+          style={{ color: 'var(--accent-from)' }}
+        >
+          {title}
+        </span>
+        <div className="flex-1 h-px" style={{ background: 'var(--border)' }} />
+      </div>
+      <div className="flex flex-col gap-3">
+        {children}
+      </div>
+    </div>
+  )
+}
+
+// ─── Main panel ───────────────────────────────────────────────────────────────
 
 export function AtmospherePanel({ isOpen, onClose }: Props) {
   const { resolvedTheme } = useTheme()
   const isDark = resolvedTheme === 'dark'
   const { darkConfig, lightConfig, darkAPI, lightAPI } = useBackground()
 
-  const [darkSliders, setDarkSliders] = useState<DarkSliders>(DARK_INIT)
+  const [darkSliders, setDarkSliders]   = useState<DarkSliders>(DARK_INIT)
   const [lightSliders, setLightSliders] = useState<LightSliders>(LIGHT_INIT)
   const [highlightColor, setHighlightColor] = useState('#ffffff')
+  const [glowBlur, setGlowBlur]         = useState(15)
+  const [glowOpacity, setGlowOpacity]   = useState(90)
 
-  // Sync slider display values from current config when panel opens
+  // Sync from live config + CSS vars on open
   useEffect(() => {
     if (!isOpen) return
+
+    const root = document.documentElement
+    const blurStr = getComputedStyle(root).getPropertyValue('--text-glow-blur').trim()
+    const opacStr = getComputedStyle(root).getPropertyValue('--text-glow-opacity').trim()
+    setGlowBlur(parseInt(blurStr) || 15)
+    setGlowOpacity(Math.round(parseFloat(opacStr) * 100) || (isDark ? 80 : 90))
+
     if (isDark) {
       const c = darkConfig.current
       const speedIdx = SPEED_MULTS.indexOf(c.speedMultiplier)
@@ -132,7 +161,7 @@ export function AtmospherePanel({ isOpen, onClose }: Props) {
     }
   }, [isOpen, isDark, darkConfig, lightConfig])
 
-  // Escape key to close
+  // Escape to close
   useEffect(() => {
     if (!isOpen) return
     const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
@@ -140,38 +169,48 @@ export function AtmospherePanel({ isOpen, onClose }: Props) {
     return () => window.removeEventListener('keydown', handler)
   }, [isOpen, onClose])
 
-  // ── Dark slider change handler ─────────────────────────────────────────
+  // ── Handlers ──────────────────────────────────────────────────────────────
+
   const changeDark = (key: keyof DarkSliders, raw: number) => {
     setDarkSliders(prev => ({ ...prev, [key]: raw }))
     const c = darkConfig.current
     switch (key) {
-      case 'density': c.densityRatio    = raw / 10;          darkAPI.current?.adjustParticles(); break
-      case 'radius':  c.repulsionRadius = raw;                break
-      case 'speed':   c.speedMultiplier = SPEED_MULTS[raw] ?? 1.0; break
-      case 'size':    c.baseSizeScale   = raw / 10;          darkAPI.current?.syncParticleProperties(); break
-      case 'bloom':   c.glowFactor      = raw / 10;          break
-      case 'chaos':   c.wanderChaos     = raw / 100;         break
-      case 'pulse':   c.pulseSpeedScale = raw / 10;          darkAPI.current?.syncParticleProperties(); break
-      case 'stars':   c.starsScale      = raw / 10;          darkAPI.current?.reinitStars(); break
+      case 'density': c.densityRatio    = raw / 10;               darkAPI.current?.adjustParticles();        break
+      case 'radius':  c.repulsionRadius = raw;                                                               break
+      case 'speed':   c.speedMultiplier = SPEED_MULTS[raw] ?? 1.0;                                          break
+      case 'size':    c.baseSizeScale   = raw / 10;               darkAPI.current?.syncParticleProperties(); break
+      case 'bloom':   c.glowFactor      = raw / 10;                                                          break
+      case 'chaos':   c.wanderChaos     = raw / 100;                                                         break
+      case 'pulse':   c.pulseSpeedScale = raw / 10;               darkAPI.current?.syncParticleProperties(); break
+      case 'stars':   c.starsScale      = raw / 10;               darkAPI.current?.reinitStars();            break
     }
   }
 
-  // ── Light slider change handler ────────────────────────────────────────
   const changeLight = (key: keyof LightSliders, raw: number) => {
     setLightSliders(prev => ({ ...prev, [key]: raw }))
     const c = lightConfig.current
     switch (key) {
-      case 'dropRadius':  c.dropRadius          = raw;        break
+      case 'dropRadius':  c.dropRadius          = raw;       break
       case 'perturbance': { const v = raw / 100; c.perturbance = v; lightAPI.current?.updatePerturbance(v); break }
-      case 'chromatic':   c.chromaticAberration = raw / 100;  break
-      case 'ring':        c.ringFactor          = raw / 100;  break
-      case 'shadow':      c.shadowIntensity     = raw / 100;  break
+      case 'chromatic':   c.chromaticAberration = raw / 100; break
+      case 'ring':        c.ringFactor          = raw / 100; break
+      case 'shadow':      c.shadowIntensity     = raw / 100; break
     }
   }
 
   const changeColor = (hex: string) => {
     setHighlightColor(hex)
     lightConfig.current.highlightColor = hex
+  }
+
+  const changeGlowBlur = (v: number) => {
+    setGlowBlur(v)
+    document.documentElement.style.setProperty('--text-glow-blur', `${v}px`)
+  }
+
+  const changeGlowOpacity = (v: number) => {
+    setGlowOpacity(v)
+    document.documentElement.style.setProperty('--text-glow-opacity', (v / 100).toFixed(2))
   }
 
   const panelShadow = isDark
@@ -189,10 +228,8 @@ export function AtmospherePanel({ isOpen, onClose }: Props) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
         >
-          {/* Backdrop — clicking here closes the panel */}
           <div className="absolute inset-0" onPointerDown={onClose} />
 
-          {/* Centered panel — pointer-events-none on the flex wrapper so backdrop works */}
           <div className="relative z-10 flex items-center justify-center w-full h-full p-4 pointer-events-none">
             <motion.div
               className="pointer-events-auto w-full max-w-md rounded-3xl p-6 sm:p-8 flex flex-col gap-5"
@@ -209,32 +246,24 @@ export function AtmospherePanel({ isOpen, onClose }: Props) {
                 boxShadow: panelShadow,
               }}
             >
-              {/* ── Panel Header ──────────────────────────────────────────── */}
+              {/* Header */}
               <div className="flex items-start justify-between">
                 <div className="flex flex-col gap-1">
                   <span
                     className="text-xs font-bold tracking-wider uppercase flex items-center gap-1.5"
                     style={{ color: 'var(--accent-from)' }}
                   >
-                    <span
-                      className="w-2 h-2 rounded-full animate-ping"
-                      style={{ background: 'var(--accent-from)' }}
-                    />
+                    <span className="w-2 h-2 rounded-full animate-ping" style={{ background: 'var(--accent-from)' }} />
                     {isDark ? 'Midnight Ocean' : 'Fresh Summer'}
                   </span>
                   <h2 className="text-xl font-black tracking-tight" style={{ color: 'var(--text-primary)' }}>
                     Configure Canopy
                   </h2>
                 </div>
-
                 <button
                   onClick={onClose}
                   className="w-9 h-9 rounded-xl flex items-center justify-center text-lg font-bold transition-colors"
-                  style={{
-                    background: 'rgba(255,255,255,0.05)',
-                    border: '1px solid var(--border)',
-                    color: 'var(--text-primary)',
-                  }}
+                  style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border)', color: 'var(--text-primary)' }}
                   onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.1)' }}
                   onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.05)' }}
                   aria-label="Close panel"
@@ -243,46 +272,52 @@ export function AtmospherePanel({ isOpen, onClose }: Props) {
                 </button>
               </div>
 
-              {/* Divider */}
               <div style={{ height: 1, background: 'var(--border)' }} />
 
-              {/* ── Sliders ───────────────────────────────────────────────── */}
+              {/* Grouped sliders */}
               {isDark ? (
-                <div className="atmosphere-scroll flex flex-col gap-4 overflow-y-auto pr-1" style={{ maxHeight: '50vh' }}>
-                  <SliderRow label="Firefly Density"       displayValue={`${(darkSliders.density / 10).toFixed(1)}x`}      min={2}  max={30}  value={darkSliders.density}  onChange={v => changeDark('density', v)} />
-                  <SliderRow label="Repulsion Radius"      displayValue={`${darkSliders.radius}px`}                         min={50} max={380} value={darkSliders.radius}   onChange={v => changeDark('radius', v)} />
-                  <SliderRow label="Flight Velocity"       displayValue={SPEED_LABELS[darkSliders.speed]}                   min={1}  max={4}   value={darkSliders.speed}    onChange={v => changeDark('speed', v)} />
-                  <SliderRow label="Firefly Body Size"     displayValue={sizeLabel(darkSliders.size)}                       min={5}  max={25}  value={darkSliders.size}     onChange={v => changeDark('size', v)} />
-                  <SliderRow label="Glow Bloom Scale"      displayValue={`${(darkSliders.bloom / 10).toFixed(1)}x`}         min={15} max={70}  value={darkSliders.bloom}    onChange={v => changeDark('bloom', v)} />
-                  <SliderRow label="Flight Chaos (Wander)" displayValue={chaosLabel(darkSliders.chaos)}                    min={2}  max={45}  value={darkSliders.chaos}    onChange={v => changeDark('chaos', v)} />
-                  <SliderRow label="Pulse Speed"           displayValue={`${(darkSliders.pulse / 10).toFixed(1)}x`}         min={2}  max={30}  value={darkSliders.pulse}    onChange={v => changeDark('pulse', v)} />
-                  <SliderRow label="Background Stars"      displayValue={`${(darkSliders.stars / 10).toFixed(1)}x`}         min={5}  max={30}  value={darkSliders.stars}    onChange={v => changeDark('stars', v)} />
+                <div className="atmosphere-scroll flex flex-col gap-6 overflow-y-auto pr-1" style={{ maxHeight: '55vh' }}>
+                  <ControlGroup title="Firefly Field">
+                    <SliderRow label="Firefly Density"       displayValue={`${(darkSliders.density / 10).toFixed(1)}x`} min={2}  max={30}  value={darkSliders.density} onChange={v => changeDark('density', v)} />
+                    <SliderRow label="Repulsion Radius"      displayValue={`${darkSliders.radius}px`}                    min={50} max={380} value={darkSliders.radius}  onChange={v => changeDark('radius', v)} />
+                    <SliderRow label="Flight Velocity"       displayValue={SPEED_LABELS[darkSliders.speed]}              min={1}  max={4}   value={darkSliders.speed}   onChange={v => changeDark('speed', v)} />
+                    <SliderRow label="Firefly Body Size"     displayValue={sizeLabel(darkSliders.size)}                  min={5}  max={25}  value={darkSliders.size}    onChange={v => changeDark('size', v)} />
+                    <SliderRow label="Glow Bloom Scale"      displayValue={`${(darkSliders.bloom / 10).toFixed(1)}x`}    min={15} max={70}  value={darkSliders.bloom}   onChange={v => changeDark('bloom', v)} />
+                    <SliderRow label="Flight Chaos"          displayValue={chaosLabel(darkSliders.chaos)}                min={2}  max={45}  value={darkSliders.chaos}   onChange={v => changeDark('chaos', v)} />
+                    <SliderRow label="Pulse Speed"           displayValue={`${(darkSliders.pulse / 10).toFixed(1)}x`}    min={2}  max={30}  value={darkSliders.pulse}   onChange={v => changeDark('pulse', v)} />
+                    <SliderRow label="Background Stars"      displayValue={`${(darkSliders.stars / 10).toFixed(1)}x`}    min={5}  max={30}  value={darkSliders.stars}   onChange={v => changeDark('stars', v)} />
+                  </ControlGroup>
+                  <ControlGroup title="Typography">
+                    <SliderRow label="Glow Blur"      displayValue={`${glowBlur}px`}   min={0} max={30}  value={glowBlur}    onChange={changeGlowBlur} />
+                    <SliderRow label="Glow Intensity" displayValue={`${glowOpacity}%`} min={0} max={100} value={glowOpacity} onChange={changeGlowOpacity} />
+                  </ControlGroup>
                 </div>
               ) : (
-                <div className="atmosphere-scroll flex flex-col gap-4 overflow-y-auto pr-1" style={{ maxHeight: '50vh' }}>
-                  <SliderRow label="Drop Radius"          displayValue={`${lightSliders.dropRadius}px`}             min={5}   max={50}  value={lightSliders.dropRadius}  onChange={v => changeLight('dropRadius', v)} />
-                  <SliderRow label="Water Sensitivity"    displayValue={(lightSliders.perturbance / 100).toFixed(2)} min={1}   max={10}  value={lightSliders.perturbance} onChange={v => changeLight('perturbance', v)} />
-                  <SliderRow label="Chromatic Aberration" displayValue={(lightSliders.chromatic / 100).toFixed(2)}   min={0}   max={10}  value={lightSliders.chromatic}   onChange={v => changeLight('chromatic', v)} />
-                  <SliderRow label="Hollow Ring"          displayValue={`${lightSliders.ring}%`}                     min={0}   max={100} value={lightSliders.ring}        onChange={v => changeLight('ring', v)} />
-                  <SliderRow label="Valley Shadow"        displayValue={`${lightSliders.shadow}%`}                   min={0}   max={60}  value={lightSliders.shadow}      onChange={v => changeLight('shadow', v)} />
-                  <ColorRow  label="Highlight Tint"       value={highlightColor}                                     onChange={changeColor} />
+                <div className="atmosphere-scroll flex flex-col gap-6 overflow-y-auto pr-1" style={{ maxHeight: '55vh' }}>
+                  <ControlGroup title="Water Ripple">
+                    <SliderRow label="Drop Radius"          displayValue={`${lightSliders.dropRadius}px`}              min={5}   max={50}  value={lightSliders.dropRadius}  onChange={v => changeLight('dropRadius', v)} />
+                    <SliderRow label="Water Sensitivity"    displayValue={(lightSliders.perturbance / 100).toFixed(2)}  min={1}   max={10}  value={lightSliders.perturbance} onChange={v => changeLight('perturbance', v)} />
+                    <SliderRow label="Chromatic Aberration" displayValue={(lightSliders.chromatic / 100).toFixed(2)}    min={0}   max={10}  value={lightSliders.chromatic}   onChange={v => changeLight('chromatic', v)} />
+                    <SliderRow label="Hollow Ring"          displayValue={`${lightSliders.ring}%`}                      min={0}   max={100} value={lightSliders.ring}        onChange={v => changeLight('ring', v)} />
+                    <SliderRow label="Valley Shadow"        displayValue={`${lightSliders.shadow}%`}                    min={0}   max={60}  value={lightSliders.shadow}      onChange={v => changeLight('shadow', v)} />
+                    <ColorRow  label="Highlight Tint"       value={highlightColor}                                      onChange={changeColor} />
+                  </ControlGroup>
+                  <ControlGroup title="Typography">
+                    <SliderRow label="Glow Blur"      displayValue={`${glowBlur}px`}   min={0} max={30}  value={glowBlur}    onChange={changeGlowBlur} />
+                    <SliderRow label="Glow Intensity" displayValue={`${glowOpacity}%`} min={0} max={100} value={glowOpacity} onChange={changeGlowOpacity} />
+                  </ControlGroup>
                 </div>
               )}
 
-              {/* Divider */}
               <div style={{ height: 1, background: 'var(--border)' }} />
 
-              {/* ── Action Buttons ────────────────────────────────────────── */}
+              {/* Action buttons */}
               {isDark ? (
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     onClick={() => darkAPI.current?.triggerShootingStar()}
                     className="px-4 py-3 rounded-xl text-sm font-semibold transition-all active:scale-95 select-none"
-                    style={{
-                      background: 'rgba(255,255,255,0.05)',
-                      border: '1px solid var(--border)',
-                      color: 'var(--text-primary)',
-                    }}
+                    style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border)', color: 'var(--text-primary)' }}
                     onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.1)' }}
                     onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.05)' }}
                   >
@@ -291,11 +326,7 @@ export function AtmospherePanel({ isOpen, onClose }: Props) {
                   <button
                     onClick={() => darkAPI.current?.triggerShockwave()}
                     className="px-4 py-3 rounded-xl text-sm font-bold transition-all hover:scale-[1.02] active:scale-[0.98] select-none"
-                    style={{
-                      background: 'linear-gradient(to right, var(--accent-from), var(--accent-to))',
-                      color: '#111827',
-                      boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
-                    }}
+                    style={{ background: 'linear-gradient(to right, var(--accent-from), var(--accent-to))', color: '#111827', boxShadow: '0 4px 12px rgba(0,0,0,0.2)' }}
                   >
                     💥 Shockwave
                   </button>
@@ -304,11 +335,7 @@ export function AtmospherePanel({ isOpen, onClose }: Props) {
                 <button
                   onClick={() => lightAPI.current?.splash()}
                   className="w-full px-4 py-3 rounded-xl text-sm font-bold transition-all hover:scale-[1.02] active:scale-[0.98] select-none"
-                  style={{
-                    background: 'linear-gradient(to right, var(--accent-from), var(--accent-to))',
-                    color: '#111827',
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                  }}
+                  style={{ background: 'linear-gradient(to right, var(--accent-from), var(--accent-to))', color: '#111827', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
                 >
                   💧 Splash!
                 </button>
