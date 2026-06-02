@@ -4,15 +4,28 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
-- Phase 5: Performance & Mobile Handling
+- About Page — Phase B: Interactivity & Animations
 
 ## Current Goal
 
-- Confirm mobile cursor disable is working correctly (dark mode: `mouse.active` never true on touch; light mode: `interactive: false` via pointer:coarse check).
-- Verify particle density cap (max 400) and canvas DPR scaling on high-density displays.
-- Optional tuning: `resolution: 256` for LightBackground on mid-range mobile if GPU pressure detected.
+- Wire `Card2Flip.tsx` with Framer Motion `rotateY` + `useReducedMotion` guard.
+- Wire `Card4SmartStack.tsx` with `useEffect` 5 s interval + `AnimatePresence` crossfade.
+- Add `staggerChildren` + `whileInView` to `PhilosophySection.tsx`.
+- Wire filter `useState` + `AnimatePresence layout` on `EcosystemSection.tsx` micro-cards.
 
 ## Completed
+
+- **About Page — Phase A: Static Structure**
+  - `app/about/page.tsx` — composes `BentoGrid` → `PhilosophySection` → `EcosystemSection` → `EtherealBlurBanner` → `Footer`.
+  - `components/about/BentoGrid.tsx` — 12-col CSS grid shell assembling Cards 1–4.
+  - `components/about/Card1Story.tsx` — glassmorphism card with gradient headline + two body paragraphs. Dark mode ambient glow blob.
+  - `components/about/Card2Flip.tsx` — static front/back DOM structure with `perspective` wrapper. Front: avatar placeholder + flip hint. Back: macOS `.env` terminal with syntax-coloured lines. Flip logic is CSS `transform` state only (Framer Motion wired in Phase B).
+  - `components/about/Card3Specialization.tsx` — two-column AI Orchestration / Backend Architecture layout with tag pills and internal desktop divider.
+  - `components/about/Card4SmartStack.tsx` — static quote display with serif watermark and pagination dots (timer + AnimatePresence in Phase B).
+  - `components/about/PhilosophySection.tsx` — 3-column grid (Shield / Globe / Network icons) with squircle icon containers and body copy (stagger animation in Phase B).
+  - `components/about/EcosystemSection.tsx` — filter tab bar + auto-fill micro-card grid with gradient monogram logos (AnimatePresence layout in Phase B).
+  - `components/about/EtherealBlurBanner.tsx` — blur blob container, gradient headline, pulsing dots.
+  - `tsc --noEmit`: 0 errors, 0 warnings.
 
 - **AtmospherePanel — trigger & slider expansion**
   - Trigger relocated: Navbar avatar (primary, always-visible) + Footer "⚙ Configure Canopy" button (secondary). Hero portrait is now purely visual — no interactive attributes.
