@@ -43,15 +43,15 @@ components/
 * **Background Engine:** `jquery.ripples` WebGL water simulation. Background texture generated programmatically: icy blue `#d1ecee` (top-left) → bright white `#f4fcfc` (center) → warm peach `#fbd9b9` (bottom-right) via Canvas 2D, exported as a data URL and set as `backgroundImage`. Config: `resolution: 512`, `dropRadius: 25`, `perturbance: 0.03`, `interactive: true`.
 * **Cursor (Desktop):** Mouse movement/clicks interact directly with the `jquery.ripples` simulation — no separate DOM overlay needed. On mobile: `interactive: false` passed to ripples; cursor interaction disabled.
 * **Ambient Animation:** A Bezier-curve path animation runs on all viewports — drops ripples every 30ms along a random quadratic arc, pausing 1–3s between paths. Keeps the water alive without user input.
-* **Surface/Cards:** `#FFFFFF` (40% opacity, glassmorphism blur).
-* **Primary Text:** `#15332D`. Accents: Gradient `#E37A2C` to `#FEB45E` / Solid `#C9AA81`.
+* **Surface/Cards:** `rgba(255, 255, 255, 0.62)` (glassmorphism blur, increased opacity to reduce background bleed).
+* **Primary Text:** `#15332D`. Accents: Gradient `#FF9533` to `#FFCE54` / Solid `#C9AA81` (profile card only).
 
 ### 🌙 Dark Mode: "Midnight Ocean & Fireflies"
 * **Background:** `#081326`.
 * **Background Engine:** Native Canvas 2D particle system. Three rendering layers in draw order: (1) shimming background starfield — static points, density 1/12000px², `starsScale: 1.5`; (2) drifting firefly particles — organic flight physics with Bezier velocity modulation, multi-stop radial gradient bloom; color palette `#E59400` (55%), `#FFE270` (33%), `#E7F1FF` (12%); (3) shooting stars — 2 concurrent, randomized diagonal trajectory with gradient tail fade. Default config: `densityRatio: 1.0`, `repulsionRadius: 220`, `glowFactor: 3.8`, `wanderChaos: 0.35`.
 * **Cursor (Desktop):** A soft gold radial aura (`rgba(229,148,0,0.06)`) tracks the cursor. Particles within `repulsionRadius` are gently repelled via cubic-curve force falloff (`Math.pow(normalizedDist, 2.5) * 1.1`). `mouse.active` is never set `true` on touch events — disabling repulsion on mobile while keeping ambient animation running.
-* **Surface/Cards:** `#1A2B4C` (glassmorphism blur).
-* **Primary Text:** `#E7F1FF`. Accents: Gradient `#E59400` to `#FFE270` / Solid `#6C9EB3`.
+* **Surface/Cards:** `rgba(26, 43, 76, 0.74)` (glassmorphism blur, increased opacity to reduce background bleed).
+* **Primary Text:** `#E7F1FF`. Accents: Gradient `#E59400` to `#FFE270` / Solid `#6C9EB3` (profile card only).
 
 ### Global Contrast Rule
 * Any `text-white` element sitting inside an active gradient element (gradient CTA buttons, active navbar pills) must include `[text-shadow:0_2px_4px_rgba(0,0,0,0.6)]` in **both** light and dark modes for guaranteed readability.
@@ -80,9 +80,9 @@ components/
 * **Portrait:** `w-full aspect-square rounded-[2rem] mb-8`. Style: `bg-[rgba(255,255,255,0.2)] backdrop-blur-[12px] border border-[var(--border)] inset shadow`. Contains a `bg-gradient-to-br from-white/40 to-transparent mix-blend-overlay` overlay + `<User size={64} strokeWidth={1.5} color="var(--text-secondary)">` centered. User icon scales to 110% on hover (`group-hover:scale-110`). **Interaction:** Clicking the portrait fires `setPanelOpen(true)` to open the Atmosphere Control Panel (see Section 13). The portrait carries `cursor-pointer` to hint at interactivity.
 * **Identity block:** `text-center mb-8`.
   * Name: `text-[1.6rem] font-extrabold tracking-[0.15em] uppercase` in `var(--text-primary)`.
-  * Title: `text-[0.7rem] font-bold tracking-[0.2em] uppercase` in `var(--accent-secondary)`.
+  * Title: `text-[0.7rem] font-bold tracking-[0.2em] uppercase` in `var(--accent-secondary)` — profile card keeps its own accent color.
   * Gradient divider: `w-3/4 h-[2px] rounded-full mx-auto mt-6 opacity-60` with `linear-gradient(90deg, transparent, var(--accent-from), var(--accent-to), transparent)`.
-* **Social Icons:** Three `w-12 h-12 rounded-full` buttons in `flex justify-center gap-4`. Style: `bg-[var(--nav-bg)] backdrop-blur-lg border border-[var(--border)] inset-shadow`. On hover: `background → var(--surface-solid)`, `translateY(-4px)`, `box-shadow: 0 8px 16px var(--card-active-glow)`, `color → var(--accent-from)`. Icons: GitHub SVG inline, LinkedIn SVG inline, `<Mail size={20} strokeWidth={1.5} />` (lucide-react). Note: `Github` and `Linkedin` do not exist in lucide-react v1.x — use inline SVG paths.
+* **Social Icons:** Three `w-12 h-12 rounded-full` buttons in `flex justify-center gap-4`. Style: `bg-[var(--nav-bg)] backdrop-blur-lg border border-[var(--border)] inset-shadow`. On hover: `background → var(--surface-solid)`, `translateY(-4px)`, `box-shadow: 0 8px 16px var(--card-active-glow)`, `color → var(--accent-from)`. Icons: GitHub SVG inline, LinkedIn SVG inline, `<Mail size={20} strokeWidth={1.5} />` (lucide-react). Note: `Github` and `Linkedin` do not exist in lucide-react v1.x — use inline SVG paths. **Email href:** `https://mail.google.com/mail/?view=cm&to=samsonlai020222@gmail.com` (opens Gmail compose in new tab — same as footer email link).
 
 ### Headline
 * Font size: `text-5xl` or `text-6xl` on desktop (stepped down from previous 6xl/7xl).
@@ -93,7 +93,7 @@ components/
 ### Description
 * Font size: `text-sm` or `text-base` with generous `leading-relaxed`.
 * Copy: `"I am a recent AI graduate with First Class Honours who thrives on building complex systems beneath the surface. My focus lies in orchestrating intelligent multi-agent workflows and engineering highly resilient backend architectures. By blending advanced server-side automation with a sharp business analyst mindset, I translate ambitious strategic goals into secure, deterministic digital solutions."`
-* Highlighted phrases — apply **both** `style={{ color: 'var(--accent-secondary)' }}` and `font-medium`:
+* Highlighted phrases — apply **both** `style={{ color: 'var(--accent-from)' }}` and `font-medium`:
   * `"First Class Honours"`
   * `"intelligent multi-agent workflows"`
   * `"resilient backend architectures"`
@@ -128,8 +128,8 @@ components/
 1. **Date** — shown in left column (desktop) or top of card (mobile). `text-sm`, `var(--text-secondary)`.
 2. **Big Title** (role/degree name) — `text-xl`, bold, `var(--text-primary)`.
 3. **Node Label** — pill-shaped tag (`rounded-full`, subtle border + `var(--surface)` background, `text-xs`). Inline-right of Big Title on desktop; wraps below on mobile via `flex-wrap`.
-4. **Organization** — `text-sm`, colored with `var(--accent-secondary)`.
-5. **Description** — `text-sm`, `var(--text-secondary)`. Highlighted keywords wrapped in `<span style={{ color: 'var(--accent-secondary)' }}>`.
+4. **Organization** — `text-sm`, colored with `var(--accent-from)`.
+5. **Description** — `text-sm`, `var(--text-secondary)`. Highlighted keywords wrapped in `<span style={{ color: 'var(--accent-from)', fontWeight: 500 }}>`.
 
 ### Node Dots
 - Circle with gradient fill (`var(--accent-from)` → `var(--accent-to)`).
@@ -202,10 +202,11 @@ const NODES = [
 - Flip triggered strictly `onClick` on the active card only.
 - `useReducedMotion` guard: `transition={{ duration: 0 }}` on both carousel and flip animations.
 
-### Card Aesthetics (Both Faces — Fixed Background)
-- Background: `#f2f8f8` (fixed, not theme-aware) — certificate/award card aesthetic.
-- Text colors hardcoded for readability on `#f2f8f8`: Title `#15332D`, description `rgba(21,51,45,0.65)`, accent `#C9AA81`.
-- Active card box-shadow: `0 20px 60px rgba(0,0,0,0.12), 0 4px 20px rgba(201,170,129,0.15)`.
+### Card Aesthetics (Both Faces — Glassmorphism)
+- Background: `var(--surface)` (theme-aware, semi-transparent glassmorphism) with `backdrop-filter: blur(16px)`.
+- Text colors use CSS variables: Title `var(--text-primary)`, description `var(--text-secondary)`, accent `var(--accent-from)`.
+- Active card box-shadow: `0 0 28px var(--card-active-glow), 0 4px 32px rgba(0,0,0,0.06)`.
+- Border: `1px solid rgba(201,170,129,0.2)` (both faces).
 
 ### Premium Card Embellishments
 - **Watercolor blobs:** Two `div`s with `blur-3xl` radial gradients at opposing corners. Colors: warm amber `rgba(255,200,120,0.12)` and cool teal `rgba(100,190,210,0.10)`.
@@ -215,16 +216,16 @@ const NODES = [
 
 ### Front Face Content
 - Centered layout: `flex flex-col items-center justify-center`.
-- Icon: lucide-react, `size={36}`, `strokeWidth={1.4}`, `color="#C9AA81"`. Inside radial glow circle.
-- Category label: `text-xs font-semibold tracking-widest uppercase`, `color: #15332D`.
-- Flip cue: `"Click to read more"` — italic, `color: #C9AA81`, only visible on active card.
+- Icon: CSS mask-image gradient (SVG data URI masked with `linear-gradient(var(--accent-from), var(--accent-to))`), `size={36}`. Inside radial glow circle.
+- Category label: `text-xs font-semibold tracking-widest uppercase`, `color: var(--text-primary)`.
+- Flip cue: `"Click to read more"` — italic, `color: var(--accent-from)`, `opacity: 0.75`, only visible on active card.
 
 ### Back Face Content
 - Layout: `flex flex-col justify-center flex-1 px-10 gap-4`.
-- Title: `text-2xl font-bold`, `#15332D`.
-- Subtitle: `text-sm font-medium`, `#C9AA81` — conditionally rendered (absent for Card 4).
-- Divider: `w-12 h-px`, `background: #C9AA81`, `opacity: 0.5`.
-- Description: `text-sm leading-relaxed`, `rgba(21,51,45,0.65)`.
+- Title: `text-2xl font-bold`, `var(--text-primary)`.
+- Subtitle: `text-sm font-medium`, `var(--accent-from)` — conditionally rendered (absent for Card 4).
+- Divider: `w-12 h-px`, `background: var(--accent-from)`, `opacity: 0.5`.
+- Description: `text-sm leading-relaxed`, `var(--text-secondary)`.
 
 ### Section Header
 - Headline: `"My Awards & Recognition."` — gradient applied to `"Awards & Recognition"` only.
@@ -341,7 +342,7 @@ const BLOCKS = [
 const SOCIAL = [
   { label: 'GitHub',   href: 'https://github.com/Samson0222' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/samson-lai-942a3b259' },
-  { label: 'Email',    href: 'https://mail.google.com/mail/?view=cm&to=samsonlai020222@gmail.com' },
+  { label: 'Email',    href: 'https://mail.google.com/mail/?view=cm&to=samsonlai020222@gmail.com' },  // same URL used on profile card email icon
 ]
 ```
 

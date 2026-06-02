@@ -164,7 +164,7 @@ export function Hero() {
                       ),
                     },
                     {
-                      href: 'mailto:samsonlai020222@gmail.com',
+                      href: 'https://mail.google.com/mail/?view=cm&to=samsonlai020222@gmail.com',
                       icon: <Mail size={20} strokeWidth={1.5} />,
                     },
                   ].map(({ href, icon }) => (
@@ -224,14 +224,14 @@ export function Hero() {
                 style={{ color: 'var(--text-secondary)' }}
               >
                 I am a recent AI graduate with{' '}
-                <span style={{ color: 'var(--accent-secondary)', fontWeight: 500 }}>First Class Honours</span>{' '}
+                <span style={{ color: 'var(--accent-from)', fontWeight: 500 }}>First Class Honours</span>{' '}
                 who thrives on building complex systems beneath the surface. My focus lies in orchestrating{' '}
-                <span style={{ color: 'var(--accent-secondary)', fontWeight: 500 }}>intelligent multi-agent workflows</span>{' '}
+                <span style={{ color: 'var(--accent-from)', fontWeight: 500 }}>intelligent multi-agent workflows</span>{' '}
                 and engineering highly{' '}
-                <span style={{ color: 'var(--accent-secondary)', fontWeight: 500 }}>resilient backend architectures</span>.
+                <span style={{ color: 'var(--accent-from)', fontWeight: 500 }}>resilient backend architectures</span>.
                 By blending advanced server-side automation with a sharp business analyst mindset, I translate ambitious
                 strategic goals into{' '}
-                <span style={{ color: 'var(--accent-secondary)', fontWeight: 500 }}>secure, deterministic digital solutions</span>.
+                <span style={{ color: 'var(--accent-from)', fontWeight: 500 }}>secure, deterministic digital solutions</span>.
               </p>
 
               {/* CTAs */}

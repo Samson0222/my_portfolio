@@ -2,8 +2,8 @@ System & Layout Role: Act as an expert UI/UX developer and designer specialized 
 
 Global Theme & Interactive Backgrounds (Thematic Dual-Mode System):
 Implement a thematic light/dark switch that changes the entire mood of the site. Use a premium sans-serif typography system with generous whitespace, high contrast hierarchy, and sleek tracking.
-* ☀️ Light Mode ("Fresh Summer Water"): #EAF4F4 solid background. A `jquery.ripples` WebGL water simulation layer is mounted over it. Gradient texture generated programmatically in Canvas 2D: icy blue #d1ecee (top-left) → bright white #f4fcfc (center) → warm peach #fbd9b9 (bottom-right). An automated Bezier-path ambient animation continuously drops ripples (every 30ms, pausing 1–3s between paths) — runs on all viewports. Real mouse hover/click interaction is layered on top on desktop only. Primary Text: #15332D. Accents: #E37A2C to #FEB45E gradient / Solid #C9AA81.
-* 🌙 Dark Mode ("Midnight Ocean & Fireflies"): #081326 background. A native Canvas 2D particle engine with three rendering layers: (1) shimming static starfield (1 star per 12000px²), (2) drifting firefly particles with organic flight physics and multi-stop radial gradient bloom (#E59400 / #FFE270 / #E7F1FF), (3) shooting stars with gradient tail fade. A soft gold radial aura follows the cursor on desktop, gently repelling nearby particles via cubic-curve force falloff. Primary Text: #E7F1FF. Accents: #E59400 to #FFE270 gradient / Solid #6C9EB3.
+* ☀️ Light Mode ("Fresh Summer Water"): #EAF4F4 solid background. A `jquery.ripples` WebGL water simulation layer is mounted over it. Gradient texture generated programmatically in Canvas 2D: icy blue #d1ecee (top-left) → bright white #f4fcfc (center) → warm peach #fbd9b9 (bottom-right). An automated Bezier-path ambient animation continuously drops ripples (every 30ms, pausing 1–3s between paths) — runs on all viewports. Real mouse hover/click interaction is layered on top on desktop only. Primary Text: #15332D. Accents: #FF9533 to #FFCE54 gradient / Solid #C9AA81 (profile card title only — all other highlighted text uses `var(--accent-from)` = #FF9533).
+* 🌙 Dark Mode ("Midnight Ocean & Fireflies"): #081326 background. A native Canvas 2D particle engine with three rendering layers: (1) shimming static starfield (1 star per 12000px²), (2) drifting firefly particles with organic flight physics and multi-stop radial gradient bloom (#E59400 / #FFE270 / #E7F1FF), (3) shooting stars with gradient tail fade. A soft gold radial aura follows the cursor on desktop, gently repelling nearby particles via cubic-curve force falloff. Primary Text: #E7F1FF. Accents: #E59400 to #FFE270 gradient / Solid #6C9EB3 (profile card title only — all other highlighted text uses `var(--accent-from)` = #E59400).
 * Mobile Handling: Both background engines run on all viewport sizes. On mobile/touch: cursor interaction is disabled (dark mode never activates repulsion; light mode sets `interactive: false`). Ambient animations continue on all viewports.
 * Global Contrast Rule: Any text-white element inside an active gradient element (gradient CTA buttons, active navbar pills) must have [text-shadow:0_2px_4px_rgba(0,0,0,0.6)] applied in both light and dark modes.
 
@@ -30,8 +30,8 @@ Component 2: Section 1 — The Hero Intro
     * Card: motion.div, rounded-[2.5rem] p-6 max-w-[340px], bg-[var(--surface)] backdrop-blur-[20px] border border-[var(--border)]. box-shadow: `0 0 28px var(--card-active-glow), 0 4px 32px rgba(0,0,0,0.06), inset 0 1px 1px rgba(255,255,255,0.8)`. Dark mode adds a radial amber glow (rgba(255,197,45,0.12)) at top-left corner via an absolutely positioned overlay div.
     * Top Bar: Lock icon + "Secure Access" text in a rounded-full pill (bg-[var(--nav-bg)] backdrop-blur border inset-shadow) on the left. Activity icon in a matching pill on the right.
     * Portrait Area: Full-width aspect-square rounded-[2rem] box. bg-[rgba(255,255,255,0.2)] backdrop-blur border, with a white-to-transparent overlay for depth. User silhouette icon (lucide-react User, size 64, color var(--text-secondary)) centered; scales up 110% on hover. **Purely visual — no click interaction.** The Atmosphere Control Panel is opened via the Navbar avatar.
-    * Identity: Name "Samson Lai" (text-[1.6rem] font-extrabold tracking-[0.15em] uppercase, var(--text-primary)). Title "AI Developer & Strategist" (text-[0.7rem] tracking-[0.2em] uppercase, var(--accent-secondary)). A 2px gradient divider (accent-from → accent-to, fading at edges) sits below the title.
-    * Social Icons: Three w-12 h-12 rounded-full glassmorphic buttons (bg-[var(--nav-bg)] backdrop-blur border inset-shadow). Links: GitHub, LinkedIn, Email. On hover: background fills to var(--surface-solid), lifts translateY(-4px), glows via var(--card-active-glow), icon color shifts to var(--accent-from). GitHub and LinkedIn use inline SVG (not lucide-react — those icons don't exist in v1.x). Mail uses lucide-react Mail.
+    * Identity: Name "Samson Lai" (text-[1.6rem] font-extrabold tracking-[0.15em] uppercase, var(--text-primary)). Title "AI Developer & Strategist" (text-[0.7rem] tracking-[0.2em] uppercase, var(--accent-secondary)) — profile card keeps its own accent color. A 2px gradient divider (accent-from → accent-to, fading at edges) sits below the title.
+    * Social Icons: Three w-12 h-12 rounded-full glassmorphic buttons (bg-[var(--nav-bg)] backdrop-blur border inset-shadow). Links: GitHub, LinkedIn, Email. On hover: background fills to var(--surface-solid), lifts translateY(-4px), glows via var(--card-active-glow), icon color shifts to var(--accent-from). GitHub and LinkedIn use inline SVG (not lucide-react — those icons don't exist in v1.x). Mail uses lucide-react Mail. **Email href:** `https://mail.google.com/mail/?view=cm&to=samsonlai020222@gmail.com` (opens Gmail compose in new tab).
 * Headline:
     * Size: text-5xl or text-6xl on desktop (refined down from previous 6xl/7xl).
     * Forced two-line break via <span className="block">:
@@ -40,7 +40,7 @@ Component 2: Section 1 — The Hero Intro
 * Description:
     * Size: text-sm or text-base with leading-relaxed.
     * Copy: "I am a recent AI graduate with First Class Honours who thrives on building complex systems beneath the surface. My focus lies in orchestrating intelligent multi-agent workflows and engineering highly resilient backend architectures. By blending advanced server-side automation with a sharp business analyst mindset, I translate ambitious strategic goals into secure, deterministic digital solutions."
-    * Highlighted phrases (apply both var(--accent-secondary) color AND font-medium):
+    * Highlighted phrases (apply both var(--accent-from) color AND font-medium):
         * "First Class Honours"
         * "intelligent multi-agent workflows"
         * "resilient backend architectures"
@@ -59,8 +59,8 @@ Component 3: Section 2 — My Journey (Timeline)
     * Headline: "The Path So Far." (Gradient on "The Path"). Subtext: "A brief look at my professional and academic foundation."
     * Big Title (Role/Degree): High-contrast, bold, text-xl.
     * Node Label: A pill-shaped container (subtle border/background). Inline-right of Big Title on Desktop; wraps below on Mobile.
-    * Secondary Title (Organization): Colored using var(--accent-secondary).
-    * Description: text-sm, var(--text-secondary). Highlighted keywords in var(--accent-secondary).
+    * Secondary Title (Organization): Colored using var(--accent-from).
+    * Description: text-sm, var(--text-secondary). Highlighted keywords in var(--accent-from) with font-weight 500.
 * Node 1 (Top — most recent end date):
     * Date: "Nov 2022 – Dec 2025"
     * Big Title: "BSc (Hons) Artificial Intelligence" | Label: "Academic Foundation"
@@ -81,13 +81,12 @@ Component 4: Section 3 — My Awards (Infinite 3D Carousel)
 * Layout (All viewports): Infinite centered carousel. Active card: scale 1, opacity 1. Side cards (offset ±1): scale 0.85, opacity 0.5. Cards beyond offset ±1: opacity 0 (invisible). Card dimensions: w-[320px] h-[480px], rounded-3xl.
 * Navigation: Prev/Next circular glassmorphism buttons positioned at computed offsets from center. Dot indicator row below carousel. Clicking an inactive side card centers it (click-to-center). Navigating auto-unflips the active card.
 * Interaction: 3D flip (rotateY) triggered onClick on the active card only. useReducedMotion guard: duration: 0 for both carousel and flip transitions.
-* Premium Aesthetics (Certificate/Award Card style): Card background is fixed at #f2f8f8 (not theme-aware) for both front and back. Text hardcoded: title #15332D, description rgba(21,51,45,0.65), accent/ornaments #C9AA81.
+* Aesthetics (Glassmorphism theme-aware): Card background is `var(--surface)` (semi-transparent) with `backdrop-filter: blur(16px)`. Text uses CSS variables: title `var(--text-primary)`, description `var(--text-secondary)`, accent `var(--accent-from)`. Border: `1px solid rgba(201,170,129,0.2)`.
     * Watercolor blobs: two blur-3xl radial gradient divs at opposing corners (warm amber + cool teal).
-    * Inset border frame: 16px inset, 1px solid rgba(201,170,129,0.35), rounded-2xl, overflow-hidden.
-    * Glare sweep: .award-glare CSS animation — diagonal white gradient strip sweeping across the inset frame every 5s.
-    * Corner ornaments: SVG botanical line-art at top-left and bottom-right, color #C9AA81.
-* Front Face: Centered layout. lucide-react icon (strokeWidth 1.4, color #C9AA81) inside radial glow circle. Category label below (tracking-widest uppercase). "Click to read more" italic cue at absolute bottom — only visible on active card.
-* Back Face: Title → conditional Subtitle → decorative divider → Description. All vertically centered.
+    * Inset border frame: 16px inset, 1px solid rgba(201,170,129,0.35), rounded-2xl.
+    * Corner ornaments: SVG botanical line-art (CSS mask-image, gradient-filled) at top-left and bottom-right.
+* Front Face: Centered layout. CSS mask-image gradient icon (SVG data URI) inside radial glow circle. Category label below (tracking-widest uppercase, `var(--text-primary)`). "Click to read more" italic cue (`var(--accent-from)`, opacity 0.75) at absolute bottom — only visible on active card.
+* Back Face: Title → conditional Subtitle (`var(--accent-from)`) → decorative divider (`var(--accent-from)`) → Description. All vertically centered.
 * Section Header: "My Awards & Recognition." (gradient on "Awards & Recognition"). Subtext: "Milestones in innovation, academic excellence, and competitive problem-solving."
 * Card 1: Lightbulb | "Innovation & Enterprise" / "Finalist" | "Hilti ITC 2024"
 * Card 2: HeartPulse | "Health & Technology" / "3rd Prize" | "Medical Grand Challenge"
@@ -109,7 +108,7 @@ Component 5: Section 4 — Core Capabilities
 * Section Padding: py-24 pb-40 — luxurious whitespace before the footer.
 * Content & Typography:
     * Headline: "Core Capabilities." (gradient on "Capabilities"). Subtext: "The methodologies and instruments I use to turn strategic ideas into functional reality."
-    * Highlighted phrases: solid color var(--accent-from) + font-weight 500 (NOT gradient-text — too noisy in long paragraphs).
+    * Highlighted phrases: solid color `var(--accent-from)` + font-weight 500 (NOT gradient-text — too noisy in long paragraphs). Same color used for org names in Journey and accent labels in AwardsBento.
 * Block 1 — Intelligent Orchestration (icon: Network):
     * Description: "Designing and deploying deterministic, multi-agent architectures that automate intricate workflows and decision-making processes. By shifting away from chaotic, unpredictable prompts and moving toward structured state machines, I build reliable server-side AI systems capable of executing complex, multi-step operations with strict operational guardrails and absolute consistency."
     * Highlights: "multi-agent architectures", "structured state machines"
@@ -127,7 +126,7 @@ Component 6: Section 5 — The Footer (CTA)
 * Layout (Desktop): Minimalist full-width footer, faint 1px top border. Brand section left, social icons center, copyright right.
 * Layout (Mobile): Vertical stack. Social links centered in a row, copyright centered underneath.
 * Aesthetics: Solid, formal typography (14px). Hovering over links transitions text to the primary accent color. Each icon has a tooltip on hover showing the link label.
-* Social Links: GitHub (https://github.com/Samson0222), LinkedIn (https://www.linkedin.com/in/samson-lai-942a3b259), Email (mailto via Gmail compose).
+* Social Links: GitHub (https://github.com/Samson0222), LinkedIn (https://www.linkedin.com/in/samson-lai-942a3b259), Email (`https://mail.google.com/mail/?view=cm&to=samsonlai020222@gmail.com`). Same Gmail compose URL used on both the footer email icon and the profile card email icon.
 * Copyright: "© 2026 Samson Lai. All rights reserved." (dynamic year via new Date().getFullYear()).
 
 Component 7: Atmosphere Control Panel

@@ -3,6 +3,8 @@ import { Inter } from 'next/font/google'
 import './globals.css'
 import { Providers } from '@/components/providers'
 import { Background } from '@/components/backgrounds/Background'
+import { PanelProvider } from '@/components/PanelContext'
+import { Navbar } from '@/components/Navbar'
 
 const inter = Inter({
   variable: '--font-inter',
@@ -29,9 +31,12 @@ export default function RootLayout({
           <Background />
 
           {/* Page content — z-[1] ensures it renders above the background */}
-          <div className="relative z-[1]">
-            {children}
-          </div>
+          <PanelProvider>
+            <div className="relative z-[1]">
+              <Navbar />
+              {children}
+            </div>
+          </PanelProvider>
         </Providers>
       </body>
     </html>

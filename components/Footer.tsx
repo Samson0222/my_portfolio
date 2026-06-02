@@ -1,6 +1,7 @@
 'use client'
 
 import { Mail } from 'lucide-react'
+import { useOpenPanel } from './PanelContext'
 
 const SOCIAL = [
   {
@@ -28,7 +29,8 @@ const SOCIAL = [
   },
 ]
 
-export function Footer({ onOpenPanel }: { onOpenPanel: () => void }) {
+export function Footer() {
+  const openPanel = useOpenPanel()
   return (
     <footer
       className="py-12 px-4 md:px-8 lg:px-16"
@@ -87,7 +89,7 @@ export function Footer({ onOpenPanel }: { onOpenPanel: () => void }) {
 
         {/* Configure Canopy */}
         <button
-          onClick={onOpenPanel}
+          onClick={openPanel}
           className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all hover:scale-105 active:scale-95 select-none"
           style={{
             background: 'var(--surface)',

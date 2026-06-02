@@ -41,7 +41,7 @@ function highlightText(text: string, highlights: string[]) {
     <>
       {parts.map((part, i) =>
         highlights.some(h => h.toLowerCase() === part.toLowerCase()) ? (
-          <span key={i} style={{ color: 'var(--accent-secondary)' }}>
+          <span key={i} style={{ color: 'var(--accent-from)', fontWeight: 500 }}>
             {part}
           </span>
         ) : (
@@ -132,7 +132,7 @@ export function Journey() {
                 </div>
                 <span
                   className="text-sm font-medium mb-3 block"
-                  style={{ color: 'var(--accent-secondary)' }}
+                  style={{ color: 'var(--accent-from)' }}
                 >
                   {node.org}
                 </span>
@@ -217,7 +217,7 @@ export function Journey() {
                     </div>
                     <span
                       className="text-sm font-medium mb-3 block"
-                      style={{ color: 'var(--accent-secondary)' }}
+                      style={{ color: 'var(--accent-from)' }}
                     >
                       {node.org}
                     </span>

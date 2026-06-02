@@ -248,7 +248,7 @@ function AwardCard({ card, offset, isActive, isFlipped, onClick, prefersReduced 
             {/* Flip cue — only on active card */}
             {isActive && (
               <p className="absolute bottom-8 text-xs italic z-10"
-                style={{ color: 'var(--accent-secondary)', opacity: 0.75 }}>
+                style={{ color: 'var(--accent-from)', opacity: 0.75 }}>
                 Click to read more
               </p>
             )}
@@ -283,11 +283,11 @@ function AwardCard({ card, offset, isActive, isFlipped, onClick, prefersReduced 
                 {card.title}
               </h3>
               {card.subtitle && (
-                <p className="text-sm font-medium" style={{ color: 'var(--accent-secondary)' }}>
+                <p className="text-sm font-medium" style={{ color: 'var(--accent-from)' }}>
                   {card.subtitle}
                 </p>
               )}
-              <div style={{ width: 48, height: 1, background: 'var(--accent-secondary)', opacity: 0.5 }} />
+              <div style={{ width: 48, height: 1, background: 'var(--accent-from)', opacity: 0.5 }} />
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 {card.description}
               </p>

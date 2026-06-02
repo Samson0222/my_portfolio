@@ -6,7 +6,7 @@
 /* ─── Light Mode: "Fresh Summer Water & Citrus" ─────────────────────────── */
 :root {
   --background:       #EAF4F4;
-  --surface:          rgba(255, 255, 255, 0.4);
+  --surface:          rgba(255, 255, 255, 0.62);
   --surface-solid:    #FFFFFF;
   --text-primary:     #1C453C;
   --text-secondary:   rgba(21, 51, 45, 0.6);
@@ -25,7 +25,7 @@
 /* ─── Dark Mode: "Midnight Ocean & Fireflies" ────────────────────────────── */
 .dark {
   --background:       #081326;
-  --surface:          rgba(26, 43, 76, 0.5);
+  --surface:          rgba(26, 43, 76, 0.74);
   --surface-solid:    #1A2B4C;
   --text-primary:     #E7F1FF;
   --text-secondary:   rgba(231, 241, 255, 0.55);
