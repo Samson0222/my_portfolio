@@ -8,14 +8,7 @@ export default function Card2Flip() {
 
   return (
     <div
-      className="p-6 rounded-3xl h-full flex flex-col items-center justify-center cursor-pointer"
-      style={{
-        background: 'color-mix(in srgb, var(--surface) 65%, transparent)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        border: '1px solid var(--border)',
-        boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.18)',
-      }}
+      className="about-glass-card p-6 rounded-3xl h-full flex flex-col items-center justify-center cursor-pointer"
       onClick={() => setIsFlipped((v) => !v)}
     >
       <div style={{ perspective: '1200px' }} className="w-full h-full">
@@ -34,21 +27,6 @@ export default function Card2Flip() {
             className="absolute inset-0 flex flex-col items-center justify-center rounded-3xl overflow-hidden"
             style={{ backfaceVisibility: 'hidden' }}
           >
-            {/* Dark ambient */}
-            <div
-              className="hidden dark:block absolute inset-0 pointer-events-none rounded-[24px]"
-              style={{
-                background: 'radial-gradient(circle at 50% 35%, rgba(229,148,0,0.14), rgba(100,155,179,0.08) 55%, transparent 75%)',
-              }}
-            />
-            {/* Light ambient */}
-            <div
-              className="dark:hidden absolute inset-0 pointer-events-none rounded-[24px]"
-              style={{
-                background: 'radial-gradient(circle at 50% 35%, rgba(100,200,210,0.14), rgba(255,149,51,0.08) 55%, transparent 75%)',
-              }}
-            />
-
             {/* Avatar placeholder */}
             <div
               className="w-24 h-24 rounded-full mx-auto flex items-center justify-center"

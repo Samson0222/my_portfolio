@@ -36,23 +36,8 @@ export default function PhilosophySection() {
         {COLUMNS.map(({ icon: Icon, headline, body }) => (
           <div
             key={headline}
-            className="relative p-8 rounded-3xl overflow-hidden"
-            style={{
-              background: 'color-mix(in srgb, var(--surface) 65%, transparent)',
-              backdropFilter: 'blur(16px)',
-              WebkitBackdropFilter: 'blur(16px)',
-              border: '1px solid var(--border)',
-              boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.18)',
-            }}
+            className="about-glass-card relative p-8 rounded-3xl overflow-hidden"
           >
-            {/* Dark mode ambient glow */}
-            <div
-              className="hidden dark:block absolute inset-0 pointer-events-none rounded-[24px]"
-              style={{
-                background: 'radial-gradient(circle at 30% 30%, rgba(255,197,45,0.12), transparent 65%)',
-              }}
-            />
-
             {/* Icon squircle */}
             <div
               className="relative z-10 w-12 h-12 rounded-[18px] flex items-center justify-center mb-6"

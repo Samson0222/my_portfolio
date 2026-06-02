@@ -287,10 +287,10 @@ EcosystemSection outer container + micro-cards use `55%` to compensate for doubl
 
 #### Micro-Cards
 - **Base:** `p-3 rounded-2xl flex flex-row items-center gap-3`, `background: var(--surface)`, `border: 1px solid var(--border)`, `backdrop-filter: blur(8px)`. No hover effect — static display element.
-- **Logo area (left):** `w-9 h-9 rounded-xl flex items-center justify-center shrink-0`, SVG 18×18. Uses `simple-icons` (installed v16): brand-colored background, white SVG icon. Falls back to accent-gradient monogram for tech without an official icon.
+- **Logo area (left):** `w-9 h-9 rounded-xl flex items-center justify-center shrink-0`, SVG 20×20. Uses full-color React components from `@dev.icons/react`. Tile background is white in light mode and deep navy in dark mode. Black-heavy catalog marks receive a dark-mode contrast inversion.
 - **Text (right):** Title `text-sm font-semibold`, `color: var(--text-primary)`. Subtitle `text-xs`, `color: var(--text-secondary)`.
-- **simple-icons mapped (18):** Python, TypeScript, Java (→ `siOpenjdk`), Node.js, FastAPI, Next.js, LangGraph (→ `siLanggraph`), LangChain, PostgreSQL, MongoDB, Supabase, Docker, Git & GitHub, GCP, PyCharm, IntelliJ IDEA, Postman, Claude Code.
-- **Monogram fallback:** RESTful APIs, Model Context Protocol, Skills, Agentic Workflows, Harness Engineering, RAG Pipelines, VS Code, Codex.
+- **Devicons mapped (20):** Python, TypeScript, Java, Node.js, FastAPI, Next.js, LangGraph, LangChain, Model Context Protocol, PostgreSQL, MongoDB, Supabase, Docker, Git & GitHub, GCP, VS Code, PyCharm, IntelliJ IDEA, Postman, Claude Code.
+- **Custom code-native SVGs (6):** RESTful APIs, Skills, Agentic Workflows, Harness Engineering, RAG Pipelines, Codex.
 
 #### Content Data
 ```ts

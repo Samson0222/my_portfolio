@@ -2,75 +2,81 @@
 
 import { useState } from 'react'
 import {
-  siPython, siTypescript, siNodedotjs, siFastapi, siNextdotjs,
-  siLangchain, siLanggraph, siPostgresql, siMongodb, siSupabase,
-  siDocker, siGithub, siGooglecloud, siOpenjdk,
-  siPycharm, siIntellijidea, siPostman, siClaudecode,
-} from 'simple-icons'
+  Python, TypescriptIcon, Java, NodejsIcon, FastapiIcon, NextjsIcon,
+  Langchain, LanggraphIcon, Postgresql, MongodbIcon, SupabaseIcon,
+  DockerIcon, GithubIcon, GoogleCloud, Pycharm, IntellijIdea,
+  PostmanIcon, ClaudeCode, VisualStudioCode, McpIcon,
+  type Icon,
+} from '@dev.icons/react'
+import {
+  AgenticWorkflowsIcon,
+  CodexIcon,
+  HarnessEngineeringIcon,
+  RagPipelinesIcon,
+  RestfulApisIcon,
+  SkillsIcon,
+  type EcosystemCustomIcon,
+} from './EcosystemCustomIcons'
 
-type SimpleIcon = { hex: string; path: string }
+const DEVICON_MAP: Record<string, { icon: Icon; invertInDark?: boolean }> = {
+  'Python':                 { icon: Python },
+  'TypeScript':             { icon: TypescriptIcon },
+  'Java':                   { icon: Java },
+  'Node.js':                { icon: NodejsIcon },
+  'FastAPI':                { icon: FastapiIcon },
+  'Next.js':                { icon: NextjsIcon },
+  'LangGraph':              { icon: LanggraphIcon, invertInDark: true },
+  'LangChain':              { icon: Langchain },
+  'Model Context Protocol': { icon: McpIcon },
+  'PostgreSQL':             { icon: Postgresql },
+  'MongoDB':                { icon: MongodbIcon },
+  'Supabase':               { icon: SupabaseIcon },
+  'Docker':                 { icon: DockerIcon },
+  'Git & GitHub':           { icon: GithubIcon, invertInDark: true },
+  'GCP':                    { icon: GoogleCloud },
+  'VS Code':                { icon: VisualStudioCode },
+  'PyCharm':                { icon: Pycharm },
+  'IntelliJ IDEA':          { icon: IntellijIdea },
+  'Postman':                { icon: PostmanIcon },
+  'Claude Code':            { icon: ClaudeCode },
+}
 
-const SI_MAP: Record<string, SimpleIcon> = {
-  'Python':         siPython,
-  'TypeScript':     siTypescript,
-  'Java':           siOpenjdk,
-  'Node.js':        siNodedotjs,
-  'FastAPI':        siFastapi,
-  'Next.js':        siNextdotjs,
-  'LangGraph':      siLanggraph,
-  'LangChain':      siLangchain,
-  'PostgreSQL':     siPostgresql,
-  'MongoDB':        siMongodb,
-  'Supabase':       siSupabase,
-  'Docker':         siDocker,
-  'Git & GitHub':   siGithub,
-  'GCP':            siGooglecloud,
-  'PyCharm':        siPycharm,
-  'IntelliJ IDEA':  siIntellijidea,
-  'Postman':        siPostman,
-  'Claude Code':    siClaudecode,
+const CUSTOM_ICON_MAP: Record<string, EcosystemCustomIcon> = {
+  'RESTful APIs':        RestfulApisIcon,
+  'RAG Pipelines':       RagPipelinesIcon,
+  'Skills':              SkillsIcon,
+  'Agentic Workflows':   AgenticWorkflowsIcon,
+  'Harness Engineering': HarnessEngineeringIcon,
+  'Codex':               CodexIcon,
 }
 
 function TechIcon({ title }: { title: string }) {
-  const icon = SI_MAP[title]
+  const devicon = DEVICON_MAP[title]
+  const CustomIcon = CUSTOM_ICON_MAP[title]
 
-  if (icon) {
-    const bg = `#${icon.hex}`
+  if (devicon) {
+    const Icon = devicon.icon
     return (
-      <div
-        className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-        style={{ background: bg }}
-      >
-        <svg
-          role="img"
-          viewBox="0 0 24 24"
-          width={18}
-          height={18}
-          fill="white"
-          aria-label={title}
-        >
-          <path d={icon.path} />
-        </svg>
+      <div className="ecosystem-icon-tile w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+        <Icon
+          className={devicon.invertInDark ? 'ecosystem-devicon ecosystem-devicon-invert-dark' : 'ecosystem-devicon'}
+          size={20}
+          aria-hidden="true"
+          focusable="false"
+        />
       </div>
     )
   }
 
-  // Fallback: accent gradient monogram
-  const initials = title
-    .split(/[\s&.]+/)
-    .slice(0, 2)
-    .map((w) => w[0] ?? '')
-    .join('')
-    .toUpperCase()
+  if (CustomIcon) {
+    return (
+      <div className="ecosystem-icon-tile w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+        <CustomIcon className="ecosystem-custom-icon" width={20} height={20} />
+      </div>
+    )
+  }
 
-  return (
-    <div
-      className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-[10px] font-bold text-white"
-      style={{ background: 'linear-gradient(135deg, var(--accent-from), var(--accent-to))' }}
-    >
-      {initials}
-    </div>
-  )
+  return null
 }
 
 const TECH_STACK = {
@@ -137,14 +143,7 @@ export default function EcosystemSection() {
         </div>
 
         <div
-          className="w-full p-4 md:p-8 rounded-3xl"
-          style={{
-            background: 'color-mix(in srgb, var(--surface) 55%, transparent)',
-            backdropFilter: 'blur(16px)',
-            WebkitBackdropFilter: 'blur(16px)',
-            border: '1px solid var(--border)',
-            boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.18)',
-          }}
+          className="about-glass-card w-full p-4 md:p-8 rounded-3xl"
         >
           {/* Filter bar — horizontal scroll on mobile */}
           <div
@@ -184,13 +183,7 @@ export default function EcosystemSection() {
             {visibleItems.map((item) => (
               <div
                 key={item.title}
-                className="p-3 rounded-2xl flex flex-row items-center gap-3"
-                style={{
-                  background: 'color-mix(in srgb, var(--surface) 55%, transparent)',
-                  border: '1px solid var(--border)',
-                  backdropFilter: 'blur(8px)',
-                  WebkitBackdropFilter: 'blur(8px)',
-                }}
+                className="about-glass-nested p-3 rounded-2xl flex flex-row items-center gap-3"
               >
                 <TechIcon title={item.title} />
                 <div className="min-w-0">

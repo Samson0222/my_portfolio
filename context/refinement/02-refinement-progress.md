@@ -1,6 +1,6 @@
 # Refinement Progress — About Me Page
 
-## Status: In Progress (Refinement 5 applied)
+## Status: In Progress (Refinement 7 applied)
 
 ---
 
@@ -105,3 +105,21 @@ After removing the amber glow (`boxShadow`), About Me cards still appeared more 
 
 ### Affected files
 `Card1Story.tsx`, `Card2Flip.tsx`, `Card3Specialization.tsx`, `Card4SmartStack.tsx`, `PhilosophySection.tsx`, `EcosystemSection.tsx` (outer container + micro-cards), `EtherealBlurBanner.tsx`.
+
+---
+
+## 8. Devicons React Migration (Refinement 6) ✅
+
+- Replaced `simple-icons` SVG path rendering with full-color components from `@dev.icons/react`.
+- Added exact catalog icons for `Model Context Protocol` and `VS Code`; `Java` now uses the Java logo rather than the OpenJDK substitute.
+- Standardized logo rendering on a light contrast tile so dark marks remain legible in both themes.
+- Total mapped icons: 20. Remaining monogram fallbacks: RESTful APIs, Skills, Agentic Workflows, Harness Engineering, RAG Pipelines, Codex.
+
+---
+
+## 9. Theme-Aware Tiles & Custom SVGs (Refinement 7) ✅
+
+- Icon tiles now use a white background in light mode and a deep navy background in dark mode.
+- Added targeted dark-mode inversion for black-heavy Devicons that need it: LangGraph and GitHub. Next.js preserves its native black badge and white `N`.
+- Replaced the six remaining monograms with compact code-native SVG marks: RESTful APIs, RAG Pipelines, Skills, Agentic Workflows, Harness Engineering, and Codex.
+- All 26 ecosystem entries now render an icon.

@@ -2,14 +2,7 @@ export default function EtherealBlurBanner() {
   return (
     <section className="py-32">
       <div
-        className="max-w-[1200px] w-full mx-auto relative overflow-hidden rounded-3xl p-16 md:p-24"
-        style={{
-          background: 'color-mix(in srgb, var(--surface) 65%, transparent)',
-          backdropFilter: 'blur(48px)',
-          WebkitBackdropFilter: 'blur(48px)',
-          border: '1px solid var(--border)',
-          boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.18)',
-        }}
+        className="about-glass-card max-w-[1200px] w-full mx-auto relative overflow-hidden rounded-3xl p-16 md:p-24"
       >
         {/* Background blur blobs */}
         <div

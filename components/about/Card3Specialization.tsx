@@ -3,14 +3,7 @@
 export default function Card3Specialization() {
   return (
     <div
-      className="p-8 rounded-3xl"
-      style={{
-        background: 'color-mix(in srgb, var(--surface) 65%, transparent)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        border: '1px solid var(--border)',
-        boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.18)',
-      }}
+      className="about-glass-card p-8 rounded-3xl"
     >
       <h3 className="text-xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>
         Engineering &amp; Specialization
@@ -27,7 +20,7 @@ export default function Card3Specialization() {
             Models operate with strict operational guardrails.
           </p>
           <div className="flex flex-wrap gap-2">
-            {['LangGraph', 'Model Context Protocol (MCP)', 'Harness Engineering'].map((tag) => (
+            {['LangGraph', 'MCP', 'Harness'].map((tag) => (
               <span
                 key={tag}
                 className="rounded-full px-3 py-1 text-xs font-medium transition-all duration-200 cursor-default"

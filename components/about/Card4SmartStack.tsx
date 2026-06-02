@@ -23,14 +23,7 @@ export default function Card4SmartStack() {
 
   return (
     <div
-      className="p-8 rounded-3xl relative overflow-hidden cursor-pointer h-full flex flex-col justify-between"
-      style={{
-        background: 'color-mix(in srgb, var(--surface) 65%, transparent)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        border: '1px solid var(--border)',
-        boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.18)',
-      }}
+      className="about-glass-card p-8 rounded-3xl relative overflow-hidden cursor-pointer h-full flex flex-col justify-between"
     >
       {/* Watermark */}
       <div

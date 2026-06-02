@@ -180,8 +180,49 @@ body {
   box-shadow: inset 0 1px 1px rgba(255,255,255,0.8);
 }
 
+/* About page cards reuse the Capabilities glass face without its outer glow. */
+.about-glass-card {
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.8);
+}
+
+/* Keep nested ecosystem cards translucent after the parent glass layer is applied. */
+.about-glass-nested {
+  background: color-mix(in srgb, var(--surface) 24%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+}
+
+/* Technical ecosystem icon tiles switch mood with the page theme. */
+.ecosystem-icon-tile {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65);
+  transition: background-color 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.dark .ecosystem-icon-tile {
+  background: color-mix(in srgb, var(--surface-solid) 68%, #000000);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.ecosystem-devicon {
+  color: var(--text-primary);
+}
+
+.dark .ecosystem-devicon-invert-dark {
+  filter: brightness(0) invert(1);
+}
+
+.ecosystem-custom-icon {
+  color: var(--accent-from);
+}
+
 @keyframes star-border-spin {
   from { --star-border-angle: 0deg; }
   to   { --star-border-angle: 360deg; }
 }
-

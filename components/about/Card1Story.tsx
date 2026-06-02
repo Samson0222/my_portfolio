@@ -1,23 +1,8 @@
 export default function Card1Story() {
   return (
     <div
-      className="relative p-8 rounded-3xl"
-      style={{
-        background: 'color-mix(in srgb, var(--surface) 65%, transparent)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        border: '1px solid var(--border)',
-        boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.18)',
-      }}
+      className="about-glass-card relative p-8 rounded-3xl"
     >
-      {/* Dark mode ambient glow */}
-      <div
-        className="hidden dark:block absolute inset-0 pointer-events-none rounded-[24px]"
-        style={{
-          background: 'radial-gradient(circle at 20% 20%, rgba(229,148,0,0.08), transparent 65%)',
-        }}
-      />
-
       <h2 className="gradient-text text-glow text-2xl font-bold">
         Engineering intelligence. Orchestrating reliability.
       </h2>
