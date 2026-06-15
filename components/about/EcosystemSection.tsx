@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useState } from 'react'
 import {
   Python, TypescriptIcon, Java, NodejsIcon, FastapiIcon, NextjsIcon,
@@ -10,10 +11,8 @@ import {
 } from '@dev.icons/react'
 import {
   AgenticWorkflowsIcon,
-  CodexIcon,
   HarnessEngineeringIcon,
   RagPipelinesIcon,
-  RestfulApisIcon,
   SkillsIcon,
   type EcosystemCustomIcon,
 } from './EcosystemCustomIcons'
@@ -42,17 +41,21 @@ const DEVICON_MAP: Record<string, { icon: Icon; invertInDark?: boolean }> = {
 }
 
 const CUSTOM_ICON_MAP: Record<string, EcosystemCustomIcon> = {
-  'RESTful APIs':        RestfulApisIcon,
   'RAG Pipelines':       RagPipelinesIcon,
   'Skills':              SkillsIcon,
   'Agentic Workflows':   AgenticWorkflowsIcon,
   'Harness Engineering': HarnessEngineeringIcon,
-  'Codex':               CodexIcon,
+}
+
+const ASSET_ICON_MAP: Record<string, string> = {
+  'RESTful APIs': '/icons/rest-api-icon.svg',
+  'Codex': '/icons/codex-color.svg',
 }
 
 function TechIcon({ title }: { title: string }) {
   const devicon = DEVICON_MAP[title]
   const CustomIcon = CUSTOM_ICON_MAP[title]
+  const assetIcon = ASSET_ICON_MAP[title]
 
   if (devicon) {
     const Icon = devicon.icon
@@ -72,6 +75,23 @@ function TechIcon({ title }: { title: string }) {
     return (
       <div className="ecosystem-icon-tile w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
         <CustomIcon className="ecosystem-custom-icon" width={20} height={20} />
+      </div>
+    )
+  }
+
+  if (assetIcon) {
+    return (
+      <div className="ecosystem-icon-tile w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+        <Image
+          src={assetIcon}
+          alt=""
+          aria-hidden="true"
+          className="ecosystem-image-icon"
+          width={20}
+          height={20}
+          style={{ width: '20px', height: '20px' }}
+          unoptimized
+        />
       </div>
     )
   }
@@ -134,69 +154,67 @@ export default function EcosystemSection() {
     <section className="py-24 px-4 md:px-8">
       <div className="max-w-[1200px] mx-auto">
         <div className="text-center mb-12">
-          <h2 className="gradient-text text-glow text-3xl font-bold">
-            Technical Ecosystem
+          <h2 className="text-3xl md:text-4xl font-bold mb-3 text-glow">
+            <span className="gradient-text text-glow">Technical Ecosystem</span>
           </h2>
           <p className="text-sm mt-2" style={{ color: 'var(--text-secondary)' }}>
             The tools and technologies I use to bring ideas to life.
           </p>
         </div>
 
+        {/* Filter bar — centered on desktop, horizontal scroll on mobile */}
         <div
-          className="about-glass-card w-full p-4 md:p-8 rounded-3xl"
+          className="flex flex-row md:justify-center gap-1 pb-1 [scrollbar-width:none] [-ms-overflow-style:none]"
+          style={{
+            overflowX: 'auto',
+            WebkitOverflowScrolling: 'touch' as React.CSSProperties['WebkitOverflowScrolling'],
+          }}
         >
-          {/* Filter bar — horizontal scroll on mobile */}
-          <div
-            className="flex flex-row gap-2 pb-1 mb-4 [scrollbar-width:none] [-ms-overflow-style:none]"
-            style={{
-              overflowX: 'auto',
-              WebkitOverflowScrolling: 'touch' as React.CSSProperties['WebkitOverflowScrolling'],
-            }}
-          >
-            {TABS.map((tab) => (
+          {TABS.map((tab) => {
+            const isActive = activeTab === tab
+
+            return (
               <button
                 key={tab}
+                aria-pressed={isActive}
                 onClick={() => setActiveTab(tab)}
-                className="rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-200 shrink-0"
-                style={
-                  activeTab === tab
-                    ? {
-                        background: 'linear-gradient(to right, var(--accent-from), var(--accent-to))',
-                        color: 'white',
-                        textShadow: '0 2px 4px rgba(0,0,0,0.6)',
-                        border: '1px solid transparent',
-                      }
-                    : {
-                        background: 'var(--nav-bg)',
-                        border: '1px solid var(--border)',
-                        color: 'var(--text-secondary)',
-                      }
-                }
+                className="relative px-3 py-2.5 text-xs md:text-sm font-semibold whitespace-nowrap transition-colors duration-200 shrink-0"
+                style={{ color: isActive ? 'var(--accent-from)' : 'var(--text-secondary)' }}
               >
                 {tab}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-3 right-3 h-0.5 rounded-full"
+                    style={{
+                      background: 'linear-gradient(to right, var(--accent-from), var(--accent-to))',
+                      boxShadow: '0 0 12px var(--card-active-glow)',
+                    }}
+                  />
+                )}
               </button>
-            ))}
-          </div>
+            )
+          })}
+        </div>
 
-          {/* Grid — 2 cols mobile, 4 cols desktop */}
-          <div className="grid gap-3 grid-cols-2 md:grid-cols-4">
-            {visibleItems.map((item) => (
-              <div
-                key={item.title}
-                className="about-glass-nested p-3 rounded-2xl flex flex-row items-center gap-3"
-              >
-                <TechIcon title={item.title} />
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold truncate leading-tight" style={{ color: 'var(--text-primary)' }}>
-                    {item.title}
-                  </p>
-                  <p className="text-xs truncate leading-tight mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-                    {item.subtitle}
-                  </p>
-                </div>
+        {/* Grid — 2 cols mobile, 4 cols desktop */}
+        <div className="grid gap-3 grid-cols-2 md:grid-cols-4 mt-8">
+          {visibleItems.map((item) => (
+            <div
+              key={item.title}
+              className="about-glass-nested p-3 rounded-2xl flex flex-row items-center gap-3"
+            >
+              <TechIcon title={item.title} />
+              <div className="min-w-0">
+                <p className="text-sm font-semibold truncate leading-tight" style={{ color: 'var(--text-primary)' }}>
+                  {item.title}
+                </p>
+                <p className="text-xs truncate leading-tight mt-0.5" style={{ color: 'var(--text-secondary)' }}>
+                  {item.subtitle}
+                </p>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

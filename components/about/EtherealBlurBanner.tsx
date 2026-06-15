@@ -1,30 +1,12 @@
 export default function EtherealBlurBanner() {
   return (
-    <section className="py-32">
-      <div
-        className="about-glass-card max-w-[1200px] w-full mx-auto relative overflow-hidden rounded-3xl p-16 md:p-24"
-      >
-        {/* Background blur blobs */}
-        <div
-          className="absolute -top-16 -left-16 w-64 h-64 rounded-full blur-3xl pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(229,148,0,0.12), transparent)' }}
-        />
-        <div
-          className="absolute -bottom-16 -right-16 w-80 h-80 rounded-full blur-3xl pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(100,155,179,0.10), transparent)' }}
-        />
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-48 rounded-full blur-3xl pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(255,206,84,0.06), transparent)' }}
-        />
-
-        {/* Content */}
-        <div className="relative z-10 flex flex-col items-center">
-          <h2 className="gradient-text text-glow text-2xl md:text-3xl font-bold text-center">
-            The next chapter is compiling.
+    <section className="py-24 px-4 md:px-8">
+      <div className="max-w-[1200px] w-full mx-auto flex flex-col items-center">
+        <div className="flex items-center justify-center gap-4">
+          <h2 className="gradient-text text-glow whitespace-nowrap text-[clamp(1rem,4.8vw,2rem)] font-bold">
+            The next chapter is compiling
           </h2>
-
-          <div className="flex justify-center gap-2 mt-6">
+          <div className="flex items-center gap-2 shrink-0">
             {[0, 0.3, 0.6].map((delay) => (
               <span
                 key={delay}

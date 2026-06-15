@@ -197,6 +197,32 @@ body {
   border: 1px solid var(--border);
 }
 
+/* Card 2 uses local text backing instead of a broad scrim so KLCC stays visible. */
+.card2-klcc-light {
+  opacity: 1;
+  filter: contrast(1.18) saturate(1.08) brightness(0.98);
+}
+
+.card2-env-chip {
+  background: color-mix(in srgb, var(--surface-solid) 46%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 58%, transparent);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.card2-env-text {
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.7);
+}
+
+.dark .card2-env-chip {
+  background: color-mix(in srgb, var(--surface-solid) 36%, transparent);
+  border-color: color-mix(in srgb, var(--border) 72%, transparent);
+}
+
+.dark .card2-env-text {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+
 /* Technical ecosystem icon tiles switch mood with the page theme. */
 .ecosystem-icon-tile {
   background: #ffffff;
@@ -222,7 +248,27 @@ body {
   color: var(--accent-from);
 }
 
+.ecosystem-image-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
 @keyframes star-border-spin {
   from { --star-border-angle: 0deg; }
   to   { --star-border-angle: 360deg; }
+}
+
+@keyframes progressTravel {
+  0%   { width: 0%; }
+  100% { width: 100%; }
+}
+
+@keyframes scanAndRest {
+  0%   { top: 0%;  opacity: 0; }
+  10%  { top: 0%;  opacity: 1; }
+  60%  { top: 100%; opacity: 1; animation-timing-function: ease-out; }
+  80%  { top: 75%;  opacity: 1; animation-timing-function: ease-in-out; }
+  100% { top: 80%;  opacity: 0.5; }
 }

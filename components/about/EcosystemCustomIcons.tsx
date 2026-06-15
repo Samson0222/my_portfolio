@@ -13,19 +13,6 @@ const ICON_PROPS = {
   viewBox: '0 0 24 24',
 } as const
 
-export function RestfulApisIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg {...ICON_PROPS} {...props}>
-      <circle cx="5" cy="7" r="2" />
-      <circle cx="19" cy="7" r="2" />
-      <circle cx="5" cy="17" r="2" />
-      <circle cx="19" cy="17" r="2" />
-      <path d="M7 7h10M7 17h10M12 7v10" />
-      <path d="m14 14-2 3-2-3" />
-    </svg>
-  )
-}
-
 export function RagPipelinesIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...ICON_PROPS} {...props}>
@@ -67,14 +54,6 @@ export function HarnessEngineeringIcon(props: SVGProps<SVGSVGElement>) {
     <svg {...ICON_PROPS} {...props}>
       <path d="M12 3.5 19 6v5.5c0 4.25-2.75 7.25-7 9-4.25-1.75-7-4.75-7-9V6z" />
       <path d="M9 8v7M15 8v7M9 10.5h6M9 13h6" />
-    </svg>
-  )
-}
-
-export function CodexIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg {...ICON_PROPS} {...props}>
-      <path d="m8.5 7-4 5 4 5M15.5 7l4 5-4 5M13.5 5l-3 14" />
     </svg>
   )
 }
