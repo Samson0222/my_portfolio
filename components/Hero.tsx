@@ -57,7 +57,7 @@ export function Hero() {
               onMouseLeave={handleMouseLeave}
             >
               <motion.div
-                className="relative w-full max-w-sm lg:max-w-[300px] xl:max-w-[340px] rounded-[2.5rem] p-4 lg:p-5 xl:p-6 flex flex-col items-center"
+                className="profile-colorful-card relative w-full max-w-sm lg:max-w-[300px] xl:max-w-[340px] rounded-[2.5rem] p-4 lg:p-5 xl:p-6 flex flex-col items-center"
                 style={{
                   rotateX: prefersReduced ? 0 : rotateX,
                   rotateY: prefersReduced ? 0 : rotateY,
@@ -69,6 +69,14 @@ export function Hero() {
                   boxShadow: '0 0 28px var(--card-active-glow), 0 4px 32px rgba(0,0,0,0.06), inset 0 1px 1px rgba(255,255,255,0.8)',
                 }}
               >
+                <div className="profile-glow-punch-wrapper z-0">
+                  <div className="profile-glow-source profile-static-layer" />
+                </div>
+
+                <div className="profile-sharp-punch-wrapper z-0">
+                  <div className="profile-sharp-source profile-static-layer" />
+                </div>
+
                 {/* Dark mode: internal amber glow */}
                 <div
                   className="absolute inset-0 hidden dark:block pointer-events-none rounded-[2.5rem]"

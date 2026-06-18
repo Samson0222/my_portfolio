@@ -99,20 +99,20 @@ export default function Card1Story() {
           <p>
             I am an AI engineer living at the intersection of complex logic and strategic execution.
             With a{' '}
-            <strong className="font-medium" style={{ color: 'var(--text-primary)' }}>First Class Honours</strong>{' '}
+            <strong className="font-medium" style={{ color: 'var(--accent-from)' }}>First Class Honours</strong>{' '}
             degree in Artificial Intelligence from Asia Pacific University, my work revolves around
             building robust, server-side automation that bridges the gap between cutting-edge models
             and real-world utility.
           </p>
           <p>
             While I spend my days architecting{' '}
-            <strong className="font-medium" style={{ color: 'var(--text-primary)' }}>multi-agent workflows</strong>{' '}
+            <strong className="font-medium" style={{ color: 'var(--accent-from)' }}>multi-agent workflows</strong>{' '}
             and enterprise-grade support engines, my true focus is on system resilience. I believe
             that an intelligent algorithm is only as valuable as the underlying infrastructure that
             supports it. Through rigorous{' '}
-            <strong className="font-medium" style={{ color: 'var(--text-primary)' }}>harness engineering</strong>,
+            <strong className="font-medium" style={{ color: 'var(--accent-from)' }}>harness engineering</strong>,
             I create{' '}
-            <strong className="font-medium" style={{ color: 'var(--text-primary)' }}>deterministic environments</strong>{' '}
+            <strong className="font-medium" style={{ color: 'var(--accent-from)' }}>deterministic environments</strong>{' '}
             where AI can operate predictably.
           </p>
         </div>

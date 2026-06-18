@@ -65,7 +65,7 @@ export function Journey() {
             className="text-3xl md:text-4xl font-bold mb-3 text-glow"
             style={{ color: 'var(--text-primary)' }}
           >
-            <span className="gradient-text text-glow">The Path</span> So Far.
+            <span className="gradient-text text-glow">The Path</span> So Far
           </h2>
           <p className="text-sm md:text-base" style={{ color: 'var(--text-secondary)' }}>
             A brief look at my professional and academic foundation.

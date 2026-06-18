@@ -1,5 +1,6 @@
 'use client'
 
+import type { CSSProperties } from 'react'
 import { useState } from 'react'
 import { Globe, Network, Shield } from 'lucide-react'
 
@@ -85,7 +86,7 @@ export default function PhilosophySection() {
         <div
           className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 rounded px-4 py-0.5 font-mono text-[10px] tracking-widest transition-all duration-500"
           style={{
-            background: 'var(--background)',
+            background: 'var(--phil-label-bg)',
             border: '1px solid color-mix(in srgb, var(--accent-from) 35%, var(--border))',
             color: 'color-mix(in srgb, var(--accent-from) 72%, var(--text-secondary))',
             boxShadow: '0 0 18px color-mix(in srgb, var(--accent-from) 12%, transparent)',
@@ -118,24 +119,40 @@ export default function PhilosophySection() {
           {DATA.map((item, index) => {
             const isActive = activeIndex === index
             const Icon = item.icon
+            const edgeVars = {
+              '--phil-glare-saturate': '200%',
+              '--phil-glare-opacity': 0.2,
+              '--phil-glare-border': isActive ? '1.5px' : '1px',
+              '--phil-glare-edge-blur': '0px',
+              '--phil-glare-glow': isActive ? '8px' : '0px',
+              '--phil-glare-glow-opacity': isActive ? 0.14 : 0,
+            } as CSSProperties
 
             return (
               <div
                 key={item.id}
-                className="relative group backdrop-blur-xl border transition-all duration-500 rounded-xl overflow-hidden cursor-pointer"
+                data-active={isActive ? 'true' : 'false'}
+                className="philosophy-colorful-card relative group backdrop-blur-xl border transition-all duration-500 rounded-2xl cursor-pointer"
                 style={{
+                  ...edgeVars,
                   background: isActive
-                    ? 'color-mix(in srgb, var(--surface) 58%, transparent)'
-                    : 'color-mix(in srgb, var(--surface) 40%, transparent)',
-                  borderColor: isActive
-                    ? 'color-mix(in srgb, var(--accent-from) 40%, transparent)'
-                    : 'var(--border)',
+                    ? 'var(--phil-item-bg-active)'
+                    : 'var(--phil-item-bg)',
+                  borderColor: 'transparent',
                   boxShadow: isActive
-                    ? '0 0 20px color-mix(in srgb, var(--accent-from) 7%, transparent)'
-                    : 'none',
+                    ? '0 15px 35px color-mix(in srgb, var(--accent-from) 4%, transparent)'
+                    : '0 4px 12px rgba(0, 0, 0, 0.01)',
                 }}
                 onClick={() => setActiveIndex(index)}
               >
+                <div className="philosophy-glow-punch-wrapper z-0">
+                  <div className="philosophy-glow-source philosophy-static-layer" />
+                </div>
+
+                <div className="philosophy-sharp-punch-wrapper z-0">
+                  <div className="philosophy-sharp-source philosophy-static-layer" />
+                </div>
+
                 <Icon
                   className={`absolute -right-8 -bottom-8 w-64 h-64 pointer-events-none transition-all duration-700 ease-out z-0 ${isActive ? 'scale-100 -rotate-12' : 'scale-95'}`}
                   style={{
@@ -146,7 +163,7 @@ export default function PhilosophySection() {
 
                 {isActive ? (
                   <div
-                    className="absolute left-0 w-full h-[2px] pointer-events-none z-20 animate-[scanAndRest_1.5s_ease-in-out_forwards]"
+                    className="absolute left-0 w-full h-[2px] pointer-events-none z-20 animate-[scanAndRest_2s_ease-in-out_forwards]"
                     style={{
                       background: 'linear-gradient(to right, transparent, color-mix(in srgb, var(--accent-from) 80%, transparent), transparent)',
                       boxShadow: '0 0 12px color-mix(in srgb, var(--accent-from) 60%, transparent)',
@@ -230,6 +247,12 @@ export default function PhilosophySection() {
                         <p className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
                           {item.text}
                         </p>
+                        <div
+                          className="h-[2px] w-full mt-5 origin-left animate-[philosophyRestLine_2s_ease-in-out_forwards]"
+                          style={{
+                            background: 'linear-gradient(to right, color-mix(in srgb, var(--accent-from) 35%, transparent), transparent)',
+                          }}
+                        />
                       </div>
                     </div>
                   </div>

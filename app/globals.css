@@ -9,6 +9,7 @@
   --surface:          rgba(255, 255, 255, 0.62);
   --surface-solid:    #FFFFFF;
   --text-primary:     #1C453C;
+  /* --text-primary:     #0C571E; */
   --text-secondary:   rgba(21, 51, 45, 0.6);
   --accent-from:      #FF9533;
   --accent-to:        #FFCE54;
@@ -20,6 +21,10 @@
   --card-active-glow: rgba(239, 162, 105, 0.4);
   --text-glow-blur:   15px;
   --text-glow-opacity: 0.9;
+  /* Philosophy section containers — white-tinted glass in light mode */
+  --phil-label-bg:       color-mix(in srgb, var(--nav-bg) 80%, transparent);
+  --phil-item-bg-active: color-mix(in srgb, var(--nav-bg) 58%, transparent);
+  --phil-item-bg:        color-mix(in srgb, var(--nav-bg) 40%, transparent);
 }
 
 /* ─── Dark Mode: "Midnight Ocean & Fireflies" ────────────────────────────── */
@@ -39,6 +44,10 @@
   --card-active-glow: rgba(255, 197, 45, 0.4);
   --text-glow-blur:   15px;
   --text-glow-opacity: 0.8;
+  /* Philosophy section containers — keep surface-based tints in dark mode */
+  --phil-label-bg:       var(--background);
+  --phil-item-bg-active: color-mix(in srgb, var(--surface) 58%, transparent);
+  --phil-item-bg:        color-mix(in srgb, var(--surface) 40%, transparent);
 }
 
 /* ─── Tailwind v4 theme mapping ──────────────────────────────────────────── */
@@ -223,6 +232,244 @@ body {
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
 }
 
+/* Engineering Philosophy node cards: static colorful edge effect. */
+.philosophy-colorful-card {
+  --phil-glare-opacity: 0.2;
+  --phil-glare-saturate: 200%;
+  --phil-glare-border: 1.5px;
+  --phil-glare-glow: 8px;
+  --phil-glare-glow-opacity: 0.14;
+  --phil-glare-edge-blur: 0px;
+}
+
+.philosophy-static-layer {
+  background: linear-gradient(to right, #fb923c, #facc15, #0ea5e9);
+}
+
+.philosophy-glow-punch-wrapper {
+  position: absolute;
+  inset: -50px;
+  padding: calc(50px + var(--phil-glare-border));
+  border-radius: calc(16px + 50px);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.philosophy-glow-source {
+  position: absolute;
+  inset: 50px;
+  border-radius: 16px;
+  filter: blur(var(--phil-glare-glow)) saturate(var(--phil-glare-saturate));
+  opacity: var(--phil-glare-glow-opacity);
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.philosophy-sharp-punch-wrapper {
+  position: absolute;
+  inset: 0;
+  padding: var(--phil-glare-border);
+  border-radius: 16px;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.philosophy-sharp-source {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  filter: saturate(var(--phil-glare-saturate)) blur(var(--phil-glare-edge-blur));
+  opacity: var(--phil-glare-opacity);
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.dark .philosophy-glow-punch-wrapper,
+.dark .philosophy-sharp-punch-wrapper {
+  display: none;
+}
+
+.dark .philosophy-colorful-card {
+  border-color: var(--border) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: none !important;
+}
+
+.dark .philosophy-colorful-card[data-active="true"] {
+  border-color: color-mix(in srgb, var(--accent-from) 40%, transparent) !important;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent-from) 7%, transparent) !important;
+}
+
+/* Home profile card: light-only static colorful edge effect. */
+.profile-colorful-card {
+  --profile-glare-opacity: 0.2;
+  --profile-glare-saturate: 200%;
+  --profile-glare-border: 1.5px;
+  --profile-glare-glow: 8px;
+  --profile-glare-glow-opacity: 0.14;
+  --profile-glare-edge-blur: 0px;
+  border-color: transparent !important;
+}
+
+.profile-static-layer {
+  background: linear-gradient(to right, #fb923c, #facc15, #0ea5e9);
+}
+
+.profile-glow-punch-wrapper {
+  position: absolute;
+  inset: -50px;
+  padding: calc(50px + var(--profile-glare-border));
+  border-radius: calc(2.5rem + 50px);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.profile-glow-source {
+  position: absolute;
+  inset: 50px;
+  border-radius: 2.5rem;
+  filter: blur(var(--profile-glare-glow)) saturate(var(--profile-glare-saturate));
+  opacity: var(--profile-glare-glow-opacity);
+}
+
+.profile-sharp-punch-wrapper {
+  position: absolute;
+  inset: 0;
+  padding: var(--profile-glare-border);
+  border-radius: 2.5rem;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.profile-sharp-source {
+  position: absolute;
+  inset: 0;
+  border-radius: 2.5rem;
+  filter: saturate(var(--profile-glare-saturate)) blur(var(--profile-glare-edge-blur));
+  opacity: var(--profile-glare-opacity);
+}
+
+.dark .profile-glow-punch-wrapper,
+.dark .profile-sharp-punch-wrapper {
+  display: none;
+}
+
+.dark .profile-colorful-card {
+  border-color: var(--border) !important;
+}
+
+/* Contact page: demo-matched dynamic color-shift button effect. */
+.contact-dynamic-button {
+  --glow-radius: 58px;
+  --highlight-radius: 18px;
+  --btn-padding: 1px;
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  padding: var(--btn-padding);
+}
+
+.contact-glare-glow {
+  background:
+    radial-gradient(
+      var(--glow-radius) circle at var(--x, 50%) var(--y, 50%),
+      rgba(var(--glow-rgb, 250, 204, 21), 1) 0%,
+      rgba(var(--glow-rgb, 250, 204, 21), 0.5) 40%,
+      transparent 80%
+    );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.contact-glare-highlight {
+  background:
+    radial-gradient(
+      var(--highlight-radius) circle at var(--x, 50%) var(--y, 50%),
+      #ffffff 0%,
+      rgba(255, 255, 255, 0.9) 15%,
+      var(--glow-color, rgba(250, 204, 21, 1)) 45%,
+      transparent 100%
+    );
+  mix-blend-mode: normal;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.contact-dynamic-button:hover .contact-glare-glow,
+.contact-dynamic-button:hover .contact-glare-highlight {
+  opacity: 1;
+}
+
+.dynamic-shadow {
+  transition: box-shadow 0.3s ease, transform 0.15s ease;
+}
+
+.dynamic-shadow:hover {
+  box-shadow:
+    0 15px 35px -10px var(--outer-glow, rgba(0, 0, 0, 0.1)),
+    0 0 25px -5px var(--outer-glow, transparent);
+}
+
+.contact-dynamic-inner {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: calc(22px - var(--btn-padding));
+  color: #334155;
+  transition: background-color 0.15s ease;
+}
+
+.contact-dynamic-button:hover .contact-dynamic-inner {
+  background: #ffffff;
+}
+
+.dark .contact-dynamic-button {
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+  outline: 1.5px solid transparent;
+  outline-offset: 0px;
+  transition: outline-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+}
+
+.dark .contact-dynamic-button:hover {
+  outline-color: var(--accent-from);
+  box-shadow:
+    0 0 28px var(--card-active-glow),
+    0 4px 32px rgba(0,0,0,0.06),
+    inset 0 1px 1px rgba(255,255,255,0.8);
+}
+
+.dark .contact-glare-glow,
+.dark .contact-glare-highlight {
+  opacity: 0;
+  background: transparent;
+}
+
+.dark .contact-dynamic-inner,
+.dark .contact-dynamic-button:hover .contact-dynamic-inner {
+  background: var(--surface-solid);
+  color: var(--text-primary);
+}
+
+.dark .contact-dynamic-button:hover .contact-dynamic-inner {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255,197,45,0.12), transparent 65%),
+    var(--surface-solid);
+}
+
 /* Technical ecosystem icon tiles switch mood with the page theme. */
 .ecosystem-icon-tile {
   background: #ffffff;
@@ -266,9 +513,19 @@ body {
 }
 
 @keyframes scanAndRest {
-  0%   { top: 0%;  opacity: 0; }
-  10%  { top: 0%;  opacity: 1; }
-  60%  { top: 100%; opacity: 1; animation-timing-function: ease-out; }
-  80%  { top: 75%;  opacity: 1; animation-timing-function: ease-in-out; }
-  100% { top: 80%;  opacity: 0.5; }
+  0%   { top: 0%; opacity: 0; }
+  10%  { top: 0%; opacity: 1; }
+  86%  { top: 100%; opacity: 1; }
+  100% { top: 112%; opacity: 0; }
+}
+
+@keyframes philosophyRestLine {
+  0%, 72% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
 }

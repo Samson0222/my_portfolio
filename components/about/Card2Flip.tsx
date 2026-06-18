@@ -111,7 +111,7 @@ export default function Card2Flip() {
           <div className="absolute top-0 right-0 flex items-center gap-2">
             <div
               className="w-1.5 h-1.5 rounded-full animate-[pulse_1.5s_ease-in-out_infinite]"
-              style={{ background: 'var(--accent-from)', boxShadow: '0 0 6px var(--accent-from)' }}
+              style={{ background: '#4ADE80' }}
             />
             <span className="text-[9px] font-mono tracking-widest uppercase" style={{ color: 'var(--accent-from)', opacity: 0.8 }}>
               SYS.ONLINE

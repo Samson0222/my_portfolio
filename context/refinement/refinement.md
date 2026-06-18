@@ -1,15 +1,16 @@
-# Engineering Philosophy
+# Contact Page
 
-## Gradient Effect of the Title
-The gradient effect of the `Engineering Philosophy` should be same as the `Technical Ecosystem`.
+## Title & Subtitle
+### Title
+- The `Get in Touch` title's effect is not same as the title effect of the Home page's `Engineer` and `Strategist`. They should be same.
+### Subtitle
+- The `Feel free to connect with me via social media or email.` in the desktop mode should only use one line. 
+- The font size of this line is too big too. I will prefer the font size of the subtitle of the `About` page.
 
-## Node Card
-### Card Length Issue
-You can see the image in the `context\screenshots\refinement3.png`.
-The length of the node card is now too long and I don't like it. I want it to be more compact.
+## Buttons
+I hope to hide the small texts for all the buttons. I think that they are quite annoying.
+### Linkedin Button
+The Linkedin Button should have the same color as other button. 
 
-### Card Transparency Issue
-The card transparency is not as before how we do it. I want you to use the previous design which is more transparent.
-
-### Card Title Color
-I want to change the color of the title of the card with the gradient effect used to those title before.
+# Issue 1
+I am thinking that we for the hover effect of the elements. The hover glare effect should use the peach-icy effect. Try it on the buttons of the contact page to view the effect first.

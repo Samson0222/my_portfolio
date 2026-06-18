@@ -341,7 +341,7 @@ export function AwardsBento() {
             className="text-3xl md:text-4xl font-bold mb-3 text-glow"
             style={{ color: 'var(--text-primary)' }}
           >
-            My <span className="gradient-text text-glow">Awards &amp; Recognition</span>.
+            My <span className="gradient-text text-glow">Awards &amp; Recognition</span>
           </h2>
           <p className="text-sm md:text-base" style={{ color: 'var(--text-secondary)' }}>
             Milestones in innovation, academic excellence, and competitive problem-solving.

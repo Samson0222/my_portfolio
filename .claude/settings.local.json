@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem \"c:\\\\Coding\\\\web-app\\\\my-portfolio\\\\app\" -Recurse)",
+      "Bash(Select-Object FullName)",
+      "Bash(Get-ChildItem -Path \"c:\\\\Coding\\\\web-app\\\\my-portfolio\" -Force)",
+      "Bash(Select-Object Name, PSIsContainer)",
+      "Bash(Select-String -Pattern \"lightbulb|heart-pulse|graduation|shield-check\" -i)",
+      "Bash(node -e \"const l = require\\('lucide-react'\\); const keys = Object.keys\\(l\\).filter\\(k => k.toLowerCase\\(\\).includes\\('git'\\) || k.toLowerCase\\(\\).includes\\('linked'\\) || k.toLowerCase\\(\\).includes\\('linkedin'\\)\\); console.log\\(keys\\)\")",
+      "Bash(node -e \"const l = require\\('lucide-react'\\); console.log\\('Mail' in l, 'Lock' in l, 'Activity' in l, 'User' in l\\)\")",
+      "Bash(Remove-Item \"c:\\\\Coding\\\\web-app\\\\my-portfolio\\\\context\\\\BackgroundContext.tsx\")",
+      "Bash(npx.cmd tsc *)",
+      "Bash(node -e \"const si = require\\('simple-icons'\\); console.log\\(Object.keys\\(si\\).filter\\(k => ['siPython','siTypescript','siJava','siNodedotjs','siFastapi','siNextdotjs','siLangchain','siPostgresql','siMongodb','siSupabase','siDocker','siGit','siGithub','siGooglecloud','siVisualstudiocode','siPycharm','siIntellijidea','siPostman'].includes\\(k\\)\\).join\\(', '\\)\\)\")",
+      "Bash(node -e \"const si = require\\('simple-icons'\\); const keys = Object.keys\\(si\\); console.log\\(keys.filter\\(k => k.toLowerCase\\(\\).includes\\('java'\\)\\).join\\(', '\\)\\); console.log\\(keys.filter\\(k => k.toLowerCase\\(\\).includes\\('vscode'\\) || k.toLowerCase\\(\\).includes\\('visual'\\) || k.toLowerCase\\(\\).includes\\('code'\\)\\).join\\(', '\\)\\)\")",
+      "Bash(node -e \"const si = require\\('simple-icons'\\); const keys = Object.keys\\(si\\); console.log\\(keys.filter\\(k => k.toLowerCase\\(\\).includes\\('jetbrain'\\) || k.toLowerCase\\(\\).includes\\('pycharm'\\) || k.toLowerCase\\(\\).includes\\('intellij'\\)\\).join\\(', '\\)\\); console.log\\(keys.filter\\(k => k.toLowerCase\\(\\).includes\\('vscode'\\) || k.toLowerCase\\(\\).includes\\('visualstudio'\\)\\).join\\(', '\\)\\); console.log\\(si.siClaudecode?.hex\\);\")",
+      "Bash(node -e \"const si = require\\('simple-icons'\\); const keys = Object.keys\\(si\\); console.log\\(keys.filter\\(k => k.toLowerCase\\(\\).includes\\('micro'\\) || k.toLowerCase\\(\\).includes\\('codex'\\) || k.toLowerCase\\(\\).includes\\('openai'\\)\\).join\\(', '\\)\\)\")",
+      "Bash(node -e \"const si = require\\('simple-icons'\\); const names = ['siPython','siTypescript','siNodedotjs','siFastapi','siNextdotjs','siLangchain','siPostgresql','siMongodb','siSupabase','siDocker','siGit','siGithub','siGooglecloud','siPycharm','siIntellijidea','siPostman','siClaudecode']; names.forEach\\(n => { const icon = si[n]; if\\(icon\\) console.log\\(n + ': #' + icon.hex\\); }\\)\")",
+      "Bash(node -e \"const si = require\\('c:/Coding/web-app/my-portfolio/node_modules/simple-icons'\\); const keys = Object.keys\\(si\\); const java = keys.filter\\(k => k.toLowerCase\\(\\).includes\\('java'\\)\\); const code = keys.filter\\(k => k.toLowerCase\\(\\).includes\\('code'\\)\\); console.log\\('java:', java\\); console.log\\('code:', code\\);\")",
+      "Bash(node -e \"const si = require\\('c:/Coding/web-app/my-portfolio/node_modules/simple-icons'\\); const langgraph = si['siLanggraph']; console.log\\('LangGraph hex:', langgraph?.hex\\);\")",
+      "Bash(node -e \"const si = require\\('c:/Coding/web-app/my-portfolio/node_modules/simple-icons'\\); const targets = ['siOpenjdk', 'siLanggraph', 'siRag', 'siAnthropic']; targets.forEach\\(k => { const icon = si[k]; if\\(icon\\) console.log\\(k, 'hex:', icon.hex\\); else console.log\\(k, 'MISSING'\\); }\\);\")",
+      "Bash(Copy-Item \"c:\\\\Coding\\\\web-app\\\\my-portfolio\\\\context\\\\screenshots\\\\KLCC_dark.png\" \"c:\\\\Coding\\\\web-app\\\\my-portfolio\\\\public\\\\KLCC_dark.png\" -Force)",
+      "Bash(Copy-Item \"c:\\\\Coding\\\\web-app\\\\my-portfolio\\\\context\\\\screenshots\\\\KLCC_light.png\" \"c:\\\\Coding\\\\web-app\\\\my-portfolio\\\\public\\\\KLCC_light.png\" -Force)",
+      "Bash(cp \"c:/Coding/web-app/my-portfolio/context/screenshots/KLCC_dark.png\" \"c:/Coding/web-app/my-portfolio/public/KLCC_dark.png\")",
+      "Bash(cp \"c:/Coding/web-app/my-portfolio/context/screenshots/KLCC_light.png\" \"c:/Coding/web-app/my-portfolio/public/KLCC_light.png\")",
+      "Bash(node -e \"const l = require\\('lucide-react'\\); const keys = Object.keys\\(l\\).filter\\(k => k.toLowerCase\\(\\).includes\\('link'\\)\\); console.log\\(keys.join\\('\\\\n'\\)\\)\")",
+      "Bash(node -e \"const l = require\\('lucide-react'\\); const keys = Object.keys\\(l\\).filter\\(k => k.toLowerCase\\(\\).includes\\('github'\\) || k.toLowerCase\\(\\).includes\\('git'\\)\\); console.log\\(keys.join\\('\\\\n'\\)\\)\")",
+      "Bash(node -e \"const l = require\\('@dev.icons/react'\\); const keys = Object.keys\\(l\\); console.log\\(keys.filter\\(k => k.toLowerCase\\(\\).includes\\('github'\\) || k.toLowerCase\\(\\).includes\\('linkedin'\\) || k.toLowerCase\\(\\).includes\\('gmail'\\) || k.toLowerCase\\(\\).includes\\('google'\\) || k.toLowerCase\\(\\).includes\\('mail'\\)\\).join\\('\\\\n'\\)\\)\")",
+      "Bash(node -e \"const l = require\\('@dev.icons/react'\\); const keys = Object.keys\\(l\\); console.log\\(keys.filter\\(k => k.toLowerCase\\(\\).includes\\('linked'\\)\\).join\\('\\\\n'\\)\\)\")",
+      "Bash(node -e ' *)",
+      "Bash(Remove-Item -Recurse -Force .next -ErrorAction SilentlyContinue)"
+    ]
+  }
+}
