@@ -38,7 +38,7 @@ export default function Card4SmartStack() {
 
   return (
     <div
-      className="about-glass-card relative group cursor-pointer rounded-3xl overflow-hidden shrink-0 flex flex-col"
+      className="about-glass-card about-bento-edge-card relative group cursor-pointer rounded-3xl overflow-hidden shrink-0 flex flex-col"
       style={{ height: '350px', padding: 0 }}
       onClick={handleNext}
       onMouseEnter={() => setIsHovered(true)}

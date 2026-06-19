@@ -1,6 +1,6 @@
 export default function Card1Story() {
   return (
-    <div className="about-glass-card relative p-6 md:p-8 rounded-3xl overflow-hidden group h-full flex flex-col">
+    <div className="about-glass-card about-bento-edge-card relative p-6 md:p-8 rounded-3xl overflow-hidden group h-full flex flex-col">
       {/* Light mode: soft orange glow at top-right corner */}
       <div
         className="absolute inset-0 pointer-events-none dark:hidden"

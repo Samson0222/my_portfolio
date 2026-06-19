@@ -32,13 +32,12 @@ export function Hero() {
           {/* ── Status pill — top center ─────────────────────────────────────── */}
           <div className="flex justify-center mb-12">
             <span
-              className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-mono text-[10px] tracking-widest uppercase font-bold"
               style={{
-                background: 'var(--surface)',
+                background: 'color-mix(in srgb, var(--nav-bg) 80%, transparent)',
                 border: '1px solid var(--border)',
-                backdropFilter: 'blur(16px)',
-                WebkitBackdropFilter: 'blur(16px)',
                 color: 'var(--text-secondary)',
+                boxShadow: '0 0 15px color-mix(in srgb, var(--background) 75%, transparent)',
               }}
             >
               <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#4ADE80' }} />

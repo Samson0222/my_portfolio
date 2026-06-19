@@ -46,24 +46,16 @@ export default function ContactPage() {
 
           {/* HUD Status Label */}
           <div
-            className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border"
+            className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full font-mono text-[10px] tracking-widest uppercase font-bold"
             style={{
-              background: 'color-mix(in srgb, var(--surface) 80%, transparent)',
-              borderColor: 'var(--border)',
-              backdropFilter: 'blur(8px)',
-              WebkitBackdropFilter: 'blur(8px)',
+              background: 'color-mix(in srgb, var(--nav-bg) 80%, transparent)',
+              border: '1px solid var(--border)',
+              color: 'var(--text-secondary)',
+              boxShadow: '0 0 15px color-mix(in srgb, var(--background) 75%, transparent)',
             }}
           >
-            <span
-              className="w-1.5 h-1.5 rounded-full animate-pulse"
-              style={{ background: 'var(--accent-from)' }}
-            />
-            <span
-              className="font-mono text-[10px] tracking-widest uppercase"
-              style={{ color: 'var(--accent-from)' }}
-            >
-              Secure_Channel // Active
-            </span>
+            <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#4ADE80' }} />
+            Secure_Channel // Active
           </div>
 
           {/* Heading + Subtitle */}

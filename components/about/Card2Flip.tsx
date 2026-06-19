@@ -8,7 +8,7 @@ export default function Card2Flip() {
 
   return (
     <div
-      className="about-glass-card h-[300px] md:h-full relative group cursor-pointer rounded-3xl overflow-hidden"
+      className="about-glass-card about-bento-edge-card h-[300px] md:h-full relative group cursor-pointer rounded-3xl overflow-hidden"
       onClick={() => setIsMobileRevealed((v) => !v)}
       style={{ padding: 0, minHeight: '300px' }}
     >
@@ -74,9 +74,13 @@ export default function Card2Flip() {
               <span style={{ color: 'var(--text-primary)' }}>="First Class Hons"</span>
             </span><br />
             <span className="card2-env-chip card2-env-text inline-block rounded-md px-1.5 py-0.5">
+              <span style={{ color: 'var(--accent-from)' }}>LANGUAGE</span>
+              <span style={{ color: 'var(--text-primary)' }}>="[Chinese, English, Malay]"</span>
+            </span><br />
+            <span className="card2-env-chip card2-env-text inline-block rounded-md px-1.5 py-0.5">
               <span style={{ color: 'var(--accent-from)' }}>CORE_FOCUS</span>
               <span style={{ color: 'var(--text-primary)' }}>="AI Orchestration"</span>
-            </span>
+            </span><br />
           </div>
 
           {/* Footer status */}

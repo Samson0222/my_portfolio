@@ -41,7 +41,7 @@ export default function Card3Specialization() {
 
   return (
     <div
-      className="about-glass-card rounded-3xl h-full flex flex-col overflow-hidden"
+      className="about-glass-card about-bento-edge-card relative rounded-3xl h-full flex flex-col overflow-hidden"
       style={{ padding: 0 }}
     >
       <div className="flex flex-col md:flex-row h-full w-full relative z-10">

@@ -63,7 +63,7 @@ export default function PhilosophySection() {
     <section className="py-24 px-4 md:px-8 max-w-[1200px] mx-auto w-full">
       <header className="space-y-4 max-w-3xl mx-auto mb-14 text-center flex flex-col items-center">
         <div
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-mono text-xs tracking-widest uppercase mb-2"
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-mono text-[10px] tracking-widest uppercase font-bold mb-2"
           style={{
             background: 'color-mix(in srgb, var(--nav-bg) 80%, transparent)',
             border: '1px solid var(--border)',
@@ -71,7 +71,7 @@ export default function PhilosophySection() {
             boxShadow: '0 0 15px color-mix(in srgb, var(--background) 75%, transparent)',
           }}
         >
-          <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: 'var(--accent-from)' }} />
+          <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#4ADE80' }} />
           Core Principles
         </div>
         <h2 className="text-3xl md:text-4xl font-bold mb-3 text-glow">
@@ -132,7 +132,7 @@ export default function PhilosophySection() {
               <div
                 key={item.id}
                 data-active={isActive ? 'true' : 'false'}
-                className="philosophy-colorful-card relative group backdrop-blur-xl border transition-all duration-500 rounded-2xl cursor-pointer"
+                className="philosophy-colorful-card relative group backdrop-blur-xl border transition-all duration-500 rounded-2xl cursor-pointer overflow-hidden"
                 style={{
                   ...edgeVars,
                   background: isActive

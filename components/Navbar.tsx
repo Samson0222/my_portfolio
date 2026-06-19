@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { label: 'Home',       href: '/' },
   { label: 'About',      href: '/about' },
   { label: 'Projects',   href: '/projects' },
-  { label: 'Playground', href: '/playground' },
+  // { label: 'Playground', href: '/playground' },
   { label: 'Contact',    href: '/contact' },
 ]
 
