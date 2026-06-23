@@ -82,20 +82,9 @@ The `text-glow` class applies `drop-shadow(0 0 15px rgba(255,255,255,0.9))` in l
 
 ## 4. Implementation Phases
 
-### Phase A — Static Structure (build first, no animations)
-1. Create `app/contact/page.tsx` — full-page shell with background decorations, HUD status label, heading, subtitle, and `<SocialLinks />`.
-2. Build `SocialLinks.tsx` — static markup for all three social cards with correct glass/primary styling.
-
-### Phase B — Interactivity & Animations
-1. `SocialLinks.tsx` — add Framer Motion `staggerChildren` container + `whileInView` reveal, `useReducedMotion` guard.
-2. `SocialLinks.tsx` — add `whileHover` lift + glow transition on each card.
-3. `page.tsx` — confirm `animate-pulse` on HUD status dot and particle decorations render correctly.
-
-### Phase C — Polish
-- Verify responsiveness at 375 px, 768 px, 1280 px.
-- Confirm `useReducedMotion` disables all animations cleanly.
-- Confirm all links open correctly (GitHub in new tab, LinkedIn in new tab, Email via `mailto:`).
-- Run `tsc --noEmit` before committing.
+### Phase A — Static Structure ✅ COMPLETE
+### Phase B — Interactivity & Animations ✅ COMPLETE
+### Phase C — Polish ✅ COMPLETE
 
 ---
 
@@ -139,10 +128,8 @@ The `text-glow` class applies `drop-shadow(0 0 15px rgba(255,255,255,0.9))` in l
    />
    ```
 
-4. **Dust particles** — 3 tiny accent dots at fixed positions, `animate-pulse` with staggered delays:
+4. **Dust particles** — 2 tiny accent dots at fixed positions (the `top-[20%] right-[18%]` particle was dropped during refinement):
    ```tsx
-   <div className="absolute top-[20%] right-[18%] w-1.5 h-1.5 rounded-full animate-pulse"
-     style={{ background: 'var(--accent-from)', opacity: 0.5, animationDelay: '0s' }} />
    <div className="absolute top-[70%] left-[14%] w-1 h-1 rounded-full animate-pulse"
      style={{ background: 'var(--accent-secondary)', opacity: 0.4, animationDelay: '1.2s' }} />
    <div className="absolute top-[35%] left-[8%] w-1 h-1 rounded-full animate-pulse"
@@ -158,16 +145,15 @@ The `text-glow` class applies `drop-shadow(0 0 15px rgba(255,255,255,0.9))` in l
 </div>
 ```
 
-**HUD Status Label** (above heading, same pattern as Card1/Card4 system labels):
+**HUD Status Label** (above heading — uses Hero pill pattern, not Card1 pattern):
 ```tsx
-<div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border"
-  style={{ background: 'color-mix(in srgb, var(--surface) 80%, transparent)', borderColor: 'var(--border)' }}>
-  <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: 'var(--accent-from)' }} />
-  <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: 'var(--accent-from)' }}>
-    Secure_Channel // Active
-  </span>
+<div className="inline-flex items-center gap-2 mb-8 px-3 py-1.5 rounded-full font-mono text-[10px] tracking-widest uppercase font-bold"
+  style={{ background: 'color-mix(in srgb, var(--nav-bg) 80%, transparent)', border: '1px solid var(--border)', color: 'var(--text-secondary)', boxShadow: '0 0 15px color-mix(in srgb, var(--background) 75%, transparent)' }}>
+  <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#4ADE80' }} />
+  Secure_Channel // Active
 </div>
 ```
+Note: Uses green `#4ADE80` dot and `var(--text-secondary)` text (same as Hero status pill and Projects page badge). `mb-8` spacing.
 
 **Heading block** (`text-center space-y-3 mb-12`):
 - `<h1>`: `"Get in Touch"` — `gradient-text text-glow text-4xl md:text-5xl font-bold tracking-tight`. No inline halo filter — matches Hero `Engineer`/`Strategist` pattern exactly.
@@ -179,9 +165,11 @@ The `text-glow` class applies `drop-shadow(0 0 15px rgba(255,255,255,0.9))` in l
 
 **State:**
 ```ts
-const shouldReduceMotion = useReducedMotion();
+const shouldReduceMotion = useReducedMotion()
+const [hoveredId, setHoveredId] = useState<string | null>(null)
+const [glare, setGlare] = useState({ x: 90, y: 30, rgb: '250, 204, 21' })
 ```
-No local `useState` needed — purely presentational with animation.
+Mouse position tracked per-card to drive the cursor-X–aware color interpolation (orange → yellow → cyan).
 
 **Contact data:**
 ```ts
@@ -227,47 +215,37 @@ const itemVariants = {
 };
 ```
 
-**Each card** (`<motion.a>` with `href`, `target="_blank" rel="noopener noreferrer"` for GitHub + LinkedIn, no `target` for `mailto:`):
+**Each card** (`<motion.a>`) — uses `contact-dynamic-button dynamic-shadow` CSS classes instead of inline glassmorphism:
 ```tsx
 <motion.a
   variants={itemVariants}
-  whileHover={shouldReduceMotion ? {} : { y: -4, scale: 1.02 }}
-  transition={{ duration: 0.25, ease: [0.25, 1, 0.5, 1] }}
-  className="group flex items-center gap-4 w-full sm:w-[220px] p-5 rounded-3xl transition-all duration-300 cursor-pointer"
-  style={
-    item.primary
-      ? {
-          background: 'linear-gradient(135deg, var(--accent-from), var(--accent-to))',
-          boxShadow: '0 0 32px color-mix(in srgb, var(--accent-from) 25%, transparent), 0 8px 24px rgba(0,0,0,0.10)',
-          border: 'none',
-        }
-      : {
-          background: 'var(--surface)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          border: '1px solid var(--border)',
-          boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.18)',
-        }
-  }
+  whileHover={shouldReduceMotion ? {} : { y: -2 }}
+  transition={{ duration: 0.15, ease: [0.25, 1, 0.5, 1] }}
+  className="contact-dynamic-button dynamic-shadow group relative w-full sm:w-[204px] h-[68px] rounded-[22px] cursor-pointer"
+  style={{ '--x': `${glare.x}px`, '--y': `${glare.y}px`, '--glow-rgb': glare.rgb, '--glow-color': colorString, '--outer-glow': outerGlowString } as CSSProperties}
+  onMouseMove={handleMouseMove}
+  onMouseEnter={() => setHoveredId(item.id)}
+  onMouseLeave={() => setHoveredId(null)}
 >
 ```
 
-**Card internals:**
+**Dynamic color glare system (light mode):** Cursor X position (0–100%) interpolates glow color: left=orange `(251,146,60)` → mid=yellow `(250,204,21)` → right=cyan `(14,165,233)`. Two layered radial gradients (`.contact-glare-glow` broad soft + `.contact-glare-highlight` tight bright) animate on hover using CSS `--x`/`--y`/`--glow-rgb` custom properties. Dark mode disables the glare layers and uses `outline-color: var(--accent-from)` + amber glow on hover instead.
+
+**Card internals (3-layer):**
 ```
-[Icon 20px]  [Label]  [ArrowUpRight — appears on hover]
+[Broad glow layer — contact-glare-glow]
+[Tight highlight layer — contact-glare-highlight]
+[Inner content — contact-dynamic-inner]
+  └─ [ecosystem-icon-tile w-10 h-10] [Label text-[15px] font-semibold] [ArrowUpRight — on hover]
 ```
 
-- **Icon tile**: `ecosystem-icon-tile w-9 h-9 rounded-xl flex items-center justify-center shrink-0` — matches About page ecosystem card icon tiles exactly (white bg light / dark navy bg dark mode).
-  - **GitHub**: `<GithubIcon className="ecosystem-devicon ecosystem-devicon-invert-dark" size={20} />` from `@dev.icons/react` — black in light mode, white-inverted in dark.
-  - **LinkedIn**: Inline SVG `fill="#0077B5"` — LinkedIn original blue, visible on both tile backgrounds.
-  - **Email**: `<GoogleGmail size={20} />` from `@dev.icons/react` — full-color Gmail icon.
-  - Note: `Linkedin`/`Github` do **not** exist in this project's lucide-react version. Use `@dev.icons/react` (already imported by EcosystemSection) instead.
-- **Label**: `text-sm font-semibold`, `color: var(--text-primary)`. No sub-label/handle.
-- **Arrow** (`<ArrowUpRight size={14} />` from lucide-react): `color: var(--accent-from)`. Slides in diagonally on hover via `opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 -translate-y-1 group-hover:translate-y-0 transition-all duration-200`.
-
-**Hover state** — managed via `hoveredId` state (`useState<string | null>(null)`) with `onMouseEnter`/`onMouseLeave`:
-- Border: `1px solid color-mix(in srgb, var(--accent-from) 25%, transparent)`
-- Box shadow: `inset 0 1px 1px rgba(255,255,255,0.18), 0 0 20px color-mix(in srgb, var(--accent-from) 10%, transparent)`
+- **Icon tile**: `ecosystem-icon-tile w-10 h-10 rounded-xl` — white bg light / dark navy bg dark mode.
+  - **GitHub**: `<GithubIcon className="ecosystem-devicon ecosystem-devicon-invert-dark" size={20} />` from `@dev.icons/react`.
+  - **LinkedIn**: Inline `<LinkedinSVG />` with `fill="#0077B5"`.
+  - **Email**: `<GoogleGmail size={20} />` from `@dev.icons/react`.
+- **Label**: `text-[15px] font-semibold`, `color: var(--text-primary)`. No sub-label/handle.
+- **Arrow** (`<ArrowUpRight size={16} />`): `color: var(--accent-from)`. Slides in on hover via `opacity-0 group-hover:opacity-100 -translate-x-1 -translate-y-1 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-200`.
+- All cards use **uniform style** — no `item.primary` distinction (all three cards look the same).
 
 ---
 

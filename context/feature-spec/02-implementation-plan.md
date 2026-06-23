@@ -96,27 +96,11 @@ EcosystemSection micro-cards keep a reduced-opacity surface so the animated back
 
 ## 4. Implementation Phases
 
-### Phase A — Static Structure (build first, no animations)
-1. Create `app/about/page.tsx` — import and compose all section components.
-2. Build `BentoGrid.tsx` — 12-column CSS grid shell.
-3. Build `Card1Story.tsx` — headline + body copy, glassmorphism base.
-4. Build `Card2Flip.tsx` — DOM structure with `perspective` wrapper, static front/back faces (flip logic in Phase B).
-5. Build `Card3Specialization.tsx` — two-column layout, tags, internal divider.
-6. Build `Card4SmartStack.tsx` — quote display, watermark, pagination dots (animation in Phase B).
-7. Build `PhilosophySection.tsx` — 3-column grid with icon squircles and body copy (animation in Phase B).
-8. Build `EcosystemSection.tsx` — filter bar + static grid (filter logic + animation in Phase B).
-9. Build `EtherealBlurBanner.tsx` — blur blobs, headline, pulsing dots.
+### Phase A — Static Structure ✅ COMPLETE
+### Phase B — Interactivity & Animations ✅ COMPLETE
+### Phase C — Polish ✅ COMPLETE
 
-### Phase B — Interactivity & Animations (add after static pass is verified)
-1. `Card2Flip.tsx` — wire `useState(isFlipped)`, add Framer Motion `rotateY` transition, `useReducedMotion` guard.
-2. `Card4SmartStack.tsx` — wire `useState(index)` + `useEffect` 5 s interval, add `AnimatePresence` crossfade.
-3. `PhilosophySection.tsx` — add `motion.div` with `staggerChildren` + `whileInView`, `useReducedMotion` guard.
-4. `EcosystemSection.tsx` — wire filter `useState`, add `AnimatePresence` + `layout` prop on micro-cards.
-
-### Phase C — Polish
-- Verify responsiveness at 375 px, 768 px, 1280 px, 1440 px.
-- Confirm `useReducedMotion` disables all animations cleanly.
-- Run `tsc --noEmit` before committing.
+All components built and shipped. Key implementation notes per component — see Section 5 specs below.
 
 ---
 
@@ -142,8 +126,9 @@ EcosystemSection micro-cards keep a reduced-opacity surface so the animated back
 > **Design change (Refinement 10):** Replaced single ambient glow with theme-aware split — Deterministic Grid in light mode, amber glow in dark mode.
 
 - **Base:** `about-glass-card` class. `p-6 md:p-8 h-full flex flex-col overflow-hidden group`.
-- **Light-mode background (top-right):** Deterministic Grid — `radial-gradient(#94A3B8 1px, transparent 1px)` at `12px 12px`, `opacity-50`, masked to top-right with `radial-gradient(circle at 85% 15%, black 0%, transparent 60%)`. Hidden in dark mode via `dark:hidden`.
+- **Light-mode backgrounds (top-right, both `dark:hidden`):** (1) Soft orange radial glow — `radial-gradient(circle at 85% 15%, rgba(255,149,51,0.18), transparent 55%)`; (2) Deterministic Grid — `radial-gradient(#94A3B8 1px, transparent 1px)` at `12px 12px`, `opacity-50`, masked to top-right. Both rendered simultaneously in light mode for layered depth.
 - **Dark-mode background (top-right):** Ambient glow — `radial-gradient(circle at 85% 15%, color-mix(var(--accent-from) 12%, transparent), transparent 50%)`. Hidden in light mode via `hidden dark:block`.
+- **Colorful edge border:** Card uses `about-glass-card about-bento-edge-card` classes. `about-bento-edge-card` applies the same orange→yellow→cyan hole-punch gradient border as Projects cards (light mode only; hidden in dark mode via `dark .about-bento-edge-card::before/::after { display: none }`). In dark mode, card gets `border-color: color-mix(var(--accent-from) 40%, transparent)` + subtle glow shadow.
 - **Dot grid:** `radial-gradient(var(--text-primary) 1px, transparent 1px)` at `16px 16px`, `opacity-[0.03]` — full-card subtle texture, both modes.
 - **Rotating SVG node** (top-right, `opacity-20 md:opacity-60 group-hover:scale-105`): `animate-[spin_90s_linear_infinite]`, fixed amber + slate colors. Triangular geometry with center node, 3 vertices, 2 dashed orbital rings.
 - **System label:** amber pulse dot + `"System_Architect // Bio"` in `font-mono text-[10px] tracking-widest uppercase`, `color: var(--accent-from)`.
@@ -163,7 +148,7 @@ EcosystemSection micro-cards keep a reduced-opacity surface so the animated back
 - **Bottom layer (z-0) — always visible:**
   - Two `<Image>` layers with `fill` and `object-cover`. Light layer: `/KLCC_light.png`, `dark:hidden`, full opacity, `card2-klcc-light` clarity filter, and responsive `sizes` tuned to the card width. Dark layer: `/KLCC_dark.png`, `hidden dark:block`.
   - Gradient vignette: bottom-only fade that reaches transparency by roughly 72% of the card height so the tower detail stays visible.
-  - `.env` IDE overlay: monospace `.env` file with `LOCATION`, `EDUCATION`, `STANDING`, `CORE_FOCUS` using `var(--accent-from)` keys and `var(--text-primary)` values. Use localized `.card2-env-chip` text backing only on header/lines/footer so text remains readable without hiding the KLCC image. Green `// System loaded` footer dot.
+  - `.env` IDE overlay: monospace `.env` file with `LOCATION`, `EDUCATION`, `STANDING`, `LANGUAGE`, `CORE_FOCUS` using `var(--accent-from)` keys and `var(--text-primary)` values. (`LANGUAGE="[Chinese, English, Malay]"` added between STANDING and CORE_FOCUS.) Use localized `.card2-env-chip` text backing only on header/lines/footer so text remains readable without hiding the KLCC image. Green `// System loaded` footer dot.
 - **Top layer (z-10) — HUD overlay (dissolves on hover desktop / tap mobile):**
   - Base: `color-mix(in srgb, var(--surface) 90%, transparent)` + `backdrop-filter: blur(8px)`.
   - Transition: `opacity-100 → opacity-0`. Desktop: `md:group-hover:opacity-0`. Mobile: controlled by `isMobileRevealed`.
@@ -172,7 +157,7 @@ EcosystemSection micro-cards keep a reduced-opacity surface so the animated back
     - Top-right: amber pulsing dot + `SYS.ONLINE` monospace label.
     - Bottom-left: `COORD: 3.158, 101.711` / `STATE: DETERMINISTIC` in 8px mono.
   - **Centered content** (`absolute inset-0 flex flex-col center`, `z-30`):
-    - Avatar: `w-24 h-24 rounded-full` with `<User>` SVG placeholder. Outer orbiting SVG rings (`animate-[spin_15s_linear_infinite]`).
+    - Avatar: `w-36 h-36 rounded-full` with real `<Image src="/avatar.png" fill sizes="96px" className="object-cover object-top">`. Outer orbiting SVG rings (`animate-[spin_15s_linear_infinite]`). **No `<User>` placeholder.**
     - Name: `"Samson Lai"` — `text-lg font-semibold`.
     - Hint: spinning refresh icon + `"Hover to inspect"` (desktop) / `"Tap to inspect"` (mobile).
 
@@ -211,7 +196,7 @@ EcosystemSection micro-cards keep a reduced-opacity surface so the animated back
 
 - **State:** `const [index, setIndex] = useState(0)` + `const [isHovered, setIsHovered] = useState(false)`.
 - **Timer:** `useEffect` interval of `6000ms`, paused while `isHovered`. Click card → advance index.
-- **Base:** `about-glass-card` class. `h-[350px] p-0 rounded-3xl overflow-hidden shrink-0 cursor-pointer group`. `onMouseEnter/Leave` toggle `isHovered`.
+- **Base:** `about-glass-card about-bento-edge-card` classes. `h-[260px] md:h-[350px] p-0 rounded-3xl overflow-hidden shrink-0 cursor-pointer group`. `onMouseEnter/Leave` toggle `isHovered`.
 - **Decorative:**
   - Corner accent marks: `top-right` and `bottom-left` `w-4 h-4` L-shaped border lines, animate on group-hover.
   - Watermark `"` in `12rem serif`, bottom-right, `opacity: 0.02`, lifts + rotates on hover.
@@ -243,7 +228,8 @@ EcosystemSection micro-cards keep a reduced-opacity surface so the animated back
 > **Design change (Refinement 13):** Reworked the accordion to match the HUD Reticle demo: centered header, `max-w-5xl` reticle frame, gradient/glowing frame corners, comfortable `p-6` node cards, single-line desktop node headers, and terminal-style active body label.
 
 - **Section padding:** `py-24`.
-- **Section header:** Centered `max-w-3xl mx-auto`; "Core Principles" pill label (amber pulse dot, `font-mono`, `var(--nav-bg)` background) + Headline `"Engineering Philosophy"` - `gradient-text text-glow text-3xl md:text-4xl font-bold` + subtext `"Select a node to view logs."`.
+- **Colorful edge border on accordion items:** Each accordion node uses `philosophy-colorful-card` CSS class (light-mode orange→yellow→cyan border via `philosophy-glow-punch-wrapper` + `philosophy-sharp-punch-wrapper`; hidden in dark mode). In dark mode, inactive nodes get `border-color: var(--border)`, active nodes get `border-color: color-mix(var(--accent-from) 40%, transparent)` + glow shadow — controlled by `data-active` attribute. CSS classes defined in `globals.css`. The `philosophyRestLine` keyframe also added to `globals.css`.
+- **Section header:** Centered `max-w-3xl mx-auto`; "Core Principles" pill label (green `#4ADE80` pulse dot, `font-mono`, `var(--nav-bg)` background) + Headline `"Engineering Philosophy"` — `gradient-text text-glow text-3xl md:text-4xl font-bold` + subtext (extended: `"Bridging the gap between conceptual models and deterministic utility through rigorous server-side automation. Select a node to view logs."`).
 - **State:** `const [activeIndex, setActiveIndex] = useState(0)` - index of the currently expanded item.
 - **Frame:** Outer HUD reticle wrapper `relative w-full max-w-5xl mx-auto p-6 md:p-10 group/philosophy-frame`.
   - Center label: `"LOG_CONTAINER // SEC_01"` in a tiny `font-mono` bordered chip over the frame top edge.

@@ -61,7 +61,7 @@ components/
 ## 5. Hero Section Spec
 
 ### Layout
-* **Desktop:** Full-height (`min-h-screen`). A `flex-col` outer wrapper (`max-w-6xl mx-auto`) with the Status Pill centered at the top (`mb-12`), then a two-column grid below (`grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-stretch mx-auto w-full`).
+* **Desktop:** Full-height (`min-h-screen`). A `flex-col` outer wrapper (`max-w-6xl mx-auto`) with the Status Pill centered at the top (`mb-12`), then a two-column grid below (`flex flex-col lg:grid lg:grid-cols-2 gap-8 lg:gap-10 items-stretch mx-auto w-full`). Note: breakpoint is `lg:` (1024px), not `md:` — the single-column stacked layout persists until 1024px.
 * **Tablet / Mobile:** Grid collapses to single column. All content centers via `items-center text-center`. Text column switches to `md:items-start md:text-left` at ≥768px.
 * **Height sync:** `items-stretch` on the grid row + `h-full flex flex-col justify-center` on the text column keeps both columns the same height.
 
@@ -77,12 +77,13 @@ components/
 * **Top Bar:** `flex justify-between items-center mb-6`.
   * Left: pill (`rounded-full bg-[var(--nav-bg)] backdrop-blur-md border border-[var(--border)] inset-shadow`) containing `<Lock size={12} />` + `"Secure Access"` (`text-[10px] font-bold tracking-widest uppercase`).
   * Right: `<Activity size={16} />` in a matching rounded-full pill.
-* **Portrait:** `w-full aspect-square rounded-[2rem] mb-8`. Style: `bg-[rgba(255,255,255,0.2)] backdrop-blur-[12px] border border-[var(--border)] inset shadow`. Contains a `bg-gradient-to-br from-white/40 to-transparent mix-blend-overlay` overlay + `<User size={64} strokeWidth={1.5} color="var(--text-secondary)">` centered. User icon scales to 110% on hover (`group-hover:scale-110`). **Interaction:** Clicking the portrait fires `setPanelOpen(true)` to open the Atmosphere Control Panel (see Section 13). The portrait carries `cursor-pointer` to hint at interactivity.
+* **Portrait:** `w-full aspect-square rounded-[2rem] mb-8`. Style: `bg-[rgba(255,255,255,0.2)] backdrop-blur-[12px] border border-[var(--border)] inset shadow`. Contains a real `<Image src="/avatar.png" fill sizes="340px" className="object-cover object-top">` that scales to 105% on hover (`group-hover:scale-105`). **No interaction:** Portrait is purely visual — no `cursor-pointer`, no panel trigger. The AtmospherePanel is only triggered by the Navbar avatar pill.
 * **Identity block:** `text-center mb-8`.
   * Name: `text-[1.6rem] font-extrabold tracking-[0.15em] uppercase` in `var(--text-primary)`.
   * Title: `text-[0.7rem] font-bold tracking-[0.2em] uppercase` in `var(--accent-secondary)` — profile card keeps its own accent color.
   * Gradient divider: `w-3/4 h-[2px] rounded-full mx-auto mt-6 opacity-60` with `linear-gradient(90deg, transparent, var(--accent-from), var(--accent-to), transparent)`.
-* **Social Icons:** Three `w-12 h-12 rounded-full` buttons in `flex justify-center gap-4`. Style: `bg-[var(--nav-bg)] backdrop-blur-lg border border-[var(--border)] inset-shadow`. On hover: `background → var(--surface-solid)`, `translateY(-4px)`, `box-shadow: 0 8px 16px var(--card-active-glow)`, `color → var(--accent-from)`. Icons: GitHub SVG inline, LinkedIn SVG inline, `<Mail size={20} strokeWidth={1.5} />` (lucide-react). Note: `Github` and `Linkedin` do not exist in lucide-react v1.x — use inline SVG paths. **Email href:** `https://mail.google.com/mail/?view=cm&to=samsonlai020222@gmail.com` (opens Gmail compose in new tab — same as footer email link).
+* **Social Icons:** Three `w-12 h-12 rounded-full` buttons in `flex justify-center gap-4`. Style: `bg-[var(--nav-bg)] backdrop-blur-lg border border-[var(--border)] inset-shadow`. On hover: `background → var(--surface-solid)`, `translateY(-4px)`, `box-shadow: 0 8px 16px var(--card-active-glow)`, `color → var(--accent-from)`. Icons: GitHub SVG inline, LinkedIn SVG inline, `<Mail size={20} strokeWidth={1.5} />` (lucide-react). Note: `Github` and `Linkedin` do not exist in lucide-react v1.x — use inline SVG paths. **LinkedIn href:** `https://linkedin.com/in/samsonlai0222`. **Email href:** `https://mail.google.com/mail/?view=cm&to=samsonlai020222@gmail.com` (opens Gmail compose in new tab — same as footer email link).
+* **Profile card colorful border:** The ID Badge card uses `profile-colorful-card` CSS class for a light-mode-only orange→yellow→cyan hole-punch gradient border (same visual system as About and Projects cards). In dark mode the class falls back to `border-color: var(--border)`. CSS classes: `profile-static-layer`, `profile-glow-punch-wrapper`, `profile-glow-source`, `profile-sharp-punch-wrapper`, `profile-sharp-source` — all defined in `globals.css`.
 
 ### Headline
 * Font size: `text-5xl` or `text-6xl` on desktop (stepped down from previous 6xl/7xl).
@@ -100,13 +101,11 @@ components/
   * `"secure, deterministic digital solutions"`
 
 ### CTA Buttons
-* Layout: `flex flex-row` (always side-by-side, never stacking vertically).
-* Desktop gap: `gap-6` or `gap-8`.
-* Explicit responsive sizing to prevent mobile overflow:
-  * Mobile: `text-xs px-3 py-2`
-  * `sm:text-sm`
-  * `md:text-base px-6 py-3`
-* When stacked vertically (tablet/mobile), the button row uses `justify-center`.
+* Layout: `flex flex-row gap-4 md:gap-6 justify-center lg:justify-start` (always side-by-side).
+* Button labels: "**View My Work**" (→ `/projects`, gradient fill) and "**Read My Story →**" (→ `/about`, glass surface).
+* Sizing: `text-sm px-5 py-2.5 md:text-base md:px-6 md:py-3` — consistent two-step scale.
+* Primary CTA hover: `filter: brightness(1.1)`, stronger box-shadow.
+* Secondary CTA hover: `background → color-mix(accent-from 12%, surface)`, `color → accent-from`, `borderColor → accent-from`.
 
 ---
 
@@ -310,7 +309,7 @@ const BLOCKS = [
     title: 'Intelligent Orchestration',
     description: 'Designing and deploying deterministic, multi-agent architectures that automate intricate workflows and decision-making processes. By shifting away from chaotic, unpredictable prompts and moving toward structured state machines, I build reliable server-side AI systems capable of executing complex, multi-step operations with strict operational guardrails and absolute consistency.',
     highlights: ['multi-agent architectures', 'structured state machines'],
-    tags: ['LangGraph', 'OpenRouter', 'Model Context Protocol (MCP)', 'LLM Integration'],
+    tags: ['LangChain', 'LangGraph', 'OpenRouter', 'MCP', 'LLM Integration'],
   },
   {
     icon: Server,
@@ -324,7 +323,7 @@ const BLOCKS = [
     title: 'Modern Engineering & Strategy',
     description: 'Leveraging cutting-edge, AI-integrated development workflows to rapidly prototype, write precision code, and deploy intelligent features at scale. I blend this technical agility with a rigorous business analyst background, translating user feedback, process maps, and high-level strategy into actionable backend implementations that solve real-world problems.',
     highlights: ['AI-integrated development workflows', 'rigorous business analyst background'],
-    tags: ['Cursor', 'Prompt Strategy', 'Workflow Automation', 'Technical Scoping'],
+    tags: ['Claude Code', 'Prompt Strategy', 'Workflow Automation', 'Technical Scoping'],
   },
 ]
 ```
@@ -429,9 +428,9 @@ Executing the full refinement pass defined in `context/refinement/02-refinement.
 * **Hero:** Restructure layout (status pill to top center). Restyle avatar to squircle + 3D tilt. Update headline typography, description copy + highlights. Fix CTA button responsive sizing. Add tablet vertical-stack centering. ✅
 * **Timeline:** Reorder nodes to reverse-chronological. Update all dates and copy. ✅
 * **Awards:** Full rebuild — infinite 3D carousel with theme-aware glassmorphism, CSS mask-image gradient icons/ornaments, thematic glow via `--card-active-glow`, mobile swipe via `drag="x"`, overflow-hidden wrapper, desktop glassmorphism nav buttons. ✅
-* **Capabilities:** Update all block copy. Replace CSS carousel with Framer Motion drag carousel. Add ref-based mouse-tracking glare effect.
+* **Capabilities:** Update all block copy. Replace CSS carousel with Framer Motion drag carousel. Add ref-based mouse-tracking glare effect. ✅
 
-### Phase 4: Interactive Backgrounds & Control Panel (Current)
+### Phase 4: Interactive Backgrounds & Control Panel (NOT STARTED — Pending)
 * **Task A (Dark Mode — Canvas 2D):** Build `components/backgrounds/DarkBackground.tsx` — a full-screen `<canvas>` element with the three-layer particle engine (starfield, fireflies, shooting stars). Config object stored in a `useRef` so the Control Panel can mutate it live without triggering re-renders.
 * **Task B (Light Mode — jquery.ripples):** Build `components/backgrounds/LightBackground.tsx` — dynamically inject jQuery and jquery.ripples via script injection, generate the gradient texture programmatically, initialize ripples (`resolution: 512`, `dropRadius: 25`, `perturbance: 0.03`), and run the Bezier-path ambient animation loop always. Real mouse events bound on desktop only.
 * **Task C (Control Panel):** Build `components/AtmospherePanel.tsx` — glassmorphic slide-in panel triggered by clicking the Hero ID Badge portrait. Theme-aware: shows firefly sliders in dark mode, water sliders in light mode. Uses Framer Motion `AnimatePresence` for mount/unmount. Closes on outside click or Escape key.
@@ -449,8 +448,9 @@ Executing the full refinement pass defined in `context/refinement/02-refinement.
 ### Trigger
 - **Primary:** Clicking the Navbar avatar (always-visible gradient pill) fires `onOpenPanel()`.
 - **Secondary:** "⚙ Configure Canopy" button in the Footer fires the same callback.
-- Hero portrait is purely visual — no interactive attributes.
+- Hero portrait is purely visual — no interactive attributes. **Do NOT add a click handler or `cursor-pointer` to the portrait.** The portrait displays `avatar.png` with hover scale only.
 - `panelOpen` state lives in `app/page.tsx`; a single `<AtmospherePanel>` instance is mounted there.
+- **Note: AtmospherePanel and all background components (DarkBackground, LightBackground, Background) are NOT YET BUILT. Phase 4 is fully pending.**
 
 ### Panel Layout
 - **Position:** Fixed center of viewport, `z-index: 50`, `pointer-events: auto`.
