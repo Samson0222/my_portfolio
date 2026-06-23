@@ -20,7 +20,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   const hiddenCount = project.tags.length - MAX_VISIBLE_TAGS
 
   return (
-    <div className="project-colorful-card about-glass-card relative rounded-2xl overflow-hidden flex flex-col h-[340px] transition-transform duration-300 hover:-translate-y-1">
+    <div className="project-colorful-card about-glass-card relative rounded-2xl overflow-hidden flex flex-col h-[270px] md:h-[340px] transition-transform duration-300 hover:-translate-y-1">
       {/* Colorful glow border (light mode only) */}
       <div className="project-glow-punch-wrapper z-0">
         <div className="project-glow-source project-static-layer" />
@@ -32,7 +32,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       <div className="relative z-10 p-5 md:p-6 flex flex-col flex-1 min-h-0">
 
         {/* Top bar: ID + external link icon */}
-        <div className="flex items-center justify-between mb-3 shrink-0">
+        <div className="flex items-center justify-between mb-2 md:mb-3 shrink-0">
           <span className="font-mono text-[11px] font-bold" style={{ color: 'var(--accent-from)' }}>
             {'// '}
             {project.id}
@@ -49,12 +49,12 @@ export default function ProjectCard({ project }: { project: Project }) {
         </div>
 
         {/* Project name */}
-        <h4 className="project-card-name text-lg font-bold tracking-tight mb-3 shrink-0">
+        <h4 className="project-card-name text-lg font-bold tracking-tight mb-2 md:mb-3 shrink-0">
           {project.name}
         </h4>
 
         {/* Tags */}
-        <div className="flex flex-wrap gap-1.5 mb-4 shrink-0">
+        <div className="flex flex-wrap gap-1.5 mb-3 md:mb-4 shrink-0">
           {visibleTags.map((tag) => (
             <span
               key={tag}
@@ -94,7 +94,7 @@ export default function ProjectCard({ project }: { project: Project }) {
 
         {/* Footer: language + stats */}
         <div
-          className="flex items-center justify-between mt-4 pt-4 shrink-0"
+          className="flex items-center justify-between mt-3 pt-3 md:mt-4 md:pt-4 shrink-0"
           style={{ borderTop: '1px solid var(--border)' }}
         >
           <div className="flex items-center gap-2">

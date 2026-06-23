@@ -138,7 +138,7 @@ export default function Card3Specialization() {
             </h3>
 
             <p
-              className="text-xs md:text-sm font-mono leading-relaxed mb-5 pl-4 py-0.5"
+              className="text-xs md:text-sm font-mono leading-relaxed text-justify mb-5 pl-4 py-0.5"
               style={{
                 color: 'var(--text-secondary)',
                 borderLeft: '1px solid color-mix(in srgb, var(--accent-from) 30%, transparent)',

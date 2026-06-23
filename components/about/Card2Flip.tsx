@@ -142,13 +142,16 @@ export default function Card2Flip() {
               <circle cx="50" cy="50" r="40" fill="none" stroke="#94A3B8" strokeWidth="0.5" strokeDasharray="2 4" opacity="0.3" />
             </svg>
             <div
-              className="w-24 h-24 rounded-full flex items-center justify-center relative z-10 shadow-xl"
-              style={{ background: 'var(--surface)', border: '2px solid var(--border)' }}
+              className="w-36 h-36 rounded-full relative z-10 shadow-xl overflow-hidden"
+              style={{ border: '2px solid var(--border)' }}
             >
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--text-secondary)' }}>
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                <circle cx="12" cy="7" r="4" />
-              </svg>
+              <Image
+                src="/avatar.png"
+                alt="Samson Lai"
+                fill
+                sizes="96px"
+                className="object-cover object-top"
+              />
             </div>
           </div>
 

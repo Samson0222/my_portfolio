@@ -38,8 +38,8 @@ export default function Card4SmartStack() {
 
   return (
     <div
-      className="about-glass-card about-bento-edge-card relative group cursor-pointer rounded-3xl overflow-hidden shrink-0 flex flex-col"
-      style={{ height: '350px', padding: 0 }}
+      className="about-glass-card about-bento-edge-card relative group cursor-pointer rounded-3xl overflow-hidden shrink-0 flex flex-col h-[260px] md:h-[350px]"
+      style={{ padding: 0 }}
       onClick={handleNext}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -95,7 +95,7 @@ export default function Card4SmartStack() {
 
         {/* Locked quote area — fixed height prevents layout shift */}
         <div className="flex-grow flex flex-col justify-center relative z-10 py-4 w-full mt-2">
-          <div className="relative w-full" style={{ height: '180px' }}>
+          <div className="relative w-full h-[120px] md:h-[180px]">
             {QUOTES.map((quote, i) =>
               i === index ? (
                 <div

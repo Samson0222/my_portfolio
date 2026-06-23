@@ -74,7 +74,7 @@ function renderDescription(text: string, highlights: string[]): React.ReactNode 
 function Separator({ gradient = false }: { gradient?: boolean }) {
   return (
     <div
-      className="w-full rounded-full my-6"
+      className="w-full rounded-full my-4"
       style={
         gradient
           ? {
@@ -127,7 +127,7 @@ function CardContent({ block }: { block: (typeof BLOCKS)[number] }) {
 
       <Separator gradient />
 
-      <p className="flex-1 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+      <p className="flex-1 text-sm leading-relaxed text-justify" style={{ color: 'var(--text-secondary)' }}>
         {renderDescription(block.description, block.highlights)}
       </p>
 
@@ -243,7 +243,7 @@ export function Capabilities() {
   useEffect(() => {
     const update = () => {
       const w = Math.min(window.innerWidth * 0.82, 340)
-      const h = Math.min(Math.max(window.innerHeight * 0.7, 420), 520)
+      const h = Math.min(Math.max(window.innerHeight * 0.6, 360), 440)
       setCardWidth(w)
       setCardHeight(h)
     }
@@ -270,7 +270,7 @@ export function Capabilities() {
           >
             Core <span className="gradient-text text-glow">Capabilities</span>
           </h2>
-          <p className="text-sm md:text-base" style={{ color: 'var(--text-secondary)' }}>
+          <p className="text-sm md:text-base text-justify md:text-center max-w-sm mx-auto md:max-w-none" style={{ color: 'var(--text-secondary)' }}>
             The methodologies and instruments I use to turn strategic ideas into functional reality.
           </p>
         </div>

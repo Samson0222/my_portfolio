@@ -37,7 +37,7 @@ export function Footer() {
       <div className="w-full max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
 
         {/* Brand */}
-        <div className="flex flex-col items-center sm:items-start gap-1">
+        <div className="hidden sm:flex flex-col items-center sm:items-start gap-1">
           <span className="text-sm font-bold gradient-text">Samson Lai</span>
           <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
             AI Developer &amp; Strategist

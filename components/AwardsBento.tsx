@@ -288,7 +288,7 @@ function AwardCard({ card, offset, isActive, isFlipped, onClick, prefersReduced 
                 </p>
               )}
               <div style={{ width: 48, height: 1, background: 'var(--accent-from)', opacity: 0.5 }} />
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              <p className="text-sm leading-relaxed text-justify" style={{ color: 'var(--text-secondary)' }}>
                 {card.description}
               </p>
             </div>
@@ -343,7 +343,7 @@ export function AwardsBento() {
           >
             My <span className="gradient-text text-glow">Awards &amp; Recognition</span>
           </h2>
-          <p className="text-sm md:text-base" style={{ color: 'var(--text-secondary)' }}>
+          <p className="text-sm md:text-base text-justify md:text-center max-w-sm mx-auto md:max-w-none" style={{ color: 'var(--text-secondary)' }}>
             Milestones in innovation, academic excellence, and competitive problem-solving.
           </p>
         </div>

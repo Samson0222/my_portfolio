@@ -701,6 +701,7 @@ body {
 .contribution-tooltip {
   visibility: hidden;
   opacity: 0;
+  z-index: 999;
   transform: translateY(0px);
   transition: opacity 0.15s ease, transform 0.15s ease;
 }

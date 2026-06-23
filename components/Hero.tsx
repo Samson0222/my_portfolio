@@ -1,7 +1,8 @@
 'use client'
 
+import Image from 'next/image'
 import { motion, useReducedMotion, useMotionValue, useTransform, useSpring } from 'framer-motion'
-import { Lock, Activity, User, Mail } from 'lucide-react'
+import { Lock, Activity, Mail } from 'lucide-react'
 
 export function Hero() {
   const prefersReduced = useReducedMotion()
@@ -120,12 +121,13 @@ export function Hero() {
                     boxShadow: 'inset 0 4px 20px rgba(28,69,60,0.05), 0 1px 1px rgba(255,255,255,0.5)',
                   }}
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent mix-blend-overlay" />
-                  <User
-                    size={48}
-                    strokeWidth={1.5}
-                    className="relative z-10 transition-all duration-500 group-hover:scale-110 xl:w-16 xl:h-16"
-                    style={{ color: 'var(--text-secondary)' }}
+                  <Image
+                    src="/avatar.png"
+                    alt="Samson Lai"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 340px"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    priority
                   />
                 </div>
 
@@ -227,7 +229,7 @@ export function Hero() {
 
               {/* Description */}
               <p
-                className="text-sm md:text-base leading-relaxed max-w-lg"
+                className="text-sm md:text-base leading-relaxed max-w-lg text-justify"
                 style={{ color: 'var(--text-secondary)' }}
               >
                 I am a recent AI graduate with{' '}
@@ -247,7 +249,7 @@ export function Hero() {
                   href="/projects"
                   whileHover={prefersReduced ? undefined : { scale: 1.02 }}
                   transition={buttonTransition}
-                  className="flex items-center justify-center rounded-full font-semibold text-xs px-3 py-2 sm:text-sm md:text-base md:px-6 md:py-3"
+                  className="flex items-center justify-center rounded-full font-semibold text-sm px-5 py-2.5 md:text-base md:px-6 md:py-3"
                   style={{
                     background: 'linear-gradient(to right, var(--accent-from), var(--accent-to))',
                     color: '#fff',
@@ -270,7 +272,7 @@ export function Hero() {
                   href="/about"
                   whileHover={prefersReduced ? undefined : { scale: 1.02 }}
                   transition={buttonTransition}
-                  className="flex items-center justify-center rounded-full font-semibold text-xs px-3 py-2 sm:text-sm md:text-base md:px-6 md:py-3"
+                  className="flex items-center justify-center rounded-full font-semibold text-sm px-5 py-2.5 md:text-base md:px-6 md:py-3"
                   style={{
                     background: 'var(--surface)',
                     border: '1px solid var(--border)',

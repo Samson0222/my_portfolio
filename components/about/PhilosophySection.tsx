@@ -61,9 +61,9 @@ export default function PhilosophySection() {
 
   return (
     <section className="py-24 px-4 md:px-8 max-w-[1200px] mx-auto w-full">
-      <header className="space-y-4 max-w-3xl mx-auto mb-14 text-center flex flex-col items-center">
+      <header className="space-y-6 max-w-3xl mx-auto mb-14 text-center flex flex-col items-center">
         <div
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-mono text-[10px] tracking-widest uppercase font-bold mb-2"
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-mono text-[10px] tracking-widest uppercase font-bold"
           style={{
             background: 'color-mix(in srgb, var(--nav-bg) 80%, transparent)',
             border: '1px solid var(--border)',
@@ -77,7 +77,7 @@ export default function PhilosophySection() {
         <h2 className="text-3xl md:text-4xl font-bold mb-3 text-glow">
           <span className="gradient-text text-glow">Engineering Philosophy</span>
         </h2>
-        <p className="text-sm max-w-xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+        <p className="text-sm max-w-xl leading-relaxed text-justify" style={{ color: 'var(--text-secondary)' }}>
           Bridging the gap between conceptual models and deterministic utility through rigorous server-side automation. Select a node to view logs.
         </p>
       </header>
@@ -244,7 +244,7 @@ export default function PhilosophySection() {
                         >
                           &gt; Executing philosophy query...
                         </span>
-                        <p className="text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                        <p className="text-sm leading-relaxed text-justify" style={{ color: 'var(--text-primary)' }}>
                           {item.text}
                         </p>
                         <div

@@ -12,14 +12,24 @@ const INITIAL_YEAR = new Date().getFullYear()
 
 async function fetchContributions(): Promise<{ contributions: ContributionDay[]; total: number } | null> {
   try {
-    const res = await fetch(
-      `https://github-contributions-api.jogruber.de/v4/Samson0222?y=${INITIAL_YEAR}`,
-      { next: { revalidate: 3600 } }
+    const years = [INITIAL_YEAR - 1, INITIAL_YEAR]
+    const responses = await Promise.all(
+      years.map((year) =>
+        fetch(`https://github-contributions-api.jogruber.de/v4/Samson0222?y=${year}`, {
+          next: { revalidate: 3600 },
+        })
+      )
     )
-    if (!res.ok) return null
-    const data = await res.json() as { contributions: ContributionDay[]; total: Record<string, number> }
-    const total = data.contributions.reduce((sum, d) => sum + d.count, 0)
-    return { contributions: data.contributions, total }
+    if (responses.some((res) => !res.ok)) return null
+
+    const [previousData, currentData] = await Promise.all(
+      responses.map((res) => res.json() as Promise<{ contributions: ContributionDay[]; total: Record<string, number> }>)
+    )
+    const total = currentData.contributions.reduce((sum, d) => sum + d.count, 0)
+    return {
+      contributions: [...previousData.contributions, ...currentData.contributions],
+      total,
+    }
   } catch {
     return null
   }
@@ -60,7 +70,7 @@ export default async function ProjectsPage() {
           {/* Page header */}
           <header className="text-center space-y-3">
             <div
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-mono text-[10px] tracking-widest uppercase font-bold"
+              className="inline-flex items-center gap-2 mb-8 px-3 py-1.5 rounded-full font-mono text-[10px] tracking-widest uppercase font-bold"
               style={{
                 background: 'color-mix(in srgb, var(--nav-bg) 80%, transparent)',
                 border: '1px solid var(--border)',
@@ -81,7 +91,7 @@ export default async function ProjectsPage() {
             </h1>
 
             <p
-              className="text-sm max-w-2xl mx-auto leading-relaxed"
+              className="text-sm max-w-2xl mx-auto leading-relaxed text-justify"
               style={{ color: 'var(--text-secondary)' }}
             >
               A closer look at the AI agents, generative AI models, medical imaging workflows,

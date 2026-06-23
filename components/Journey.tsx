@@ -136,7 +136,7 @@ export function Journey() {
                 >
                   {node.org}
                 </span>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                <p className="text-sm leading-relaxed text-justify" style={{ color: 'var(--text-secondary)' }}>
                   {highlightText(node.description, node.highlights)}
                 </p>
               </div>
@@ -221,7 +221,7 @@ export function Journey() {
                     >
                       {node.org}
                     </span>
-                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    <p className="text-sm leading-relaxed text-justify" style={{ color: 'var(--text-secondary)' }}>
                       {highlightText(node.description, node.highlights)}
                     </p>
                   </div>

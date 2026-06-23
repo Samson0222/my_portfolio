@@ -46,7 +46,7 @@ export default function ContactPage() {
 
           {/* HUD Status Label */}
           <div
-            className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full font-mono text-[10px] tracking-widest uppercase font-bold"
+            className="inline-flex items-center gap-2 mb-8 px-3 py-1.5 rounded-full font-mono text-[10px] tracking-widest uppercase font-bold"
             style={{
               background: 'color-mix(in srgb, var(--nav-bg) 80%, transparent)',
               border: '1px solid var(--border)',

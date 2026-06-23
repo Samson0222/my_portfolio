@@ -83,7 +83,7 @@ export default function Card1Story() {
 
         {/* Body — left-border accent with amber node */}
         <div
-          className="flex flex-col gap-4 text-sm leading-relaxed mt-2 pl-4 md:pl-5 relative"
+          className="flex flex-col gap-4 text-sm leading-relaxed text-justify mt-2 pl-4 md:pl-5 relative"
           style={{
             color: 'var(--text-secondary)',
             borderLeft: '2px solid color-mix(in srgb, var(--accent-from) 20%, transparent)',
