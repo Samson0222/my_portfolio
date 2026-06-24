@@ -13,7 +13,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Samson — AI Developer & Strategist',
+  title: 'Portfolio · Samson Lai',
   description:
     'Personal portfolio of Samson, an AI Developer & Strategist specializing in backend architectures and multi-agent workflows.',
 }
