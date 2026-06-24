@@ -5,12 +5,14 @@ import { AtmospherePanel } from './AtmospherePanel'
 
 const PanelContext = createContext<() => void>(() => {})
 
+const isDev = process.env.NODE_ENV === 'development'
+
 export function PanelProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
   return (
-    <PanelContext.Provider value={() => setOpen(true)}>
+    <PanelContext.Provider value={isDev ? () => setOpen(true) : () => {}}>
       {children}
-      <AtmospherePanel isOpen={open} onClose={() => setOpen(false)} />
+      {isDev && <AtmospherePanel isOpen={open} onClose={() => setOpen(false)} />}
     </PanelContext.Provider>
   )
 }

@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useTheme } from 'next-themes'
 import { usePathname } from 'next/navigation'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Moon, Sun, Menu, X } from 'lucide-react'
 import { useOpenPanel } from './PanelContext'
@@ -77,14 +78,23 @@ export function Navbar() {
           }}
           aria-label="Primary navigation"
         >
-          {/* Avatar — opens atmosphere panel */}
+          {/* Avatar — always visible; panel trigger is dev-only */}
           <button
-            onClick={openPanel}
-            aria-label="Open Atmosphere Control Panel"
-            className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden transition-all hover:scale-110 active:scale-95 cursor-pointer"
-            style={{ border: '1.5px solid var(--border)' }}
+            onClick={process.env.NODE_ENV === 'development' ? openPanel : undefined}
+            aria-label={process.env.NODE_ENV === 'development' ? 'Open Atmosphere Control Panel' : undefined}
+            className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden transition-all hover:scale-110 active:scale-95"
+            style={{
+              border: '1.5px solid var(--border)',
+              cursor: process.env.NODE_ENV === 'development' ? 'pointer' : 'default',
+            }}
           >
-            <div className="w-full h-full gradient-accent" />
+            <Image
+              src="/navbar_avatar.png"
+              alt="Samson Lai"
+              width={32}
+              height={32}
+              className="w-full h-full object-cover object-center"
+            />
           </button>
 
           {separator}

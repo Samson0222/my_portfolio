@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { motion, useReducedMotion, useMotionValue, useTransform, useSpring } from 'framer-motion'
-import { Lock, Activity, Mail } from 'lucide-react'
+import { Lock, Activity, Mail, Download } from 'lucide-react'
 
 export function Hero() {
   const prefersReduced = useReducedMotion()
@@ -244,12 +244,42 @@ export function Hero() {
               </p>
 
               {/* CTAs */}
-              <div className="mt-auto flex flex-row gap-4 md:gap-6 justify-center lg:justify-start">
+              <div className="mt-auto flex flex-row gap-1.5 sm:gap-3 md:gap-4 justify-center lg:justify-start">
+                <motion.a
+                  href="/Samson_Lai_CV.pdf"
+                  download="Samson_Lai_CV.pdf"
+                  whileHover={prefersReduced ? undefined : { scale: 1.02 }}
+                  transition={buttonTransition}
+                  className="flex items-center gap-1 justify-center rounded-full font-semibold text-sm px-3 py-2 sm:px-4 sm:py-2.5 md:text-base md:px-6 md:py-3"
+                  style={{
+                    background: 'var(--surface)',
+                    border: '1px solid var(--border)',
+                    backdropFilter: 'blur(16px)',
+                    WebkitBackdropFilter: 'blur(16px)',
+                    color: 'var(--text-primary)',
+                  }}
+                  onMouseEnter={e => {
+                    const el = e.currentTarget as HTMLElement
+                    el.style.background = 'color-mix(in srgb, var(--accent-from) 12%, var(--surface))'
+                    el.style.color = 'var(--accent-from)'
+                    el.style.borderColor = 'var(--accent-from)'
+                  }}
+                  onMouseLeave={e => {
+                    const el = e.currentTarget as HTMLElement
+                    el.style.background = 'var(--surface)'
+                    el.style.color = 'var(--text-primary)'
+                    el.style.borderColor = 'var(--border)'
+                  }}
+                >
+                  <Download size={14} strokeWidth={2} />
+                  Download CV
+                </motion.a>
+
                 <motion.a
                   href="/projects"
                   whileHover={prefersReduced ? undefined : { scale: 1.02 }}
                   transition={buttonTransition}
-                  className="flex items-center justify-center rounded-full font-semibold text-sm px-5 py-2.5 md:text-base md:px-6 md:py-3"
+                  className="flex items-center justify-center rounded-full font-semibold text-sm px-3 py-2 sm:px-4 sm:py-2.5 md:text-base md:px-6 md:py-3"
                   style={{
                     background: 'linear-gradient(to right, var(--accent-from), var(--accent-to))',
                     color: '#fff',
@@ -272,7 +302,7 @@ export function Hero() {
                   href="/about"
                   whileHover={prefersReduced ? undefined : { scale: 1.02 }}
                   transition={buttonTransition}
-                  className="flex items-center justify-center rounded-full font-semibold text-sm px-5 py-2.5 md:text-base md:px-6 md:py-3"
+                  className="flex items-center justify-center rounded-full font-semibold text-sm px-3 py-2 sm:px-4 sm:py-2.5 md:text-base md:px-6 md:py-3"
                   style={{
                     background: 'var(--surface)',
                     border: '1px solid var(--border)',
